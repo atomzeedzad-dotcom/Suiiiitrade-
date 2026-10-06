@@ -1,0 +1,5057 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-01T13:07:29.363Z",
+  "selection": {
+    "rationale": "All distinct services/peerGroups members plus prompt-named broad ETFs, sector SPDRs, Thai index candidates, and BTC-USD. SET50 membership uses the latest publicly downloadable official list found for H1 2026; H2 2026 download requires SET member login and is not represented as verified.",
+    "set50Period": "2026-01-01/2026-06-30",
+    "sources": [
+      {
+        "title": "SET50 / SET50FF Index Constituents, H1 2026",
+        "publisher": "The Stock Exchange of Thailand",
+        "url": "https://media.set.or.th/set/Documents/2025/Dec/SET50_100_H1_2026.pdf",
+        "accessedDate": "2026-10-01"
+      },
+      {
+        "title": "List of Stocks in SET50 / SET50FF Index and SET100 / SET100FF Index",
+        "publisher": "The Stock Exchange of Thailand",
+        "url": "https://www.set.or.th/en/market/information/securities-list/constituents-list-set50-set100",
+        "accessedDate": "2026-10-01",
+        "note": "H2 2026 list is shown as available for July 1–December 31, but download requires login."
+      }
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "^SET",
+      "market": "INDEX",
+      "groups": [],
+      "universeBasis": [
+        "prompt-index"
+      ],
+      "yahooVerification": {
+        "status": "invalid_data",
+        "checkedAt": "2026-10-01T13:15:16.660Z",
+        "bars": 1,
+        "reason": "Yahoo returned bars but none have usable positive OHLC values"
+      }
+    },
+    {
+      "symbol": "^SET50",
+      "market": "INDEX",
+      "groups": [],
+      "universeBasis": [
+        "prompt-index"
+      ],
+      "yahooVerification": {
+        "status": "unavailable",
+        "checkedAt": "2026-10-01T13:15:24.704Z",
+        "bars": 0,
+        "reason": "No data found, symbol may be delisted"
+      }
+    },
+    {
+      "symbol": "AAL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "airlines",
+          "label": "สายการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:airlines"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:24.726Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:24.726Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ABBV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:25.686Z",
+        "bars": 3457,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ABT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:25.686Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ADBE",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:26.243Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ADVANC.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-telecom",
+          "label": "โทรคมนาคมไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-telecom",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:26.243Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AEM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:26.666Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AIG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:26.666Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ALL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:27.205Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ALNY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:27.205Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AMAT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:27.732Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AMD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:27.732Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AMGN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:28.377Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AMT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:28.377Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AMZN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        },
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra",
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:28.863Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AOT.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-transport",
+          "label": "ขนส่งไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-transport",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:28.863Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-property",
+          "label": "อสังหาริมทรัพย์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-property"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:29.279Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "APLD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        },
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra",
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:29.279Z",
+        "bars": 1120,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "APO",
+      "market": "US",
+      "groups": [
+        {
+          "id": "asset-mgmt",
+          "label": "บริหารสินทรัพย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:asset-mgmt"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:29.663Z",
+        "bars": 3899,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ARES",
+      "market": "US",
+      "groups": [
+        {
+          "id": "asset-mgmt",
+          "label": "บริหารสินทรัพย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:asset-mgmt"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:29.663Z",
+        "bars": 3122,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ARM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:30.122Z",
+        "bars": 764,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ASML",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:30.122Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ASTS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "space",
+          "label": "อวกาศ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:space"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:30.587Z",
+        "bars": 1736,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AVGO",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:30.588Z",
+        "bars": 4314,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AWC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:31.023Z",
+        "bars": 1696,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AXP",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:31.023Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "AZN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:31.527Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "B",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:31.527Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:32.085Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BAC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:32.085Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BANPU.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:32.605Z",
+        "bars": 2417,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BBL.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:32.605Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BCH.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-healthcare",
+          "label": "โรงพยาบาลไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-healthcare"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:33.061Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BCP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-energy",
+          "label": "พลังงานไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-energy"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:33.061Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BDMS.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-healthcare",
+          "label": "โรงพยาบาลไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-healthcare",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:33.550Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BEM.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-transport",
+          "label": "ขนส่งไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-transport",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:33.550Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BH.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-healthcare",
+          "label": "โรงพยาบาลไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-healthcare",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:34.134Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BIIB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:34.134Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BJC.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:34.620Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BLK",
+      "market": "US",
+      "groups": [
+        {
+          "id": "asset-mgmt",
+          "label": "บริหารสินทรัพย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:asset-mgmt"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:34.620Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BMY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:35.247Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BNTX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:35.247Z",
+        "bars": 1752,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BP",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:35.694Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BSX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:35.694Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BTC-USD",
+      "market": "CRYPTO",
+      "groups": [],
+      "universeBasis": [
+        "prompt-crypto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:36.194Z",
+        "bars": 4398,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BTG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:36.194Z",
+        "bars": 4596,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BTS.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-transport",
+          "label": "ขนส่งไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-transport",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:36.667Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "BX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "asset-mgmt",
+          "label": "บริหารสินทรัพย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:asset-mgmt"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:36.667Z",
+        "bars": 4849,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "C",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:37.178Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:37.178Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CBG.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-food",
+          "label": "อาหารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-food",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:37.706Z",
+        "bars": 2887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CCET.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-electronics",
+          "label": "อิเล็กทรอนิกส์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-electronics",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:37.706Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CCJ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.135Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CENTEL.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.135Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CFG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.556Z",
+        "bars": 3022,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CHG.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-healthcare",
+          "label": "โรงพยาบาลไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-healthcare"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.556Z",
+        "bars": 3261,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CHKP",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.898Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CI",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:38.898Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CIFR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:39.377Z",
+        "bars": 1493,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:39.378Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CLSK",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:39.854Z",
+        "bars": 2480,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CNC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:39.854Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "COF",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:40.217Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "COM7.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:40.217Z",
+        "bars": 2716,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "COP",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:40.756Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CORZ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:40.756Z",
+        "bars": 674,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CPALL.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:41.206Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CPAXT.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:41.206Z",
+        "bars": 490,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CPF.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-food",
+          "label": "อาหารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-food",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:41.520Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CPN.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-property",
+          "label": "อสังหาริมทรัพย์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-property",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:41.520Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CRC.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.028Z",
+        "bars": 1608,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CRM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.028Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CRWD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.454Z",
+        "bars": 1836,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CRWV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.454Z",
+        "bars": 379,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CVS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.779Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "CVX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:42.779Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DAL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "airlines",
+          "label": "สายการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:airlines"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:43.320Z",
+        "bars": 4884,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DDD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:43.320Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DDOG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:43.784Z",
+        "bars": 1767,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DELTA.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-electronics",
+          "label": "อิเล็กทรอนิกส์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-electronics",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:43.784Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DIS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "media",
+          "label": "สตรีมมิ่งและมีเดีย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:media"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:44.439Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DLR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:44.439Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "DXCM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:44.975Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "EGCO.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:44.975Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ELV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:45.568Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "EOG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:45.568Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "EQIX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:46.117Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "EW",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:46.117Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "F",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:46.622Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "FITB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:46.622Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "FNV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:47.186Z",
+        "bars": 4732,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "FTNT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:47.186Z",
+        "bars": 4241,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:47.693Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GFPT.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-food",
+          "label": "อาหารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-food"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:47.693Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GILD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:48.221Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GIS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:48.221Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GLD",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "prompt-etf"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:48.777Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GLOBAL.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:48.778Z",
+        "bars": 4177,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:49.358Z",
+        "bars": 3989,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GOOG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        },
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra",
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:49.358Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GPSC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:49.800Z",
+        "bars": 2773,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:49.800Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "GULF.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:50.197Z",
+        "bars": 367,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HANA.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-electronics",
+          "label": "อิเล็กทรอนิกส์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-electronics"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:50.197Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HBAN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:50.674Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HMPRO.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-retail",
+          "label": "ค้าปลีกไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-retail",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:50.674Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HMY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:51.267Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HUBS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:51.267Z",
+        "bars": 3011,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HUM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:51.728Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "HUT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:51.728Z",
+        "bars": 2153,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "INTC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:52.157Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "INTU",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:52.157Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "IONQ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "quantum",
+          "label": "Quantum Computing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:quantum"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:52.744Z",
+        "bars": 1442,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "IREN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        },
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra",
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:52.744Z",
+        "bars": 1221,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "IRPC.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-energy",
+          "label": "พลังงานไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-energy"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.035Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ISRG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.035Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "IVL.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.525Z",
+        "bars": 4060,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "IWM",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "prompt-etf"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.525Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "JNJ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.982Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "JPM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:53.982Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KBANK.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:54.510Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KCE.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-electronics",
+          "label": "อิเล็กทรอนิกส์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-electronics"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:54.510Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KEY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:54.982Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KGC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:54.982Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KHC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:55.517Z",
+        "bars": 2827,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KKP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:55.517Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KKR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "asset-mgmt",
+          "label": "บริหารสินทรัพย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:asset-mgmt"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:55.912Z",
+        "bars": 4078,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KLAC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:55.912Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KO",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:56.432Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KTB.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:56.432Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "KTC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:57.147Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LCID",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:57.147Z",
+        "bars": 1515,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LEU",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:57.515Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LH.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-property",
+          "label": "อสังหาริมทรัพย์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-property",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:57.515Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LHX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:58.182Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LI",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:58.182Z",
+        "bars": 1550,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LLY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:58.618Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LMT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:58.618Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LRCX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:59.215Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LUNR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "space",
+          "label": "อวกาศ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:space"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:59.215Z",
+        "bars": 1221,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "LUV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "airlines",
+          "label": "สายการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:airlines"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:59.648Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:15:59.648Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MARA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:00.159Z",
+        "bars": 3622,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MDB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:00.159Z",
+        "bars": 2248,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MDLZ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:00.508Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MDT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:00.508Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MET",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:01.014Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "META",
+      "market": "US",
+      "groups": [
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:01.015Z",
+        "bars": 3612,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MINT.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:01.547Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MNST",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:01.547Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MRK",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:02.043Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MRNA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:02.043Z",
+        "bars": 1963,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MRVL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:02.626Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:02.626Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MSFT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        },
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra",
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:03.173Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MTB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:03.173Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MTC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:03.682Z",
+        "bars": 2884,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MTLS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:03.682Z",
+        "bars": 3085,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "MU",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.003Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NBIS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.003Z",
+        "bars": 487,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NEM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.474Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NET",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.474Z",
+        "bars": 1771,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NFLX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "media",
+          "label": "สตรีมมิ่งและมีเดีย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:media"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.957Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NIO",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:04.957Z",
+        "bars": 2023,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NNDM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:05.331Z",
+        "bars": 2658,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NNE",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:05.331Z",
+        "bars": 601,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NOC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:05.637Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NOW",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:05.637Z",
+        "bars": 3583,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        },
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:megacap-tech",
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:06.167Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "NVS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:06.167Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "O",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:06.673Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "OKLO",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:06.673Z",
+        "bars": 1314,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "OKTA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:07.164Z",
+        "bars": 2383,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "OR.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:07.164Z",
+        "bars": 1371,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ORCL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cloud-ai-infra",
+          "label": "Cloud และโครงสร้างพื้นฐาน AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cloud-ai-infra"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:07.613Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "OSP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-food",
+          "label": "อาหารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-food",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:07.613Z",
+        "bars": 1936,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "OXY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:08.125Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PANW",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:08.125Z",
+        "bars": 3569,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PEP",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:08.679Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PFE",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-pharma",
+          "label": "เภสัชกรรมรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-pharma"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:08.679Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "staples",
+          "label": "สินค้าอุปโภคบริโภค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:staples"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:09.271Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PGR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:09.271Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "space",
+          "label": "อวกาศ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:space"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:09.849Z",
+        "bars": 1365,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PLD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:09.849Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PNC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:10.335Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PRLB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:10.335Z",
+        "bars": 3671,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PRU",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:10.807Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PSA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:10.807Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PTT.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-energy",
+          "label": "พลังงานไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-energy",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:11.302Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PTTEP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-energy",
+          "label": "พลังงานไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-energy",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:11.302Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PTTGC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:11.711Z",
+        "bars": 3644,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "PYPL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:11.711Z",
+        "bars": 2827,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "QBTS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "quantum",
+          "label": "Quantum Computing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:quantum"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:12.247Z",
+        "bars": 1456,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "QCOM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:12.247Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "QQQ",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "prompt-etf"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:12.724Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "QUBT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "quantum",
+          "label": "Quantum Computing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:quantum"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:12.724Z",
+        "bars": 4947,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RATCH.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:13.265Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RDW",
+      "market": "US",
+      "groups": [
+        {
+          "id": "space",
+          "label": "อวกาศ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:space"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:13.265Z",
+        "bars": 1434,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "REGN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:13.710Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RF",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:13.710Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RGTI",
+      "market": "US",
+      "groups": [
+        {
+          "id": "quantum",
+          "label": "Quantum Computing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:quantum"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.192Z",
+        "bars": 1367,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RIOT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.192Z",
+        "bars": 2641,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RIVN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.527Z",
+        "bars": 1226,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RJH.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-healthcare",
+          "label": "โรงพยาบาลไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-healthcare"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.527Z",
+        "bars": 2457,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RKLB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "space",
+          "label": "อวกาศ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:space"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.821Z",
+        "bars": 1468,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ROKU",
+      "market": "US",
+      "groups": [
+        {
+          "id": "media",
+          "label": "สตรีมมิ่งและมีเดีย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:media"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:14.821Z",
+        "bars": 2263,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "RTX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "defense",
+          "label": "กลาโหมและการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:defense"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:15.146Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "S",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:15.146Z",
+        "bars": 1319,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SAWAD.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:15.773Z",
+        "bars": 3022,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SCB.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:15.773Z",
+        "bars": 1087,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SCC.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:16.117Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SCGP.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:16.118Z",
+        "bars": 1445,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SHEL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:16.577Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SIRI.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-property",
+          "label": "อสังหาริมทรัพย์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-property"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:16.577Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SMR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.144Z",
+        "bars": 1151,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SNOW",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.144Z",
+        "bars": 1517,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SPALI.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-property",
+          "label": "อสังหาริมทรัพย์ไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-property"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.405Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SPG",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.405Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SPOT",
+      "market": "US",
+      "groups": [
+        {
+          "id": "media",
+          "label": "สตรีมมิ่งและมีเดีย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:media"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.964Z",
+        "bars": 2136,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SPY",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "prompt-etf"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:17.964Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SSYS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:18.455Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "SYK",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:18.455Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TCAP.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:18.958Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TEAM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:18.958Z",
+        "bars": 2717,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TFC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:19.319Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TIDLOR.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:19.319Z",
+        "bars": 342,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TISCO.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:19.749Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TLI.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:19.750Z",
+        "bars": 1024,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TLT",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "prompt-etf"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:20.073Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TOP.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-energy",
+          "label": "พลังงานไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-energy",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:20.073Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TRUE.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-telecom",
+          "label": "โทรคมนาคมไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-telecom",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:20.583Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TRV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "insurance",
+          "label": "ประกันภัยและประกันชีวิต"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:insurance"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:20.583Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        },
+        {
+          "id": "megacap-tech",
+          "label": "เทคโนโลยีขนาดใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto",
+        "peerGroups:megacap-tech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:21.123Z",
+        "bars": 4089,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TSM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:21.123Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TTB.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-banks",
+          "label": "ธนาคารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-banks",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:21.634Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TTE",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:21.634Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TU.BK",
+      "market": "SET",
+      "groups": [
+        {
+          "id": "th-food",
+          "label": "อาหารไทย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:th-food",
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:22.160Z",
+        "bars": 4887,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "TXN",
+      "market": "US",
+      "groups": [
+        {
+          "id": "semiconductors",
+          "label": "เซมิคอนดักเตอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:semiconductors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:22.160Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "UAL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "airlines",
+          "label": "สายการบิน"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:airlines"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:22.738Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "UEC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "nuclear",
+          "label": "นิวเคลียร์ / ยูเรเนียม"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:nuclear"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:22.738Z",
+        "bars": 4903,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "UNH",
+      "market": "US",
+      "groups": [
+        {
+          "id": "managed-care",
+          "label": "ประกันสุขภาพและบริการสุขภาพ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:managed-care"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:23.150Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "USB",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:23.150Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "V",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:23.778Z",
+        "bars": 4663,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "VICI",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:23.778Z",
+        "bars": 2198,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "VRTX",
+      "market": "US",
+      "groups": [
+        {
+          "id": "biotech",
+          "label": "ไบโอเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:biotech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:24.318Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WBD",
+      "market": "US",
+      "groups": [
+        {
+          "id": "media",
+          "label": "สตรีมมิ่งและมีเดีย"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:media"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:24.318Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WDAY",
+      "market": "US",
+      "groups": [
+        {
+          "id": "software",
+          "label": "ซอฟต์แวร์ / SaaS"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:software"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:24.897Z",
+        "bars": 3510,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WELL",
+      "market": "US",
+      "groups": [
+        {
+          "id": "reit",
+          "label": "REIT สหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:reit"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:24.897Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WFC",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-big-banks",
+          "label": "ธนาคารสหรัฐรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-big-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:25.391Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WHA.BK",
+      "market": "SET",
+      "groups": [],
+      "universeBasis": [
+        "set50-h1-2026"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:25.391Z",
+        "bars": 3386,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WPM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "gold-miners",
+          "label": "เหมืองทองคำ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:gold-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:25.910Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "WULF",
+      "market": "US",
+      "groups": [
+        {
+          "id": "crypto-miners",
+          "label": "ขุดบิตคอยน์ / โฮสติ้ง AI"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:crypto-miners"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:25.910Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLB",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:26.395Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLC",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:26.395Z",
+        "bars": 2082,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLE",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:26.937Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLF",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:26.937Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLI",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:27.425Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLK",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:27.425Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLP",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:27.941Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLRE",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:27.941Z",
+        "bars": 2760,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLU",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:28.376Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLV",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:28.376Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XLY",
+      "market": "US",
+      "groups": [],
+      "universeBasis": [
+        "sector-spdr"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:28.902Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XMTR",
+      "market": "US",
+      "groups": [
+        {
+          "id": "3d-printing",
+          "label": "3D Printing"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:3d-printing"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:28.902Z",
+        "bars": 1319,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XOM",
+      "market": "US",
+      "groups": [
+        {
+          "id": "oil-majors",
+          "label": "น้ำมันและก๊าซรายใหญ่"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:oil-majors"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:29.384Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XPEV",
+      "market": "US",
+      "groups": [
+        {
+          "id": "ev-auto",
+          "label": "รถยนต์ไฟฟ้าและรถยนต์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:ev-auto"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:29.384Z",
+        "bars": 1530,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "XYZ",
+      "market": "US",
+      "groups": [
+        {
+          "id": "payments",
+          "label": "การชำระเงินและฟินเทค"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:payments"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:29.952Z",
+        "bars": 2730,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ZBH",
+      "market": "US",
+      "groups": [
+        {
+          "id": "medtech",
+          "label": "เครื่องมือแพทย์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:medtech"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:29.952Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ZION",
+      "market": "US",
+      "groups": [
+        {
+          "id": "us-regional-banks",
+          "label": "ธนาคารภูมิภาคสหรัฐ"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:us-regional-banks"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:30.525Z",
+        "bars": 5030,
+        "reason": null
+      }
+    },
+    {
+      "symbol": "ZS",
+      "market": "US",
+      "groups": [
+        {
+          "id": "cybersecurity",
+          "label": "ความปลอดภัยไซเบอร์"
+        }
+      ],
+      "universeBasis": [
+        "peerGroups:cybersecurity"
+      ],
+      "yahooVerification": {
+        "status": "verified",
+        "checkedAt": "2026-10-01T13:16:30.525Z",
+        "bars": 2147,
+        "reason": null
+      }
+    }
+  ]
+}

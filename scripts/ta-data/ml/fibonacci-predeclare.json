@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "studyId": "ta-fibonacci-vs-matched-random-levels-2026-10-02",
+  "dataCutoff": "2023-12-31",
+  "universe": "Cached verified US/SET equities only; no new provider requests.",
+  "swingRule": "Consecutive confirmed alternating N-bar fractal pivots, pivotWidth 3; use only pivots available by the second pivot confirmation date; replace a same-side pivot only with a more extreme confirmed pivot.",
+  "pivotWidth": 3,
+  "atrPeriod": 14,
+  "minimumSwingAtr": 2,
+  "fibRatios": [0.382, 0.5, 0.618],
+  "matchedRandom": {
+    "seed": 20261002,
+    "controlsPerFibRatioPerSwing": 5,
+    "ratioHalfWidth": 0.1,
+    "excludeWithin": 0.025,
+    "ratioRange": [0.2, 0.8]
+  },
+  "touchHorizon": 20,
+  "touchToleranceAtr": 0.2,
+  "responseHorizonAfterTouch": 5,
+  "responseMoveAtr": 0.5,
+  "responseRule": "For an upswing retracement, count response if a later daily high reaches level + 0.5 signal-time ATR before a daily low reaches level - 0.5 ATR; reverse for downswing retracement. The touch bar is excluded from response. If both thresholds are reached on one later daily bar, count failure first because intraday order is unknown. No-touch within 20 bars is a zero response, not a censored observation.",
+  "statistics": {
+    "pairedUnit": "swing and confirmation date; one fib level versus five matched random levels",
+    "confidenceInterval": "1,000 stationary bootstrap replications over daily paired differences, block length 20 sessions",
+    "pValue": "HAC mean test with 20-session lag",
+    "multipleTesting": "Benjamini-Hochberg across the three fib ratios"
+  },
+  "caveat": "All pre-2024 dates in this project have previously been explored for other technical-analysis questions. This is a predeclared exploratory retrospective measurement, not an untouched holdout and not evidence of a trading edge."
+}

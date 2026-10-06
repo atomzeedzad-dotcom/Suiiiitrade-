@@ -1,0 +1,37 @@
+{
+  "id": "candle-abandoned-baby-bullish",
+  "name_en": "Bullish Abandoned Baby",
+  "name_th": "ทารกถูกทิ้งขาขึ้น",
+  "family": "candle",
+  "definition": "Boolean daily candle-shape rule returned by detectCandles() under its fixed OHLC ratios; reversal context is explicitly limited to the prior three closes.",
+  "definition_th": "ใช้กฎรูปร่างแท่งจาก detectCandles() ตามสัดส่วน OHLC ที่คงที่; บริบทก่อนหน้าใช้ราคาปิดย้อนหลังสามแท่งเท่านั้น.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "dojiBodyMax": 0.1,
+    "longShadowRatio": 2,
+    "smallShadowRatio": 0.1,
+    "confirmation": "pattern bar close"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily_equity_gaps",
+  "repaint_behavior": "Stable once the last required daily bar closes; trend context uses only prior closes.",
+  "sources": [
+    "nison-2001",
+    "stockcharts-candlestick-dictionary"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "คำนวณจาก OHLC ของแท่งที่ระบุด้วยสัดส่วน body, ช่วงราคา และไส้เทียนตามเกณฑ์ของรายการนี้; ไม่ใช้ราคาหลังแท่งยืนยัน.",
+  "professional_reading_th": "ใช้เป็นคำอธิบายรูปร่างแท่งร่วมกับบริบทแนวโน้มและระดับราคา ไม่ตีความเป็นผลลัพธ์ที่แน่นอน.",
+  "common_mistakes_th": "อย่าสับสนระหว่างรูปทรงกับบริบทกลับตัว และอย่าสมมติว่าทุกตลาดมี gap ระหว่างวัน.",
+  "failure_modes_th": "นิยามดิจิทัลเป็นเกณฑ์ของระบบ รูปแบบสั้นมีสัญญาณรบกวนสูง และ daily bar ไม่เปิดเผยลำดับราคาในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

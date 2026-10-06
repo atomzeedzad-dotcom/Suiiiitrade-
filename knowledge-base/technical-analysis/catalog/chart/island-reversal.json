@@ -1,0 +1,35 @@
+{
+  "id": "island-reversal",
+  "name_en": "Island reversal",
+  "name_th": "เกาะกลับตัว",
+  "family": "chart",
+  "definition": "Two opposing daily gaps within ten bars isolate the intervening OHLC bars: after an upward gap, the later bar high must sit below the island low; the inverse rule defines an island bottom.",
+  "definition_th": "เกิด gap สองครั้งในทิศตรงข้ามภายในสิบแท่งและแท่งคั่นกลางแยกจากช่วงก่อน/หลัง; หลัง gap ขึ้น high ของแท่ง gap ลงต้องต่ำกว่า low ของเกาะ ส่วนเกาะฐานใช้กฎกลับด้าน.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the second opposing gap bar.",
+  "parameters": {
+    "maxGapSeparation": 10,
+    "confirmation": "second opposing gap close"
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "หาช่องว่างสองครั้งที่สวนทางกัน โดยช่วงแท่งคั่นกลางไม่ซ้อนกับช่วงก่อนและหลังตามกฎ gap.",
+  "professional_reading_th": "การเกิด gap ครั้งที่สองทำให้เห็นขอบเขต island ครบ; วันที่ยืนยันจึงเป็นวันที่ gap หลังเกิด.",
+  "common_mistakes_th": "หุ้นบางตลาดไม่มี gap ระหว่างวันในทุกช่วง; อย่าแทน gap ด้วยการเคลื่อนที่ intraday ที่ไม่มีข้อมูล.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

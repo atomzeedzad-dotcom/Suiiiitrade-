@@ -1,0 +1,36 @@
+{
+  "id": "prior-high-low-60",
+  "name_en": "Prior 60-bar high/low",
+  "name_th": "จุดสูงต่ำย้อนหลัง 60 แท่ง",
+  "family": "horizontal",
+  "definition": "Horizontal levels are placed from previous highs/lows, confirmed pivots, gaps or fixed price increments.",
+  "definition_th": "ระดับแนวนอนคำนวณจากจุดสูงต่ำเดิม pivot ที่ยืนยันแล้ว gap หรือช่วงราคาเลขกลม.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "function": "previousLevels",
+    "period": 60,
+    "asOfRule": "exclude current bar"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Clusters can change as the rolling lookback receives new confirmed pivots.",
+  "sources": [
+    "edwards-magee-2012",
+    "osler-2000-sr"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "จัดกลุ่ม high/low ที่ยืนยันแล้วตามระยะ ATR และรายงานจำนวนการแตะกับช่วงราคา.",
+  "professional_reading_th": "ใช้เป็นโซนอ้างอิงจากการเกิดซ้ำในข้อมูลที่ผ่านมา.",
+  "common_mistakes_th": "อย่าแสดงราคาเฉลี่ยเป็นเส้นแม่นยำเกินข้อมูล และระบุว่า touch มาจาก daily highs/lows.",
+  "failure_modes_th": "จำนวนแตะขึ้นกับ lookback และ tolerance; ไม่เท่ากับหลักฐานว่าราคาจะตอบสนอง.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "major-internal-lines",
+  "name_en": "Major and internal trendlines",
+  "name_th": "เส้นแนวโน้มหลักและย่อย",
+  "family": "line",
+  "definition": "A major and internal trendlines defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นแนวโน้มหลักและย่อยโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "No single causal rule distinguishes major from internal beyond a chosen lookback and pivot width."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "No single causal rule distinguishes major from internal beyond a chosen lookback and pivot width.",
+  "how_drawn_th": "แยกเส้นหลักกับเส้นย่อยด้วย lookback และความกว้าง pivot ที่ประกาศไว้ แล้วรายงานเส้นทั้งสองกลุ่มพร้อมช่วงข้อมูล.",
+  "professional_reading_th": "ใช้เส้นหลักดูโครงสร้างกว้างและเส้นย่อยดูการแกว่งภายในโครงสร้างนั้น; ป้ายกำกับขึ้นกับกรอบเวลาที่ตั้ง.",
+  "common_mistakes_th": "ไม่มีเส้นแบ่งสากลระหว่าง major กับ internal; อย่าเปลี่ยน lookback เพื่อให้เส้นเข้ากับผลที่เกิดแล้ว.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

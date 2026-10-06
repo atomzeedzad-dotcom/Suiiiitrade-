@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-channels",
+  "name_en": "Parallel and regression channels",
+  "name_th": "กรอบราคาเส้นขนานและกรอบถดถอย",
+  "definition": "A channel contains a central or boundary trendline and an opposite boundary estimated from prior confirmed extrema or a regression residual envelope. A channel is not a forecast interval.",
+  "anchoring_rules": ["For parallel channels, derive the second boundary from opposite-side pivots available at the evaluation date.", "For regression channels, fit only the trailing historical prefix and specify the residual quantile or standard-deviation width."],
+  "validity_rules": ["Require multiple touches on both boundaries and report fit error/width.", "Treat parallel-pivot and regression channels as separate model families."],
+  "invalidation_rules": ["A close beyond a predeclared ATR buffer marks a channel break.", "Do not silently refit historical channel points when a new bar arrives; measure prefix-to-prefix changes."],
+  "subjectivity_level": "high before parametrization; medium after fit method, window, quantile, pivot side and break buffer are fixed.",
+  "parameters_to_test": ["parallel-pivot versus rolling regression", "window 60, 120, 180 bars", "residual envelope 1 or 2 standard deviations", "touch tolerance 0.25 or 0.5 ATR", "break confirmation close beyond 0.25 or 0.5 ATR"],
+  "sources": ["edwards-magee-2012", "lo-mamaysky-wang-2000", "park-irwin-2007"]
+}

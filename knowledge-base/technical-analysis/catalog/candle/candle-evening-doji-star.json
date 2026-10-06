@@ -1,0 +1,35 @@
+{
+  "id": "candle-evening-doji-star",
+  "name_en": "Evening Doji Star",
+  "name_th": "ดาวโดจิค่ำ",
+  "family": "candle",
+  "definition": "Boolean daily candle-shape rule returned by detectCandles() under its fixed OHLC ratios; reversal context is explicitly limited to the prior three closes.",
+  "definition_th": "ใช้กฎรูปร่างแท่งจาก detectCandles() ตามสัดส่วน OHLC ที่คงที่; บริบทก่อนหน้าใช้ราคาปิดย้อนหลังสามแท่งเท่านั้น.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "middleBodyMaxRange": 0.1,
+    "finalCloseBelowFirstBodyMidpoint": true
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily_equity_gaps",
+  "repaint_behavior": "Stable once the last required daily bar closes; trend context uses only prior closes.",
+  "sources": [
+    "nison-2001",
+    "stockcharts-candlestick-dictionary"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "ใช้โครงสร้าง evening star โดยเพิ่มเงื่อนไข body แท่งกลาง ≤10% ของช่วง.",
+  "professional_reading_th": "แท่งกลาง body เล็กกว่า morning/evening star ทั่วไปตาม threshold ของระบบ.",
+  "common_mistakes_th": "อย่าสรุปทิศทางจากแท่งกลางเพียงแท่งเดียว; ต้องครบสามแท่งตามนิยาม.",
+  "failure_modes_th": "นิยามดิจิทัลเป็นเกณฑ์ของระบบ รูปแบบสั้นมีสัญญาณรบกวนสูง และ daily bar ไม่เปิดเผยลำดับราคาในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

@@ -1,0 +1,39 @@
+# Fan lines
+
+**ชื่อภาษาไทย:** เส้นพัด
+
+**สถานะ:** Documented only
+
+**นิยาม:** A fan lines defined by explicit anchors, scale and as-of date.
+
+**คำอธิบาย:** นิยามเส้นพัดโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.
+
+**วิธีวาด/คำนวณ:** ใช้ pivot ต้นทางและปลายทางเดียวกันสร้างรังสีหลายเส้นตามอัตราส่วนมุมที่ระบุ พร้อมระบุวิธีแปลงราคาและเวลาเป็นพิกัด.
+
+**การอ่านเชิงวิชาชีพ:** เส้นพัดเป็นชุดมุมอ้างอิงที่เปรียบเทียบความเร็วของราคาในหลายสัดส่วน.
+
+**กฎจุดยึด:** Use only the named observations available at the as-of daily bar; store date/index for every anchor.
+
+**เกณฑ์ใช้ได้:** Apply the declared parameter values without hindsight changes.
+
+**การยืนยัน:** Record the first daily bar on which every required input is observable; do not backdate confirmation.
+
+**การยกเลิก:** The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.
+
+**พารามิเตอร์:** `{"status":"not_standardized","reason":"Fan lines require discretionary anchor selection and angle convention."}`
+
+**ความเป็นปรนัย:** semi; **ข้อมูล:** daily; **repaint:** Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.
+
+**ข้อผิดพลาดที่พบบ่อย:** มุมเปลี่ยนเมื่อเปลี่ยนสเกลหรือขนาดหน้าจอ; ไม่ควรตีความองศาบนภาพเป็นค่าคงที่ของตลาด.
+
+**ข้อจำกัด:** เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.
+
+**เหตุผลที่ยังไม่ implement:** Fan lines require discretionary anchor selection and angle convention.
+
+**ผล synthetic benchmark:** Not measured for this individual item.
+
+**ตัวอย่าง:** Example status: not_applicable_documented_only.
+
+**Sources:** `edwards-magee-2012`, `lo-mamaysky-wang-2000`
+
+ตัวเลข benchmark วัดการจำแนก geometry บนข้อมูลสังเคราะห์เท่านั้น ไม่ใช่ความน่าเชื่อถือในตลาด.

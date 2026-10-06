@@ -1,0 +1,39 @@
+{
+  "id": "rectangle",
+  "name_en": "Rectangle",
+  "name_th": "กรอบสี่เหลี่ยม",
+  "family": "chart",
+  "definition": "At least two confirmed pivot highs cluster within 0.5 ATR of the top and two confirmed pivot lows cluster within 0.5 ATR of the bottom; a close 0.1 ATR beyond the prior range confirms a breakout.",
+  "definition_th": "มี pivot high ที่ยืนยันแล้วอย่างน้อยสองจุดใกล้ขอบบนภายใน 0.5 ATR และ pivot low อย่างน้อยสองจุดใกล้ขอบล่าง; ราคาปิดทะลุกรอบเดิม 0.1 ATR จึงยืนยัน.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "First close at least 0.1 ATR beyond the prior range.",
+  "parameters": {
+    "lookback": 60,
+    "pivotWidth": 2,
+    "toleranceAtr": 0.5,
+    "breakoutAtr": 0.1,
+    "minTouches": 2,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "รวมยอดและฐาน pivot ที่ยืนยันแล้วเป็นขอบบน/ล่าง; ตรวจ breakout ด้วยราคาปิดเทียบกรอบเดิมและ buffer ATR.",
+  "professional_reading_th": "กรอบสี่เหลี่ยมสรุประดับที่ราคากลับเข้าออกหลายครั้ง; การปิดนอกกรอบคือเงื่อนไขยืนยันที่แยกกัน.",
+  "common_mistakes_th": "อย่านับการแตะระดับเป็นจำนวนอิสระเมื่อหลาย pivot อยู่ติดกัน และอย่าเลื่อนกรอบหลัง breakout.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "harmonic-deep-crab",
+  "name_en": "Deep Crab harmonic candidate",
+  "name_th": "ดีพแครบ harmonic candidate",
+  "family": "harmonic",
+  "definition": "Deep Crab candidate applies the explicit ratio convention: B/XA=0.886±0.03; D/XA extension=1.618±0.03; BC/AB 2.24–3.618.",
+  "definition_th": "ดีพแครบ ใช้อัตราส่วน convention ที่ระบุชัด: B/XA=0.886±0.03; D/XA extension=1.618±0.03; BC/AB 2.24–3.618.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "ratioConvention": "B/XA=0.886±0.03; D/XA extension=1.618±0.03; BC/AB 2.24–3.618.",
+    "ratioTolerance": 0.03,
+    "pivotWidth": 3
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Pivot sequence is provisional until the final leg is confirmed; candidate can disappear as pivots update.",
+  "sources": [
+    "carney-deep-crab"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "เรียง pivot ที่ยืนยันแล้วและคำนวณอัตราส่วนของแต่ละขาเทียบกับขอบเขตที่ระบุ.",
+  "professional_reading_th": "แสดง candidate และตัวเลข ratio เพื่อการศึกษา โดยแยกจากการยืนยันราคา.",
+  "common_mistakes_th": "อย่าขยับ pivot/tolerance หลังเห็นผล และอย่ารวม ratio variants โดยไม่นับจำนวนการลอง.",
+  "failure_modes_th": "ชื่อลายมีหลายสำนักและช่วงตัวเลขต่างกัน; candidate ratio ไม่ได้พิสูจน์การกลับตัว.",
+  "benchmark": {
+    "id": "harmonic_deep_crab",
+    "windows": 90,
+    "windowsWithCandidates": 0,
+    "falsePositiveCandidates": 0,
+    "totalBars": 10800,
+    "precision": null,
+    "recall": null,
+    "falsePositivesPer1000Bars": 0,
+    "falsePositiveWindowRate": 0,
+    "method": "seeded_random_walk_harmonic_false_positive_audit"
+  },
+  "worked_example": {
+    "status": "no_positive_real_examples_found",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  },
+  "reliability_flag": "random_walk_false_positive_only"
+}

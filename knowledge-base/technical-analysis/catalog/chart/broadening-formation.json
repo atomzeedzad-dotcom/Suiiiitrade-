@@ -1,0 +1,40 @@
+{
+  "id": "broadening-formation",
+  "name_en": "Broadening formation",
+  "name_th": "รูปแบบขยายกว้าง",
+  "family": "chart",
+  "definition": "At least three confirmed highs rise successively and three confirmed lows fall successively over 20–120 bars; the outer range must expand by at least 1 ATR; confirm only after a close outside the latest boundary.",
+  "definition_th": "pivot high ที่ยืนยันแล้วอย่างน้อยสามจุดสูงขึ้นต่อเนื่องและ pivot low สามจุดต่ำลงต่อเนื่องใน 20–120 แท่ง; ช่วงระหว่างขอบต้องขยายอย่างน้อย 1 ATR; ยืนยันเมื่อราคาปิดทะลุขอบล่าสุด.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "lookback": [
+      20,
+      120
+    ],
+    "minPivotsPerSide": 3,
+    "minRangeExpansionAtr": 1,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The objective geometry and confirmation test are not implemented as a reproducible detector.",
+  "how_drawn_th": "ตรวจยอดสูงขึ้นและฐานต่ำลงจาก pivot หลายจุด พร้อมวัดการขยายของช่วงราคาในหน้าต่างที่กำหนด.",
+  "professional_reading_th": "กรอบที่กว้างขึ้นบ่งชี้ช่วงแกว่งที่เพิ่ม; บันทึก close นอกขอบล่าสุดเป็นเหตุการณ์ยืนยัน.",
+  "common_mistakes_th": "อย่าใช้ pivot ที่ยังไม่ยืนยัน และอย่ามองการแกว่งกว้างเป็นหลักฐานของทิศทาง.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

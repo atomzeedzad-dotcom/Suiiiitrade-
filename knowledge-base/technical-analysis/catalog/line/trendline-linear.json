@@ -1,0 +1,35 @@
+{
+  "id": "trendline-linear",
+  "name_en": "Linear-scale trendline",
+  "name_th": "เส้นแนวโน้มมาตราส่วนเชิงเส้น",
+  "family": "line",
+  "definition": "A linear-scale trendline defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นแนวโน้มมาตราส่วนเชิงเส้นโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "The causal line engine fits log(price); a separate linear-price trendline implementation is not present."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The causal line engine fits log(price); a separate linear-price trendline implementation is not present.",
+  "how_drawn_th": "คำนวณเส้นตรงบนราคาแบบจุดต่อจุดจาก pivot ที่ยืนยันแล้ว โดยเก็บวันและค่าราคาของทุก anchor.",
+  "professional_reading_th": "แสดงการเปลี่ยนแปลงเป็นจำนวนหน่วยราคาต่อแท่งในหน้าต่างที่เลือก.",
+  "common_mistakes_th": "สินทรัพย์ที่ราคาเปลี่ยนหลายเท่าอาจทำให้ความชันแบบ linear อ่านผิดสัดส่วนเมื่อดูระยะยาว.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

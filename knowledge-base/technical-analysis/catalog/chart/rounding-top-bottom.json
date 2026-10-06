@@ -1,0 +1,40 @@
+{
+  "id": "rounding-top-bottom",
+  "name_en": "Rounding top/bottom",
+  "name_th": "ยอด/ฐานโค้งมน",
+  "family": "chart",
+  "definition": "Across 40–120 bars, fit a quadratic curve to closes and require a single extremum within the middle third plus monotonic first differences on either side within a 0.5 ATR tolerance; confirm at the later range boundary break.",
+  "definition_th": "ใช้ราคาปิด 40–120 แท่ง fit เส้นโค้งกำลังสอง ต้องมีจุดสุดขั้วเดียวในช่วงหนึ่งในสามกลางและการเปลี่ยนแปลงก่อน/หลังส่วนใหญ่เป็นทิศเดียวภายใน tolerance 0.5 ATR; ยืนยันเมื่อราคาทะลุกรอบภายหลัง.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "lookback": [
+      40,
+      120
+    ],
+    "middleThirdExtremum": true,
+    "toleranceAtr": 0.5,
+    "confirmation": "range boundary close"
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The objective geometry and confirmation test are not implemented as a reproducible detector.",
+  "how_drawn_th": "fit รูปโค้งบนราคาปิดในหน้าต่างคงที่ ตรวจตำแหน่งจุดสุดขั้วและการเปลี่ยนแปลงก่อน/หลังตาม tolerance.",
+  "professional_reading_th": "ใช้สรุปการเปลี่ยนผ่านที่ค่อยเป็นค่อยไป; การทะลุกรอบภายหลังแยกจากการ fit รูปร่าง.",
+  "common_mistakes_th": "เส้นโค้งไวต่อ lookback และ outlier; ค่า fit สูงไม่ได้แปลว่ารูปแบบทำนายได้.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

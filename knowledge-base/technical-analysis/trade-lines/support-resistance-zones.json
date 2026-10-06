@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-support-resistance-zones",
+  "name_en": "Horizontal support and resistance zones",
+  "name_th": "โซนแนวรับและแนวต้านแนวนอน",
+  "definition": "A price area formed by clustering confirmed highs/lows within a predeclared volatility-scaled tolerance. A zone is not an exact price and does not guarantee a bounce.",
+  "anchoring_rules": ["Cluster confirmed highs and lows using information available through the evaluation close only.", "Store zone center, width, pivot count and most recent confirmed touch.", "Keep support and resistance role separate from the underlying cluster."],
+  "validity_rules": ["Require a minimum number of confirmed pivots or define a one-pivot candidate separately.", "Use fixed ATR or price-percent width and report sensitivity.", "Record a break only after the close crosses the zone boundary by the fixed buffer."],
+  "invalidation_rules": ["Close beyond the far zone boundary by the configured ATR buffer.", "A later close/retest may change the zone's descriptive role; it does not retroactively change its prior status."],
+  "subjectivity_level": "medium: clustering is reproducible after width, pivot width, timeframe and touch count are fixed.",
+  "parameters_to_test": ["pivot width 3, 4, 5", "zone half-width 0.25, 0.5, 1 ATR", "minimum 2 or 3 touches", "lookback 60, 120, 252 bars", "break close buffer 0.25, 0.5 ATR"],
+  "sources": ["osler-2000-sr", "osler-2001-2003-orders", "lo-mamaysky-wang-2000", "edwards-magee-2012"]
+}

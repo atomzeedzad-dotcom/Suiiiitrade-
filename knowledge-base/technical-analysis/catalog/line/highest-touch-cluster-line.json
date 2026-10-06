@@ -1,0 +1,35 @@
+{
+  "id": "highest-touch-cluster-line",
+  "name_en": "Highest-touch pivot-cluster line",
+  "name_th": "เส้นกลุ่ม pivot ที่แตะมากที่สุด",
+  "family": "line",
+  "definition": "A highest-touch pivot-cluster line defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นกลุ่ม pivot ที่แตะมากที่สุดโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "The engine emits two-pivot trendlines and horizontal zones; it does not select and fit a trendline from the densest pivot cluster."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The engine emits two-pivot trendlines and horizontal zones; it does not select and fit a trendline from the densest pivot cluster.",
+  "how_drawn_th": "รวม pivot ที่ยืนยันแล้วซึ่งอยู่ใกล้กันตาม tolerance ที่กำหนด แล้วเลือกกลุ่มที่มี anchor มากที่สุด.",
+  "professional_reading_th": "แสดงบริเวณราคาที่มีจุดสวิงซ้ำในข้อมูลย้อนหลัง โดยนับ high และ low ตามกฎเดียวกัน.",
+  "common_mistakes_th": "จำนวนแตะขึ้นกับ tolerance/lookback และไม่ได้ชั่งน้ำหนักปริมาณซื้อขายหรือคุณภาพการตอบสนอง.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

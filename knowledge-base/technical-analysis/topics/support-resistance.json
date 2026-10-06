@@ -1,0 +1,77 @@
+{
+  "what_it_measures_th": "ระบุโซนราคาจากจุดสูงต่ำในอดีตและตรวจการทะลุหรือสลับบทบาทด้วยราคาปิด",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดเหนือขอบบนของโซนแนวต้าน",
+    "bearish": "ราคาปิดต่ำกว่าขอบล่างของโซนแนวรับ",
+    "neutral": "ราคายังอยู่ในโซนหรือไม่ผ่านระดับสำคัญ"
+  },
+  "default_parameters": {
+    "lookbacks": [
+      20,
+      60
+    ],
+    "atrPeriod": 14,
+    "zoneHalfWidthAtr": 0.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Use a later close or volume expansion to confirm a breakout; confirmation is not guaranteed."
+  ],
+  "common_failure_modes": [
+    "Selecting levels after viewing future price.",
+    "Round-number levels vary by price scale and market convention."
+  ],
+  "best_market_regime": [
+    "range",
+    "trend"
+  ],
+  "timeframe_notes": "Prior highs/lows are computed using data available at that timestamp only.",
+  "parameters_to_test": [
+    "lookback: 20, 60, 120",
+    "zone half-width: 0.25, 0.5, 1.0 ATR"
+  ],
+  "sources": [
+    {
+      "title": "How to Read Stock Charts and Trading Patterns",
+      "publisher": "Charles Schwab",
+      "url": "https://www.schwab.com/learn/story/how-to-read-stock-charts-and-trading-patterns",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Average True Range (ATR)",
+      "publisher": "Fidelity Learning Center",
+      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/atr",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "support-resistance",
+  "tier": 1,
+  "name_en": "Support and resistance zones",
+  "name_th": "แนวรับและแนวต้านแบบโซน",
+  "what_it_measures": "Marks prior traded-price areas where a defined lookback found repeated extrema.",
+  "formula": "Candidate levels are confirmed swing highs/lows and prior 20/60-bar extrema. Zone around level L is [L - 0.5*ATR14, L + 0.5*ATR14]. A role reversal is recorded only after a close beyond the zone followed by a later retest close back on the breakout side.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]",
+    "ATR14",
+    "confirmed pivots"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close > resistance_zone_high"
+    ],
+    "bearish": [
+      "close < support_zone_low"
+    ],
+    "neutral": [
+      "close inside either zone"
+    ]
+  }
+}

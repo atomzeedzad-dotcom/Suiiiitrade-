@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-risk-sizing-costs",
+  "name_en": "Risk budget, portfolio constraints and trading costs",
+  "name_th": "งบความเสี่ยง ข้อจำกัดพอร์ต และต้นทุน",
+  "definition": "Position sizing maps a chosen account-risk scenario and stop distance to a hypothetical quantity; portfolio caps and trading frictions determine whether independent trade results could coexist.",
+  "anchoring_rules": ["Use a risk-fraction scenario only when equity/capital and executable prices are specified.", "Quantity=floor(equity × risk fraction / per-unit loss at stop), before lot-size, FX and gap adjustments.", "Track simultaneous positions, gross exposure and one active plan per symbol."],
+  "validity_rules": ["Include costs, gap/slippage caveat, maximum positions, per-trade risk and no overlapping symbol trades.", "Report drawdown from chronologically ordered portfolio equity, not shuffled trades."],
+  "invalidation_rules": ["Reject sizing when entry/stop are invalid or position/portfolio cap is breached.", "Do not treat commonly taught 1-2% risk fractions as universal or safe recommendations."],
+  "subjectivity_level": "medium: arithmetic is objective after account, risk budget and limits are supplied; choosing those assumptions is user-dependent.",
+  "parameters_to_test": ["risk fraction 0.5%, 1%, 2% as scenarios", "maximum concurrent positions 5, 10, 20", "risk cap 0.5-1% of equity per plan", "base and 2x round-trip cost sensitivity", "position overlap and gap-aware stop fills"],
+  "sources": ["park-irwin-2007", "wilder-1978"]
+}

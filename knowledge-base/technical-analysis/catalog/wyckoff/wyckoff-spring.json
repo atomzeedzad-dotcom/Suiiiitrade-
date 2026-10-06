@@ -1,0 +1,38 @@
+{
+  "id": "wyckoff-spring",
+  "name_en": "Wyckoff spring candidate",
+  "name_th": "Wyckoff spring เบื้องต้น",
+  "family": "wyckoff",
+  "definition": "A named price/volume method with an explicit daily-data availability rule.",
+  "definition_th": "แนวทางราคาหรือปริมาณที่ระบุข้อจำกัดของข้อมูลรายวันไว้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "function": "detectWyckoffCandidates",
+    "lookback": 20,
+    "penetrationAtr": 0,
+    "atrPeriod": 14,
+    "rule": "low below prior range floor then close above it"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Rule candidates are timestamped on the observed bar; phase labels remain non-machine conclusions.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "รายงาน checklist ที่คำนวณได้ เช่น range, spread, close location และการทดสอบขอบช่วง.",
+  "professional_reading_th": "ใช้เป็นรายการสังเกตการณ์แยกจากการระบุ phase ด้วยดุลยพินิจ.",
+  "common_mistakes_th": "อย่ารวม checklist หลายข้อเป็นชื่อ phase ที่แน่นอนโดยไม่มีผู้ตรวจ.",
+  "failure_modes_th": "บริบท Wyckoff และ VSA ใช้ดุลยพินิจ; daily bars ไม่มี intraday spread/tick sequence.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "gann-angles",
+  "name_en": "Gann-style angles",
+  "name_th": "มุมแบบ Gann",
+  "family": "channel",
+  "definition": "A parallel or regression-based channel family using a stated anchor and scale convention.",
+  "definition_th": "ตระกูล channel แบบขนานหรือ regression ที่ระบุจุดยึดและมาตราส่วน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "Anchor variants require analyst choices not uniquely recoverable from daily bars."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Rolling-fit endpoints update as new daily bars arrive.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Anchor variants require analyst choices not uniquely recoverable from daily bars.",
+  "how_drawn_th": "กำหนด anchor, หน่วยเวลา, หน่วยราคา และอัตราส่วนของแต่ละรังสีก่อนคำนวณเส้นมุม.",
+  "professional_reading_th": "แสดงการเปลี่ยนแปลงราคาต่อเวลาใน convention ที่เลือกเท่านั้น.",
+  "common_mistakes_th": "หนึ่งต่อหนึ่งไม่มีความหมายคงที่หากแกนเวลาและราคาไม่ normalize ตามกฎเดียวกัน.",
+  "failure_modes_th": "ผลขึ้นกับ lookback, scale และวิธีวัดความกว้าง; เป็นคำอธิบายย้อนหลังของหน้าต่าง.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

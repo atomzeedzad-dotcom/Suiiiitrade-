@@ -1,0 +1,751 @@
+// Messenger notifications: per-user settings, server copy of the watchlist, price rules, and a job
+// that turns real news/price data into outbox rows and delivers them within Meta's rules.
+// Tables: supabase/notifications.sql. Everything here runs with the service role, so every query
+// is filtered by the user id taken from the verified session, never from the request body.
+const crypto = require('crypto');
+const { SYMBOL_RE } = require('../middleware/validate');
+
+const CATEGORY_MODES = ['off', 'instant', 'digest'];
+const TIMEZONES = ['Asia/Bangkok', 'Asia/Singapore', 'Asia/Tokyo', 'Asia/Hong_Kong', 'Europe/London', 'America/New_York', 'UTC'];
+const DEFAULTS = Object.freeze({
+    enabled: false, timezone: 'Asia/Bangkok', daily_max: 10,
+    quiet_enabled: true, quiet_start: 22 * 60, quiet_end: 7 * 60, digest_hour: 8,
+    watch_news: 'instant', holding_news: 'instant', econ_news: 'digest', econ_calendar: 'digest',
+    price_alerts: 'instant', news_cooldown_min: 60, window_reminder: true
+});
+const MAX_WATCHLIST = 100;
+const MAX_RULES = 50;
+const NEWS_LOOKBACK_MS = 12 * 3600e3;
+const MAX_SENDS_PER_USER_RUN = 10;
+const MAX_ATTEMPTS = 4;
+const DIGEST_ITEMS = 10;
+const CATEGORY_ORDER = { price: 0, holding_news: 1, watch_news: 2, econ_calendar: 3, econ_news: 4, system: 5, digest: 6 };
+const CATEGORY_LABEL = {
+    watch_news: 'ข่าวหุ้นใน Watchlist', holding_news: 'ข่าวหุ้นในพอร์ต', econ_news: 'ข่าวเศรษฐกิจ',
+    econ_calendar: 'ปฏิทินเศรษฐกิจ', price: 'แจ้งเตือนราคา', digest: 'สรุปรวม', system: 'ระบบ'
+};
+// Major US releases on FRED's release calendar (ids verified against /fred/releases).
+const FRED_RELEASES = {
+    10: 'ดัชนีราคาผู้บริโภค (CPI)', 50: 'รายงานการจ้างงาน (Employment Situation)', 53: 'GDP สหรัฐ',
+    54: 'รายได้และการใช้จ่ายส่วนบุคคล (PCE)', 46: 'ดัชนีราคาผู้ผลิต (PPI)', 9: 'ยอดค้าปลีก (Retail Sales)'
+};
+
+let deps = null;
+function configure(d) { deps = d; }
+const db = () => deps.database();
+
+// ---------- small helpers ----------
+const sha1 = (s) => crypto.createHash('sha1').update(String(s)).digest('hex').slice(0, 24);
+const normTitle = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9ก-๙ ]/g, '').replace(/\s+/g, ' ').trim();
+const clampInt = (v, lo, hi, fallback) => { const n = Number(v); return Number.isInteger(n) && n >= lo && n <= hi ? n : fallback; };
+const validationError = (message) => Object.assign(new Error(message), { status: 400 });
+
+function normSymbol(v) {
+    const s = String(v || '').trim().toUpperCase();
+    return SYMBOL_RE.test(s) ? s : null;
+}
+
+function validTimezone(tz) {
+    if (!TIMEZONES.includes(tz)) return false;
+    try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return true; } catch (_) { return false; }
+}
+
+function localParts(tz, date = new Date()) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(date).map((x) => [x.type, x.value]));
+    return { day: `${p.year}-${p.month}-${p.day}`, minutes: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+function inQuietHours(s, minutes) {
+    if (!s.quiet_enabled || s.quiet_start === s.quiet_end) return false;
+    return s.quiet_start < s.quiet_end
+        ? minutes >= s.quiet_start && minutes < s.quiet_end
+        : minutes >= s.quiet_start || minutes < s.quiet_end;
+}
+
+function fmtTime(iso, tz) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('th-TH', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+}
+
+async function mapLimit(items, limit, fn) {
+    const out = new Array(items.length);
+    let next = 0;
+    const worker = async () => { while (next < items.length) { const i = next++; out[i] = await fn(items[i], i); } };
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+    return out;
+}
+
+function log(event, fields) {
+    console.log(JSON.stringify({ evt: 'notify_' + event, ...fields }));
+}
+
+// ---------- settings ----------
+function normalizeSettings(input, previous) {
+    if (!input || typeof input !== 'object') throw validationError('Invalid settings');
+    const base = { ...DEFAULTS, ...(previous || {}) };
+    const out = {};
+    out.enabled = typeof input.enabled === 'boolean' ? input.enabled : base.enabled;
+    out.timezone = input.timezone === undefined ? base.timezone : String(input.timezone);
+    if (!validTimezone(out.timezone)) throw validationError('Unsupported timezone');
+    out.daily_max = input.daily_max === undefined ? base.daily_max : clampInt(input.daily_max, 1, 50, null);
+    if (out.daily_max === null) throw validationError('Daily maximum must be 1-50');
+    out.quiet_enabled = typeof input.quiet_enabled === 'boolean' ? input.quiet_enabled : base.quiet_enabled;
+    for (const k of ['quiet_start', 'quiet_end']) {
+        out[k] = input[k] === undefined ? base[k] : clampInt(input[k], 0, 1439, null);
+        if (out[k] === null) throw validationError('Invalid quiet hours');
+    }
+    out.digest_hour = input.digest_hour === undefined ? base.digest_hour : clampInt(input.digest_hour, 0, 23, null);
+    if (out.digest_hour === null) throw validationError('Invalid digest time');
+    for (const k of ['watch_news', 'holding_news', 'econ_news', 'econ_calendar']) {
+        out[k] = input[k] === undefined ? base[k] : String(input[k]);
+        if (!CATEGORY_MODES.includes(out[k])) throw validationError('Invalid mode for ' + k);
+    }
+    // each stock story is its own message, so stock news has no digest mode
+    for (const k of ['watch_news', 'holding_news']) if (out[k] === 'digest') out[k] = 'instant';
+    out.price_alerts = input.price_alerts === undefined ? base.price_alerts : String(input.price_alerts);
+    if (!['off', 'instant'].includes(out.price_alerts)) throw validationError('Invalid mode for price_alerts');
+    out.news_cooldown_min = input.news_cooldown_min === undefined ? base.news_cooldown_min : clampInt(input.news_cooldown_min, 0, 1440, null);
+    if (out.news_cooldown_min === null) throw validationError('Invalid cooldown');
+    out.window_reminder = typeof input.window_reminder === 'boolean' ? input.window_reminder : base.window_reminder;
+    return out;
+}
+
+async function getSettings(userId) {
+    const { data, error } = await db().from('notification_settings').select('*').eq('user_id', userId).maybeSingle();
+    if (error) throw error;
+    const s = { ...DEFAULTS, ...(data || {}) };
+    delete s.user_id;
+    for (const k of ['watch_news', 'holding_news']) if (s[k] === 'digest') s[k] = 'instant';
+    return { settings: s, saved: !!data };
+}
+
+async function saveSettings(userId, input) {
+    const { settings: prev, saved } = await getSettings(userId);
+    const next = normalizeSettings(input, prev);
+    const row = { user_id: userId, ...next, updated_at: new Date().toISOString() };
+    // Stories older than the moment notifications were switched on are never sent (no backlog flood).
+    if (next.enabled && (!saved || !prev.enabled || !prev.activated_at)) row.activated_at = new Date().toISOString();
+    const { error } = await db().from('notification_settings').upsert(row, { onConflict: 'user_id' });
+    if (error) throw error;
+    return getSettings(userId);
+}
+
+// ---------- watchlist mirror ----------
+async function syncWatchlist(userId, items) {
+    if (!Array.isArray(items)) throw validationError('Invalid watchlist');
+    const map = new Map();
+    for (const it of items.slice(0, MAX_WATCHLIST)) {
+        const symbol = normSymbol(it && it.symbol);
+        if (symbol && !map.has(symbol)) map.set(symbol, String((it && it.name) || '').slice(0, 120));
+    }
+    const client = db();
+    const { data: existing, error: readError } = await client.from('notification_watchlist').select('symbol').eq('user_id', userId);
+    if (readError) throw readError;
+    const remove = (existing || []).map((r) => r.symbol).filter((s) => !map.has(s));
+    if (remove.length) {
+        const { error } = await client.from('notification_watchlist').delete().eq('user_id', userId).in('symbol', remove);
+        if (error) throw error;
+    }
+    if (map.size) {
+        const rows = [...map].map(([symbol, name]) => ({ user_id: userId, symbol, name }));
+        const { error } = await client.from('notification_watchlist').upsert(rows, { onConflict: 'user_id,symbol' });
+        if (error) throw error;
+    }
+    return { count: map.size };
+}
+
+// ---------- price rules ----------
+const RULE_FIELDS = 'id, symbol, direction, target, rearm_pct, active, state, trigger_count, last_price, last_checked_at, last_triggered_at, last_error, created_at';
+
+function normalizeRule(input, partial) {
+    if (!input || typeof input !== 'object') throw validationError('Invalid rule');
+    const out = {};
+    if (!partial || input.symbol !== undefined) {
+        out.symbol = normSymbol(input.symbol);
+        if (!out.symbol) throw validationError('Invalid symbol');
+    }
+    if (!partial || input.direction !== undefined) {
+        if (!['above', 'below'].includes(input.direction)) throw validationError('Direction must be above or below');
+        out.direction = input.direction;
+    }
+    if (!partial || input.target !== undefined) {
+        const t = Number(input.target);
+        if (!Number.isFinite(t) || t <= 0 || t > 1e9) throw validationError('Target price must be a positive number');
+        out.target = Math.round(t * 1e6) / 1e6;
+    }
+    if (input.rearm_pct !== undefined) {
+        const r = Number(input.rearm_pct);
+        if (!Number.isFinite(r) || r < 0 || r > 50) throw validationError('Re-arm distance must be 0-50%');
+        out.rearm_pct = Math.round(r * 1000) / 1000;
+    }
+    if (input.active !== undefined) {
+        if (typeof input.active !== 'boolean') throw validationError('Invalid active flag');
+        out.active = input.active;
+    }
+    return out;
+}
+
+async function listRules(userId) {
+    const { data, error } = await db().from('price_alert_rules').select(RULE_FIELDS).eq('user_id', userId).order('created_at', { ascending: true });
+    if (error) throw error;
+    return data || [];
+}
+
+async function createRule(userId, input) {
+    const rule = normalizeRule(input, false);
+    const client = db();
+    const { count, error: countError } = await client.from('price_alert_rules').select('id', { count: 'exact', head: true }).eq('user_id', userId);
+    if (countError) throw countError;
+    if ((count || 0) >= MAX_RULES) throw validationError(`ตั้งได้สูงสุด ${MAX_RULES} กฎ`);
+    const { data, error } = await client.from('price_alert_rules').insert({ user_id: userId, ...rule }).select(RULE_FIELDS).single();
+    if (error) {
+        if (error.code === '23505') throw validationError('มีกฎนี้อยู่แล้ว');
+        throw error;
+    }
+    return data;
+}
+
+async function updateRule(userId, id, input) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(id))) throw validationError('Invalid rule id');
+    const patch = normalizeRule(input, true);
+    // Changing the target or direction starts a fresh cycle; resuming a paused rule does too.
+    if (patch.target !== undefined || patch.direction !== undefined || patch.symbol !== undefined || patch.active === true) {
+        patch.state = 'armed';
+        patch.last_error = null;
+    }
+    patch.updated_at = new Date().toISOString();
+    const { data, error } = await db().from('price_alert_rules').update(patch).eq('id', id).eq('user_id', userId).select(RULE_FIELDS).maybeSingle();
+    if (error) {
+        if (error.code === '23505') throw validationError('มีกฎนี้อยู่แล้ว');
+        throw error;
+    }
+    if (!data) throw Object.assign(new Error('Rule not found'), { status: 404 });
+    return data;
+}
+
+async function deleteRule(userId, id) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(id))) throw validationError('Invalid rule id');
+    const { error } = await db().from('price_alert_rules').delete().eq('id', id).eq('user_id', userId);
+    if (error) throw error;
+}
+
+// ---------- history ----------
+async function history(userId, limit = 40) {
+    const { data, error } = await db().from('notification_outbox')
+        .select('id, category, title, symbols, status, reason, created_at, sent_at, event_at, url')
+        .eq('user_id', userId).neq('status', 'digested')
+        .order('created_at', { ascending: false }).limit(Math.min(100, limit));
+    if (error) throw error;
+    return (data || []).map((r) => ({ ...r, category_label: CATEGORY_LABEL[r.category] || r.category }));
+}
+
+// ---------- sources ----------
+function heldSymbols(holdings) {
+    const qty = new Map();
+    for (const t of Array.isArray(holdings) ? holdings : []) {
+        const sym = normSymbol(t && t.symbol);
+        const q = Number(t && t.qty);
+        if (!sym || !Number.isFinite(q)) continue;
+        const type = String((t && t.type) || '').toUpperCase();
+        const sign = type === 'SELL' ? -1 : (type === 'BUY' || type === '') ? 1 : 0;
+        qty.set(sym, (qty.get(sym) || 0) + sign * q);
+    }
+    return [...qty].filter(([, q]) => q > 1e-9).map(([s]) => s);
+}
+
+let fredCache = { t: 0, v: [] };
+async function fredEvents() {
+    if (Date.now() - fredCache.t < 6 * 3600e3) return fredCache.v;
+    if (!deps.fredPool || !deps.fredPool.keys().length) return [];
+    const today = new Date().toISOString().slice(0, 10);
+    const out = [];
+    await mapLimit(Object.keys(FRED_RELEASES), 3, async (id) => {
+        try {
+            const dates = await deps.fredPool.run(async (api_key) => {
+                const r = await deps.axios.get('https://api.stlouisfed.org/fred/release/dates', {
+                    params: { api_key, file_type: 'json', release_id: id, realtime_start: today, realtime_end: '9999-12-31', include_release_dates_with_no_data: 'true', sort_order: 'asc', limit: 5 },
+                    timeout: 12000, validateStatus: () => true
+                });
+                if (r.status === 429 || r.status === 401 || r.status === 403) throw deps.keyHttpError(r.status, 'fred ' + r.status);
+                if (r.status >= 400) throw deps.keyHttpError(r.status, 'fred ' + r.status);
+                return (r.data && r.data.release_dates) || [];
+            }, { attempts: 2 });
+            dates.slice(0, 3).forEach((d) => out.push({ id: Number(id), date: d.date, name: FRED_RELEASES[id] }));
+        } catch (e) {
+            log('source_error', { source: 'fred', release: Number(id), reason: e.status || e.code || 'error' });
+        }
+    });
+    fredCache = { t: Date.now(), v: out };
+    return out;
+}
+
+// ---------- message text (headlines are kept as published; nothing is summarised) ----------
+// Stock news: one story per message. Tickers come first; the body is the publisher's own summary
+// (meta description of the article), never generated text. No link, by the user's choice.
+function newsMessage(story, reasons, tz) {
+    const why = [reasons.holding && 'ถืออยู่ในพอร์ต', reasons.watch && 'อยู่ใน Watchlist'].filter(Boolean).join(' · ');
+    const lines = [`[ข่าวหุ้น] ${story.symbols.join(' · ')}`];
+    if (why) lines.push(why);
+    lines.push('', story.title);
+    if (story.summary) lines.push('', story.summary);
+    lines.push('', `ที่มา: ${story.publisher}${story.time ? ' · ' + fmtTime(story.time, tz) : ''}`);
+    return { title: story.title.slice(0, 300), body: lines.join('\n').slice(0, 2000) };
+}
+
+function econNewsMessage(item, tz) {
+    const summary = String(item.summary || '').replace(/\s+/g, ' ').trim();
+    return {
+        title: item.title.slice(0, 300),
+        body: `[ข่าวเศรษฐกิจ]\n\n${item.title}${summary.length >= 30 ? '\n\n' + summary.slice(0, 600) : ''}\n\nที่มา: CNBC Economy${item.time ? ' · ' + fmtTime(item.time, tz) : ''}`.slice(0, 2000)
+    };
+}
+
+function calendarMessage(ev) {
+    return {
+        title: `วันนี้มีกำหนดประกาศ ${ev.name}`,
+        body: `[ปฏิทินเศรษฐกิจ] วันนี้ (${ev.date} ตามปฏิทินสหรัฐ) มีกำหนดประกาศ ${ev.name}\nที่มา: FRED release calendar (ไม่มีเวลาประกาศแน่นอนในแหล่งข้อมูล)\nhttps://fred.stlouisfed.org/releases/${ev.id}`
+    };
+}
+
+function priceMessage(rule, q, tz) {
+    const dirText = rule.direction === 'above' ? 'ขึ้นถึงหรือเกินเป้า' : 'ลงถึงหรือต่ำกว่าเป้า';
+    const cmp = rule.direction === 'above' ? '≥' : '≤';
+    const cur = q.currency ? ' ' + q.currency : '';
+    const asOf = q.asOf ? ` · ข้อมูล ณ ${q.asOf}` : '';
+    return {
+        title: `${rule.symbol} ${dirText}`,
+        body: `[แจ้งเตือนราคา] ${rule.symbol} ${dirText}\nราคาล่าสุด ${Number(q.last).toLocaleString('en-US', { maximumFractionDigits: 4 })}${cur} (ตั้งไว้ ${cmp} ${Number(rule.target).toLocaleString('en-US', { maximumFractionDigits: 6 })})\nแหล่งข้อมูล: ${q.source || 'ไม่ระบุ'}${asOf} · ตรวจเมื่อ ${fmtTime(q.fetchedAt || new Date().toISOString(), tz)}`
+    };
+}
+
+// ---------- the job ----------
+async function eligibleUsers(onlyUserId) {
+    let query = db().from('notification_settings').select('*').eq('enabled', true).limit(500);
+    if (onlyUserId) query = query.eq('user_id', onlyUserId);
+    const { data: settings, error } = await query;
+    if (error) throw error;
+    if (!settings || !settings.length) return [];
+    const ids = settings.map((s) => s.user_id);
+    const { data: links, error: linkError } = await db().from('messenger_links').select('user_id, psid, enabled, last_inbound_at').in('user_id', ids);
+    if (linkError) throw linkError;
+    const linkBy = new Map((links || []).filter((l) => l.enabled).map((l) => [l.user_id, l]));
+    return settings.filter((s) => linkBy.has(s.user_id)).map((s) => ({ settings: s, link: linkBy.get(s.user_id) }));
+}
+
+// Every row gets the same key set: a bulk insert fills keys missing from a row with NULL (not the column
+// default), which would violate NOT NULL on symbols.
+const OUTBOX_DEFAULTS = { url: null, symbols: [], event_at: null, expires_at: null, status: 'queued' };
+
+async function insertCandidates(rows, stats) {
+    if (!rows.length) return;
+    for (let i = 0; i < rows.length; i += 200) {
+        const chunk = rows.slice(i, i + 200).map((r) => ({ ...OUTBOX_DEFAULTS, ...r }));
+        const { data, error } = await db().from('notification_outbox')
+            .upsert(chunk, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id');
+        if (error) throw error;
+        stats.queued += (data || []).length;
+    }
+}
+
+async function collectNews(users, deadline, stats) {
+    const wantNews = users.filter((u) => u.settings.watch_news !== 'off' || u.settings.holding_news !== 'off');
+    if (!wantNews.length) return [];
+    const ids = wantNews.map((u) => u.settings.user_id);
+    const [{ data: wl, error: wlError }, { data: pf, error: pfError }] = await Promise.all([
+        db().from('notification_watchlist').select('user_id, symbol').in('user_id', ids),
+        db().from('portfolios').select('user_id, holdings').in('user_id', ids)
+    ]);
+    if (wlError) throw wlError;
+    if (pfError) throw pfError;
+    const watchBy = new Map(), holdBy = new Map();
+    (wl || []).forEach((r) => { if (!watchBy.has(r.user_id)) watchBy.set(r.user_id, new Set()); watchBy.get(r.user_id).add(r.symbol); });
+    (pf || []).forEach((r) => holdBy.set(r.user_id, new Set(heldSymbols(r.holdings))));
+
+    const symbols = new Set();
+    for (const u of wantNews) {
+        if (u.settings.watch_news !== 'off') (watchBy.get(u.settings.user_id) || []).forEach((s) => symbols.add(s));
+        if (u.settings.holding_news !== 'off') (holdBy.get(u.settings.user_id) || []).forEach((s) => symbols.add(s));
+    }
+    const list = [...symbols].slice(0, 60);
+    stats.symbols = list.length;
+    const yf = deps.createYahooClient();
+    const stories = new Map(); // title fingerprint -> story with the app symbols it is about
+    const since = Date.now() - NEWS_LOOKBACK_MS;
+    await mapLimit(list, 4, async (sym) => {
+        if (Date.now() > deadline) return;
+        const ySym = deps.toYahooSymbol(sym);
+        let items = [];
+        try { items = await deps.marketNews.tickerNews(yf, ySym); }
+        catch (e) { log('source_error', { source: 'yahoo_ticker', reason: e.code || 'error' }); return; }
+        for (const n of items) {
+            const t = Date.parse(n.time || '');
+            if (!Number.isFinite(t) || t < since) continue;
+            if (!n.relatedTickers.includes(ySym)) continue; // matched by Yahoo metadata only
+            const key = sha1(normTitle(n.title));
+            if (!stories.has(key)) stories.set(key, { ...n, key, time: n.time, symbols: [] });
+            const st = stories.get(key);
+            if (!st.symbols.includes(sym)) st.symbols.push(sym);
+        }
+    });
+    stats.stories = stories.size;
+
+    // publisher summaries only for stories that match at least one user's symbols
+    const wanted = new Set();
+    for (const u of wantNews) {
+        const w = watchBy.get(u.settings.user_id) || new Set(), h = holdBy.get(u.settings.user_id) || new Set();
+        for (const st of stories.values()) if (st.symbols.some((x) => w.has(x) || h.has(x))) wanted.add(st.key);
+    }
+    await mapLimit([...wanted].map((k) => stories.get(k)), 4, async (st) => {
+        if (Date.now() > deadline) return;
+        try { st.summary = await deps.marketNews.articleSummary(st.link); } catch (_) { st.summary = null; }
+    });
+
+    const rows = [];
+    for (const u of wantNews) {
+        const s = u.settings;
+        const since2 = Math.max(since, Date.parse(s.activated_at || 0) || 0);
+        const watch = watchBy.get(s.user_id) || new Set();
+        const hold = holdBy.get(s.user_id) || new Set();
+        for (const st of stories.values()) {
+            if (Date.parse(st.time) < since2) continue;
+            const holding = s.holding_news !== 'off' && st.symbols.some((x) => hold.has(x));
+            const watching = s.watch_news !== 'off' && st.symbols.some((x) => watch.has(x));
+            if (!holding && !watching) continue;
+            const category = holding ? 'holding_news' : 'watch_news';
+            const mine = st.symbols.filter((x) => hold.has(x) || watch.has(x));
+            const msg = newsMessage({ ...st, symbols: mine }, { holding: st.symbols.some((x) => hold.has(x)), watch: st.symbols.some((x) => watch.has(x)) }, s.timezone);
+            rows.push({
+                user_id: s.user_id, category, dedupe_key: 'news2:' + st.key, title: msg.title, body: msg.body,
+                url: st.link, symbols: mine, event_at: st.time, status: 'queued',
+                expires_at: new Date(Date.now() + 24 * 3600e3).toISOString()
+            });
+        }
+    }
+    return rows;
+}
+
+async function collectEconomy(users, stats) {
+    const rows = [];
+    const newsUsers = users.filter((u) => u.settings.econ_news !== 'off');
+    const calUsers = users.filter((u) => u.settings.econ_calendar !== 'off');
+    if (newsUsers.length) {
+        let items = [];
+        try { items = await deps.marketNews.economyNews(); } catch (e) { log('source_error', { source: 'cnbc_economy', reason: e.code || 'error' }); }
+        const recent = items.filter((n) => Date.parse(n.time || '') >= Date.now() - NEWS_LOOKBACK_MS)
+            .sort((a, b) => Date.parse(b.time) - Date.parse(a.time)).slice(0, 3);
+        stats.econ_news = recent.length;
+        for (const u of newsUsers) {
+            const s = u.settings;
+            const since = Date.parse(s.activated_at || 0) || 0;
+            for (const n of recent) {
+                if (Date.parse(n.time) < since) continue;
+                const msg = econNewsMessage(n, s.timezone);
+                rows.push({
+                    user_id: s.user_id, category: 'econ_news', dedupe_key: 'econ:' + sha1(normTitle(n.title)),
+                    title: msg.title, body: msg.body, url: n.link, event_at: n.time,
+                    status: s.econ_news === 'digest' ? 'digest' : 'queued',
+                    expires_at: new Date(Date.now() + 36 * 3600e3).toISOString()
+                });
+            }
+        }
+    }
+    if (calUsers.length) {
+        const usDay = localParts('America/New_York').day;
+        const today = (await fredEvents()).filter((e) => e.date === usDay);
+        stats.econ_events = today.length;
+        for (const u of calUsers) {
+            for (const ev of today) {
+                const msg = calendarMessage(ev);
+                rows.push({
+                    user_id: u.settings.user_id, category: 'econ_calendar', dedupe_key: `cal:${ev.id}:${ev.date}`,
+                    title: msg.title, body: msg.body, url: `https://fred.stlouisfed.org/releases/${ev.id}`,
+                    event_at: new Date(ev.date + 'T12:00:00Z').toISOString(),
+                    status: u.settings.econ_calendar === 'digest' ? 'digest' : 'queued',
+                    expires_at: new Date(Date.now() + 24 * 3600e3).toISOString()
+                });
+            }
+        }
+    }
+    return rows;
+}
+
+// Crossing rule: an armed rule fires on the first fresh quote at or beyond the target (so a target
+// that is already passed when the rule is created fires on the next check). It then stays quiet
+// until the price moves back across the target by rearm_pct, which re-arms it for the next crossing.
+async function evaluatePrices(users, deadline, stats) {
+    const priceUsers = new Map(users.filter((u) => u.settings.price_alerts !== 'off').map((u) => [u.settings.user_id, u]));
+    if (!priceUsers.size) return [];
+    const { data: rules, error } = await db().from('price_alert_rules').select('*').eq('active', true).in('user_id', [...priceUsers.keys()]).limit(2000);
+    if (error) throw error;
+    if (!rules || !rules.length) return [];
+    const symbols = [...new Set(rules.map((r) => r.symbol))].slice(0, 100);
+    const quotes = new Map();
+    await mapLimit(symbols, 4, async (sym) => {
+        if (Date.now() > deadline) return;
+        try {
+            const q = await deps.getFastQuote(sym, { allowStale: false });
+            if (q && Number.isFinite(Number(q.last)) && Number(q.last) > 0 && !q.stale) quotes.set(sym, q);
+        } catch (_) { /* no quote: rule is left untouched */ }
+    });
+    stats.rules = rules.length;
+    stats.quotes = quotes.size;
+    const rows = [];
+    const now = new Date().toISOString();
+    for (const r of rules) {
+        const q = quotes.get(r.symbol);
+        if (!q) {
+            await db().from('price_alert_rules').update({ last_error: 'quote_unavailable', last_checked_at: now }).eq('id', r.id).eq('user_id', r.user_id);
+            continue;
+        }
+        const p = Number(q.last), target = Number(r.target), band = Number(r.rearm_pct) / 100;
+        const hit = r.direction === 'above' ? p >= target : p <= target;
+        const reset = r.direction === 'above' ? p < target * (1 - band) || (band === 0 && p < target) : p > target * (1 + band) || (band === 0 && p > target);
+        const base = { last_price: p, last_checked_at: now, last_error: null };
+        if (r.state === 'armed' && hit) {
+            // conditional update: only one job can move this rule from armed to triggered
+            const { data: moved, error: moveError } = await db().from('price_alert_rules')
+                .update({ ...base, state: 'triggered', trigger_count: r.trigger_count + 1, last_triggered_at: now })
+                .eq('id', r.id).eq('state', 'armed').eq('trigger_count', r.trigger_count).select('id');
+            if (moveError) throw moveError;
+            if (!moved || moved.length !== 1) continue;
+            const u = priceUsers.get(r.user_id);
+            const msg = priceMessage(r, q, u.settings.timezone);
+            rows.push({
+                user_id: r.user_id, category: 'price', dedupe_key: `price:${r.id}:${r.trigger_count + 1}`,
+                title: msg.title, body: msg.body, symbols: [r.symbol], event_at: now, status: 'queued',
+                expires_at: new Date(Date.now() + 6 * 3600e3).toISOString()
+            });
+            stats.triggered += 1;
+        } else if (r.state === 'triggered' && reset) {
+            await db().from('price_alert_rules').update({ ...base, state: 'armed' }).eq('id', r.id).eq('state', 'triggered');
+        } else {
+            await db().from('price_alert_rules').update(base).eq('id', r.id);
+        }
+    }
+    return rows;
+}
+
+async function setStatus(id, patch) {
+    await db().from('notification_outbox').update({ ...patch, updated_at: new Date().toISOString() }).eq('id', id);
+}
+
+async function deliverOne(row, u, localDay, stats) {
+    const { data: claim, error } = await db().rpc('claim_notification_send', {
+        p_id: row.id, p_user_id: u.settings.user_id, p_local_day: localDay, p_daily_max: u.settings.daily_max
+    });
+    if (error) throw error;
+    if (claim === 'limit') { stats.suppressed += 1; return 'limit'; }
+    if (claim !== 'claimed') return 'skip';
+    try {
+        await deps.sendText(u.link.psid, row.body);
+        await setStatus(row.id, { status: 'sent', sent_at: new Date().toISOString(), reason: null });
+        stats.sent += 1;
+        return 'sent';
+    } catch (e) {
+        const kind = e.notifyKind || 'transient';
+        const reason = e.notifyReason || 'send_error';
+        if (kind === 'window') {
+            await setStatus(row.id, { status: 'held', reason: 'window_closed', local_day: null });
+            stats.held += 1;
+            return 'window';
+        }
+        const attempts = (row.attempts || 0) + 1;
+        if (kind === 'permanent' || attempts >= MAX_ATTEMPTS) {
+            await setStatus(row.id, { status: 'failed', reason: (attempts >= MAX_ATTEMPTS && kind !== 'permanent' ? 'retry_exhausted_' : '') + reason, local_day: null });
+            stats.failed += 1;
+            log('delivery_failed', { category: row.category, reason, kind });
+            return kind === 'permanent' ? 'stop' : 'failed';
+        }
+        const wait = Math.min(60, 2 ** attempts) * 60e3;
+        await setStatus(row.id, { status: 'queued', reason: 'retry_' + reason, local_day: null, next_attempt_at: new Date(Date.now() + wait).toISOString() });
+        stats.retried += 1;
+        return 'retry';
+    }
+}
+
+async function deliverForUser(u, stats) {
+    const s = u.settings;
+    const nowIso = new Date().toISOString();
+    const client = db();
+    // housekeeping: expire old candidates; a row stuck in 'sending' is never re-sent (it may have gone out)
+    await client.from('notification_outbox').update({ status: 'suppressed', reason: 'expired', updated_at: nowIso })
+        .eq('user_id', s.user_id).in('status', ['queued', 'held', 'digest']).lt('expires_at', nowIso);
+    await client.from('notification_outbox').update({ status: 'failed', reason: 'unknown_after_send', updated_at: nowIso })
+        .eq('user_id', s.user_id).eq('status', 'sending').lt('updated_at', new Date(Date.now() - 15 * 60e3).toISOString());
+    // stock news queued in the old format (with link, bundled) is replaced by the 'news2:' rows
+    await client.from('notification_outbox').update({ status: 'suppressed', reason: 'format_changed', updated_at: nowIso })
+        .eq('user_id', s.user_id).in('status', ['queued', 'held', 'digest']).like('dedupe_key', 'news:%');
+
+    const { data: pending, error } = await client.from('notification_outbox')
+        .select('id, category, symbols, title, body, url, status, attempts, next_attempt_at, created_at')
+        .eq('user_id', s.user_id).in('status', ['queued', 'held', 'digest']).lte('next_attempt_at', nowIso)
+        .order('created_at', { ascending: true }).limit(200);
+    if (error) throw error;
+    const rows = pending || [];
+
+    if (!deps.windowOpen(u.link.last_inbound_at)) {
+        const ids = rows.filter((r) => r.status === 'queued').map((r) => r.id);
+        if (ids.length) await client.from('notification_outbox').update({ status: 'held', reason: 'window_closed', updated_at: nowIso }).in('id', ids).eq('user_id', s.user_id);
+        stats.held += ids.length;
+        return;
+    }
+    const { day, minutes } = localParts(s.timezone);
+    if (inQuietHours(s, minutes)) {
+        const ids = rows.filter((r) => r.status !== 'digest').map((r) => r.id);
+        if (ids.length) await client.from('notification_outbox').update({ reason: 'quiet_hours', updated_at: nowIso }).in('id', ids).eq('user_id', s.user_id);
+        return;
+    }
+
+    // news cooldown per symbol
+    const since = new Date(Date.now() - s.news_cooldown_min * 60e3).toISOString();
+    const { data: recent } = s.news_cooldown_min > 0
+        ? await client.from('notification_outbox').select('symbols').eq('user_id', s.user_id).eq('status', 'sent')
+            .in('category', ['watch_news', 'holding_news']).gte('sent_at', since)
+        : { data: [] };
+    const cooling = new Set((recent || []).flatMap((r) => r.symbols || []));
+
+    let sends = 0;
+    const isStockNews = (r) => r.category === 'watch_news' || r.category === 'holding_news';
+    const instant = rows.filter((r) => r.status !== 'digest' || isStockNews(r))
+        .sort((a, b) => (CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category]) || (Date.parse(a.created_at) - Date.parse(b.created_at)));
+    for (const r of instant) {
+        if (sends >= MAX_SENDS_PER_USER_RUN) break;
+        const isNews = r.category === 'watch_news' || r.category === 'holding_news';
+        if (isNews && (r.symbols || []).some((x) => cooling.has(x))) {
+            await setStatus(r.id, { reason: 'cooldown' });
+            continue;
+        }
+        const out = await deliverOne(r, u, day, stats);
+        if (out === 'sent') { sends += 1; if (isNews) (r.symbols || []).forEach((x) => cooling.add(x)); }
+        if (out === 'limit' || out === 'window' || out === 'stop') return out;
+    }
+
+    // digest: one message per local day at or after the chosen hour
+    const digestRows = rows.filter((r) => r.status === 'digest' && !isStockNews(r));
+    if (digestRows.length && minutes >= s.digest_hour * 60) {
+        const items = digestRows.sort((a, b) => CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category]).slice(0, 50);
+        const shown = items.slice(0, DIGEST_ITEMS);
+        const lines = shown.map((r, i) => `${i + 1}. [${CATEGORY_LABEL[r.category]}] ${r.title}`);
+        const more = items.length > shown.length ? `\nและอีก ${items.length - shown.length} รายการ ดูในเว็บ Portfolio Pro` : '';
+        const body = `[สรุปรวมประจำวัน ${day}] ${items.length} รายการ\n${lines.join('\n')}${more}`.slice(0, 2000);
+        const key = `digest:${day}`;
+        const { data: ins, error: insError } = await client.from('notification_outbox').upsert({
+            user_id: s.user_id, category: 'digest', dedupe_key: key, title: `สรุปรวม ${items.length} รายการ`, body,
+            status: 'queued', expires_at: new Date(Date.now() + 12 * 3600e3).toISOString()
+        }, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id, attempts, body, category');
+        if (insError) throw insError;
+        let digest = ins && ins[0];
+        if (!digest) {
+            const { data: existing } = await client.from('notification_outbox').select('id, attempts, body, category, status')
+                .eq('user_id', s.user_id).eq('dedupe_key', key).maybeSingle();
+            digest = existing && ['queued', 'held'].includes(existing.status) ? existing : null;
+        }
+        if (digest) {
+            const out = await deliverOne(digest, u, day, stats);
+            if (out === 'sent') {
+                await client.from('notification_outbox').update({ status: 'digested', digest_id: digest.id, updated_at: new Date().toISOString() })
+                    .in('id', items.map((r) => r.id)).eq('user_id', s.user_id);
+            } else if (out === 'limit') {
+                await client.from('notification_outbox').update({ status: 'suppressed', reason: 'daily_limit', updated_at: new Date().toISOString() })
+                    .in('id', items.map((r) => r.id)).eq('user_id', s.user_id);
+            }
+        }
+    }
+
+    // One reminder before the 24h window closes (sent inside the window, so it is allowed).
+    const age = Date.now() - Date.parse(u.link.last_inbound_at);
+    if (s.window_reminder && age > 20 * 3600e3 && age < 23.5 * 3600e3) {
+        const hours = Math.max(1, Math.round((24 * 3600e3 - age) / 3600e3));
+        const { data: rem } = await client.from('notification_outbox').upsert({
+            user_id: s.user_id, category: 'system', dedupe_key: 'reminder:' + u.link.last_inbound_at,
+            title: 'หน้าต่างรับแจ้งเตือนใกล้ปิด',
+            body: `อีกประมาณ ${hours} ชม. Messenger จะไม่อนุญาตให้ Portfolio Pro ส่งแจ้งเตือนให้คุณ ทักข้อความอะไรก็ได้ (เช่น "ต่อ") เพื่อรับแจ้งเตือนต่ออีก 24 ชม.`,
+            status: 'queued', expires_at: new Date(Date.now() + 3 * 3600e3).toISOString()
+        }, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id, attempts, body, category');
+        if (rem && rem[0]) await deliverOne(rem[0], u, day, stats);
+    }
+    return 'ok';
+}
+
+async function runJob({ trigger = 'manual', userId = null, budgetMs = 40000 } = {}) {
+    const started = Date.now();
+    const deadline = started + budgetMs;
+    const stats = { users: 0, symbols: 0, stories: 0, econ_news: 0, econ_events: 0, rules: 0, quotes: 0, triggered: 0, queued: 0, sent: 0, held: 0, suppressed: 0, failed: 0, retried: 0 };
+    const lockName = userId ? 'user:' + userId : 'notify-run';
+    const holder = crypto.randomBytes(8).toString('hex');
+    const client = db();
+    const { data: locked, error: lockError } = await client.rpc('acquire_notification_lock', { p_name: lockName, p_holder: holder, p_seconds: 120 });
+    if (lockError) throw lockError;
+    if (!locked) { log('run_skipped', { trigger, reason: 'locked' }); return { skipped: 'locked' }; }
+    let runId = null;
+    if (!userId) {
+        const { data } = await client.from('notification_job_runs').insert({ trigger }).select('id').single();
+        runId = data && data.id;
+    }
+    let ok = true, errText = null;
+    try {
+        const users = await eligibleUsers(userId);
+        stats.users = users.length;
+        if (users.length) {
+            // Prices first: they are the most time-sensitive and must not be starved by slower news fetches.
+            const rows = [
+                ...(await evaluatePrices(users, deadline, stats)),
+                ...(await collectNews(users, deadline, stats)),
+                ...(await collectEconomy(users, stats))
+            ];
+            await insertCandidates(rows, stats);
+            for (const u of users) {
+                if (Date.now() > deadline + 10000) break;
+                const out = await deliverForUser(u, stats);
+                if (out === 'stop') { log('run_stopped', { trigger, reason: 'permanent_delivery_error' }); break; }
+            }
+        }
+    } catch (e) {
+        ok = false;
+        errText = String(e.code || e.message || 'error').slice(0, 120);
+        throw e;
+    } finally {
+        stats.ms = Date.now() - started;
+        log('run', { trigger, scope: userId ? 'user' : 'all', ok, ...stats, error: errText });
+        if (runId) await client.from('notification_job_runs').update({ finished_at: new Date().toISOString(), ok, stats, error: errText }).eq('id', runId);
+        await client.rpc('release_notification_lock', { p_name: lockName, p_holder: holder });
+    }
+    return stats;
+}
+
+// A test message the user asks for from the settings page (not counted toward the daily limit).
+async function sendTest(userId) {
+    const { data: link, error } = await db().from('messenger_links').select('psid, enabled, last_inbound_at').eq('user_id', userId).maybeSingle();
+    if (error) throw error;
+    if (!link || !link.enabled) return { status: 'not_linked' };
+    if (!deps.windowOpen(link.last_inbound_at)) return { status: 'window_closed' };
+    const { settings } = await getSettings(userId);
+    const u = { settings: { ...settings, user_id: userId }, link };
+    const stats = { sent: 0, held: 0, suppressed: 0, failed: 0, retried: 0 };
+    const { data: ins, error: insError } = await db().from('notification_outbox').insert({
+        user_id: userId, category: 'system', dedupe_key: 'test:' + Date.now(), title: 'ข้อความทดสอบ',
+        body: 'ข้อความทดสอบจาก Portfolio Pro: การแจ้งเตือนทาง Messenger ใช้งานได้', status: 'queued',
+        expires_at: new Date(Date.now() + 600e3).toISOString()
+    }).select('id, attempts, body, category').single();
+    if (insError) throw insError;
+    const out = await deliverOne(ins, u, localParts(settings.timezone).day, stats);
+    return { status: out === 'sent' ? 'sent' : out === 'window' ? 'window_closed' : 'failed' };
+}
+
+async function opsSummary() {
+    const { data: runs } = await db().from('notification_job_runs').select('trigger, started_at, finished_at, ok, stats, error').order('started_at', { ascending: false }).limit(10);
+    const { data: failed } = await db().from('notification_outbox').select('category, reason, status')
+        .in('status', ['failed', 'held', 'suppressed']).gte('updated_at', new Date(Date.now() - 24 * 3600e3).toISOString()).limit(2000);
+    const counts = {};
+    (failed || []).forEach((r) => { const k = `${r.status}:${r.reason || '-'}`; counts[k] = (counts[k] || 0) + 1; });
+    return { runs: runs || [], last24h: counts };
+}
+
+module.exports = {
+    configure, getSettings, saveSettings, syncWatchlist, listRules, createRule, updateRule, deleteRule,
+    history, runJob, sendTest, opsSummary, TIMEZONES,
+    _test: { fredEvents, normalizeSettings, normalizeRule, heldSymbols, inQuietHours, localParts, newsMessage, priceMessage }
+};

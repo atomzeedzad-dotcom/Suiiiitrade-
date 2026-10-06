@@ -1,0 +1,38 @@
+{
+  "id": "v-top-bottom",
+  "name_en": "V-top/bottom",
+  "name_th": "ยอด/ฐานรูปตัว V",
+  "family": "chart",
+  "definition": "A confirmed pivot reverses by at least 3 ATR within 10 bars, then price retraces at least 50% of that move within the next 10 bars; report the pivot break as confirmation.",
+  "definition_th": "pivot ที่ยืนยันแล้วกลับตัวอย่างน้อย 3 ATR ภายใน 10 แท่ง จากนั้นราคาย้อนอย่างน้อย 50% ของระยะดังกล่าวภายใน 10 แท่งถัดไป; ยืนยันเมื่อราคาทะลุระดับ pivot.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "reversalAtr": 3,
+    "reversalBars": 10,
+    "recoveryRatio": 0.5,
+    "recoveryBars": 10,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The objective geometry and confirmation test are not implemented as a reproducible detector.",
+  "how_drawn_th": "ระบุ pivot ที่กลับตัวรวดเร็วตามเกณฑ์ ATR แล้ววัดการย้อนคืนภายในจำนวนแท่งที่ประกาศ.",
+  "professional_reading_th": "รูปตัว V สรุปความเร็วของการกลับทิศและการฟื้น/ย่อตามหลัง ไม่ได้ยืนยันสาเหตุของการเคลื่อนไหว.",
+  "common_mistakes_th": "daily OHLC ไม่บอกลำดับราคาในแท่ง; อย่าเรียกจุดกลับตัวก่อน pivot ยืนยัน.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

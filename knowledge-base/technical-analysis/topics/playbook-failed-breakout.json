@@ -1,0 +1,65 @@
+{
+  "what_it_measures_th": "ทดสอบ breakout ที่กลับเข้ากรอบและปิดผ่านระดับ failure",
+  "interpretation_rules_th": {
+    "bullish": "ราคาหลุดแนวรับระหว่างวันแต่ปิดกลับเหนือแนวรับ",
+    "bearish": "ราคาทะลุแนวต้านระหว่างวันแต่ปิดกลับใต้แนวต้าน",
+    "neutral": "ไม่เกิดการเบรกที่ปิดกลับเข้ากรอบ"
+  },
+  "default_parameters": {
+    "breakoutLookback": 20,
+    "returnInsideBars": 3,
+    "atrPeriod": 14
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Range boundary must exist before the failure candle."
+  ],
+  "common_failure_modes": [
+    "Daily OHLC cannot order the intraday high/low path.",
+    "A close back in range may precede another breakout."
+  ],
+  "best_market_regime": [
+    "range"
+  ],
+  "timeframe_notes": "Daily OHLC permits candidate marking but not exact intraday sequence.",
+  "parameters_to_test": [
+    "range lookback: 20,40",
+    "stop buffer: .25,.5,1 ATR"
+  ],
+  "sources": [
+    {
+      "title": "How to Read Stock Charts and Trading Patterns",
+      "publisher": "Charles Schwab",
+      "url": "https://www.schwab.com/learn/story/how-to-read-stock-charts-and-trading-patterns",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Trading Basics",
+      "publisher": "U.S. SEC Investor.gov",
+      "url": "https://www.investor.gov/sites/default/files/trading101basics.pdf",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "playbook-failed-breakout",
+  "tier": 4,
+  "name_en": "Setup playbook: failed breakout reversal",
+  "name_th": "แผนเทรด: เบรกเอาต์ล้มเหลวและกลับทิศ",
+  "what_it_measures": "Identifies a boundary break that quickly closes back into its predeclared range.",
+  "formula": "Upside failure: prior close<=R, current high>R, current close<R; downside failure is inverse. Entry next open after reversal candle. Stop beyond failure extreme by 0.5*ATR14; target=range midpoint then opposite boundary; minimum R:R=1.5. Invalidate if close retakes breakout extreme.",
+  "inputs": [
+    "OHLCV",
+    "predeclared range R/S",
+    "ATR14"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "downside_failure == true"
+    ],
+    "bearish": [
+      "upside_failure == true"
+    ],
+    "neutral": [
+      "no failed boundary break"
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "what_it_measures_th": "คำนวณจำนวนหุ้นจากเงินทุนที่ยอมเสี่ยง ระยะ stop และข้อจำกัดการกระจุกตัว",
+  "interpretation_rules_th": {
+    "bullish": "เป็นการคำนวณขนาดสถานะ ไม่ใช่สัญญาณซื้อ; ต้องมี Stop ต่ำกว่า Entry",
+    "bearish": "หยุดคำนวณเมื่อ Stop ไม่ต่ำกว่า Entry หรือชนข้อจำกัดพอร์ต",
+    "neutral": "ข้อมูลทุนหรือความเสี่ยงในพอร์ตยังไม่ครบ"
+  },
+  "default_parameters": {
+    "riskFractionScenarios": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "defaultRiskFraction": null
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Include fees, slippage, gap risk, lot size, and currency conversion where applicable."
+  ],
+  "common_failure_modes": [
+    "Stops can fill worse than the stop price or fail to execute.",
+    "Correlation changes over time.",
+    "Risk fractions are scenarios, not advice."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range",
+    "high-vol"
+  ],
+  "timeframe_notes": "Position sizing uses executable raw prices; adjusted close is for return calculation only.",
+  "parameters_to_test": [
+    "risk_fraction: .5%,1%,2%",
+    "stop: 1,1.5,2 ATR",
+    "correlation lookback: 60,120 bars"
+  ],
+  "sources": [
+    {
+      "title": "Trading Basics",
+      "publisher": "U.S. SEC Investor.gov",
+      "url": "https://www.investor.gov/sites/default/files/trading101basics.pdf",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "risk-position-sizing",
+  "tier": 4,
+  "name_en": "R-multiples, risk budget, ATR sizing, correlation, and concentration",
+  "name_th": "R-multiple การกำหนดขนาดสถานะ สหสัมพันธ์ และความกระจุกตัว",
+  "what_it_measures": "Converts a predeclared stop distance and capital risk budget to a maximum position size.",
+  "formula": "R per share=entry-stop for long. Quantity=floor(account_equity*risk_fraction/(entry-stop)); risk_fraction values 0.5%-2% are sensitivity scenarios, not a guarantee or universal prescription. Net R=net PnL/initial per-share risk. Portfolio correlation is Pearson correlation of aligned daily returns over 60 bars; aggregate sector/country/currency exposure separately.",
+  "inputs": [
+    "account_equity",
+    "entry",
+    "stop",
+    "risk_fraction",
+    "returns matrix",
+    "position exposures"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "not a direction signal; position is allowed only when stop < entry and quantity > 0"
+    ],
+    "bearish": [
+      "risk invalid when stop >= entry or portfolio constraints breach"
+    ],
+    "neutral": [
+      "required capital/exposure inputs unavailable"
+    ]
+  }
+}

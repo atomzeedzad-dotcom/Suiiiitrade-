@@ -1,0 +1,59 @@
+{
+  "what_it_measures_th": "เปรียบเทียบเส้นสมดุลหลายช่วงและตำแหน่งราคาต่อเมฆที่เลื่อนเวลา",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดเหนือเมฆและ Tenkan อยู่เหนือ Kijun",
+    "bearish": "ราคาปิดใต้เมฆและ Tenkan อยู่ใต้ Kijun",
+    "neutral": "ราคาอยู่ในเมฆหรือเส้นให้ทิศไม่ตรงกัน"
+  },
+  "default_parameters": {
+    "conversion": 9,
+    "base": 26,
+    "spanB": 52,
+    "displacement": 26
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Account for 26-bar forward plotting when aligning chart visuals and signal dates."
+  ],
+  "common_failure_modes": [
+    "Cloud displacement can cause look-ahead if indexes are shifted incorrectly.",
+    "Short histories leave span B unavailable."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "Defaults 9/26/52; daily bars only.",
+  "parameters_to_test": [
+    "9/26/52 versus 7/22/44"
+  ],
+  "sources": [
+    {
+      "title": "Technical Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "ichimoku",
+  "tier": 3,
+  "name_en": "Ichimoku five lines and cloud",
+  "name_th": "Ichimoku ห้าเส้นและเมฆ",
+  "what_it_measures": "Combines range midpoints over different windows, displaced spans, and lagging close.",
+  "formula": "Tenkan=(HH9+LL9)/2; Kijun=(HH26+LL26)/2; SenkouA=(Tenkan+Kijun)/2 displaced +26 bars; SenkouB=(HH52+LL52)/2 displaced +26 bars; Chikou=close displaced -26 bars. Raw calculations are aligned at calculation index; chart displacement must not leak forward values into signal time.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close > current cloud top AND Tenkan > Kijun"
+    ],
+    "bearish": [
+      "close < current cloud bottom AND Tenkan < Kijun"
+    ],
+    "neutral": [
+      "close inside cloud or lines mixed"
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+# Files that must NOT be uploaded / published to Vercel.
+# Runtime needs only: server.js, package*.json, vercel.json, the 4 HTML pages,
+# and config/ controllers/ middleware/ models/ routes/ (+ api/).
+
+# secrets / local env
+.env
+.env.*
+.agents
+.cursor
+.claude
+.vercel
+
+# personal data, databases, logs
+/data/portfolios.json
+/data/tax_data.json
+/data/users.json
+/portfolio.db
+/*.db
+/*.log
+/*.csv
+/*.sql
+
+# docs, notes, images, scripts
+/*.md
+/*.txt
+/*.png
+/*.ps1
+/found.json
+/nvda.json
+/req10.json
+/skills-lock.json
+
+# dev-only folders
+/design
+/scratch
+/backend
+/frontend
+/knowledge-base
+
+# one-off dev / patch / test scripts at the project root
+/patch*.js
+/fix*.js
+/explore*.js
+/check*.js
+/get_*.js
+/find_*.js
+/add_*.js
+/temp*.js
+/test*.js
+/update_*.js
+/search_jitta*.js
+/repair*.js
+/build_new_dashboard.js
+/count.js
+/debug.js
+/extract.js
+/filter_news.js
+/full_fix.js
+/inspect_new_header.js
+/investing_test.js
+/move_news_card.js
+/refactor.js
+/restore_routes.js
+/scan_backup_modals.js
+/sec_test.js
+/tunnel.js
+/supabase.js
+
+# old copies / experiments
+/dashboard_backup.html
+/temp_dashboard.html
+/AAPL_*.html
+/sa.html
+/test_sa.html
+
+# agent coordination (dev only)
+/scripts
+/.collab
+/AGENTS.md
+/CLAUDE.md
+
+# trained dataset and research output (large, local only)
+/data/ta
+/docs

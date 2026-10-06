@@ -1,0 +1,35 @@
+{
+  "id": "speed-resistance-lines",
+  "name_en": "Speed resistance lines",
+  "name_th": "เส้นความเร็วและแนวต้าน",
+  "family": "line",
+  "definition": "A speed resistance lines defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นความเร็วและแนวต้านโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "Angle divisions depend on discretionary anchors and chart scaling."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Angle divisions depend on discretionary anchors and chart scaling.",
+  "how_drawn_th": "จากจุดสูงสุดหรือต่ำสุดที่กำหนด คำนวณรังสีตามสัดส่วนการแบ่งช่วงราคาและช่วงเวลา แล้วบันทึก scale convention.",
+  "professional_reading_th": "ใช้เปรียบเทียบการย่อตัวหรือการฟื้นตัวกับส่วนแบ่งของการเคลื่อนไหวก่อนหน้า.",
+  "common_mistakes_th": "ถ้าไม่ล็อก anchor และสเกล อัตราส่วนเส้นเปลี่ยนตามผู้วิเคราะห์และการย่อขยายกราฟ.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

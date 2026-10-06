@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-necklines-measured-moves",
+  "name_en": "Pattern necklines and measured moves",
+  "name_th": "เส้นคอของรูปแบบราคาและระยะเป้าหมายเชิงเรขาคณิต",
+  "definition": "A neckline is a boundary through intervening swing extrema in a predeclared chart pattern. A measured move projects a pattern's vertical height from a confirmed boundary break; it is a geometric scenario, not a price prediction.",
+  "anchoring_rules": ["Use only confirmed pivots and intervening extrema observed by the break-confirmation date.", "For a double top, define neckline from the intervening low; for a double bottom, from the intervening high.", "Timestamp the event at the breakout close, not at the first pattern pivot."],
+  "validity_rules": ["Freeze pivot width, separation and tolerance before evaluation.", "Record breakout close separately from pattern recognition time.", "Distinguish measured target from next historical zone and R-multiple targets."],
+  "invalidation_rules": ["An opposite close back through the neckline invalidates the conditional pattern scenario under the chosen rule.", "Do not calculate a pattern before its second pivot is confirmed."],
+  "subjectivity_level": "high: many pattern variants and neckline placements are discretionary; only narrowly specified variants are testable.",
+  "parameters_to_test": ["pivot width 3 or 5", "swing separation 5-60 bars", "same-high/low tolerance 0.25, 0.5, 0.75 ATR", "break buffer 0, 0.25, 0.5 ATR", "height projection 0.5, 1.0 pattern height"],
+  "sources": ["edwards-magee-2012", "lo-mamaysky-wang-2000", "nison-2001"]
+}

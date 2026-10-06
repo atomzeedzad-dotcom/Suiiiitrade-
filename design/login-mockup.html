@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าสู่ระบบ — Portfolio Pro (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Same tokens as the analysis page */
+  :root {
+    --page: #FFFFFF; --ring: #F1F3F4; --frame: #F8F9FA; --block: #FFFFFF; --block-line: #E1E3E6;
+    --line: #E8EAED; --pill-line: #DADCE0; --soft: #F3F4F6;
+    --ink: #202124; --ink-2: #3C4043; --muted: #5F6368; --faint: #80868B; --blue: #1A73E8;
+    --up: #188038; --up-bg: #E6F4EA; --down: #D93025; --down-bg: #FCE8E6;
+    --pill: #202124; --pill-text: #FFFFFF;
+    --shadow: 0 1px 2px rgba(32,33,36,.05), 0 8px 24px rgba(32,33,36,.06);
+  }
+  :root[data-theme="dark"] {
+    --page: #0F1115; --ring: #1B1E24; --frame: #111418; --block: #181C22; --block-line: #2C323B;
+    --line: #2A2F37; --pill-line: #3A404A; --soft: #20252C;
+    --ink: #E8EAED; --ink-2: #C9CDD2; --muted: #9AA0A6; --faint: #80868B; --blue: #8AB4F8;
+    --up: #81C995; --up-bg: rgba(129,201,149,.14); --down: #F28B82; --down-bg: rgba(242,139,130,.14);
+    --pill: #E8EAED; --pill-text: #202124;
+    --shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { font-family: 'Google Sans', system-ui, sans-serif; background: var(--page); color: var(--ink); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .wrap { min-height: 100%; display: grid; place-items: center; padding: 28px; }
+  .frame { width: min(1180px, 100%); min-height: min(720px, calc(100vh - 56px)); background: var(--frame); border: 8px solid var(--ring); border-radius: 32px;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); overflow: hidden; position: relative; }
+
+  /* ---------- left: product preview collage ---------- */
+  .showcase { position: relative; padding: 36px 40px; display: flex; flex-direction: column; overflow: hidden; }
+  .brand { font-size: 17px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+  .brand i { width: 30px; height: 30px; border-radius: 9px; background: var(--pill); color: var(--pill-text); display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 14px; }
+  .pitch { margin-top: auto; position: relative; z-index: 2; }
+  .pitch h1 { font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; max-width: 20ch; text-wrap: balance; }
+  .pitch p { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 40ch; }
+
+  .collage { position: absolute; inset: 70px 20px 170px 20px; }
+  .float { position: absolute; background: var(--block); border: 1px solid var(--block-line); border-radius: 18px; box-shadow: var(--shadow); padding: 14px 16px;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+  .f-stock { left: 4%; top: 4%; width: 250px; }
+  .f-ruler { right: 2%; top: 16%; width: 280px; }
+  .f-hold { left: 12%; top: 50%; width: 270px; }
+  .f-news { right: 8%; top: 58%; width: 190px; padding: 0; overflow: hidden; }
+
+  .mini-who { display: flex; gap: 10px; align-items: center; }
+  .mini-logo { width: 38px; height: 38px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; flex: none; }
+  .mini-logo img { width: 62%; height: 62%; object-fit: contain; }
+  .mini-who b { display: block; font-size: 14px; font-weight: 500; }
+  .mini-who small { font-size: 11.5px; color: var(--faint); }
+  .mini-price { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+  .mini-price b { font-size: 21px; font-weight: 500; }
+  .mini-price span { font-size: 12.5px; font-weight: 500; color: var(--up); }
+  .spark { margin-top: 8px; height: 38px; }
+
+  .f-ruler small { font-size: 11.5px; color: var(--faint); }
+  .f-ruler .v { font-size: 16px; font-weight: 500; margin-top: 2px; }
+  .track { position: relative; height: 6px; border-radius: 999px; margin: 18px 0 8px; background: linear-gradient(90deg, var(--down-bg), var(--soft) 45%, var(--up-bg)); }
+  .track i { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); background: var(--blue); border: 3px solid var(--block); }
+  .track s { position: absolute; top: -6px; width: 1.5px; height: 18px; background: var(--ink); transform: translateX(-50%); }
+  .track-foot { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+
+  .f-hold .hrow { display: flex; align-items: center; gap: 10px; }
+  .f-hold .hrow + .hrow { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .f-hold .hrow b { flex: 1; font-size: 13.5px; font-weight: 500; }
+  .f-hold .hrow span { font-size: 12.5px; font-weight: 500; }
+  .f-hold .tag { width: 30px; height: 30px; border-radius: 9px; background: var(--soft); display: grid; place-items: center; font-size: 11px; font-weight: 500; color: var(--ink-2); }
+
+  .f-news .img { height: 96px; background: linear-gradient(135deg, #1e3a8a, #0f5f55); display: grid; place-items: end start; padding: 10px; color: #fff; font-size: 11px; }
+  .f-news p { padding: 10px 12px 12px; font-size: 12.5px; font-weight: 500; line-height: 1.4; }
+
+  /* ---------- right: auth panel ---------- */
+  .panel { background: var(--block); border-left: 1px solid var(--block-line); padding: 40px 44px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .panel-top { position: absolute; top: 22px; right: 24px; display: flex; gap: 8px; }
+  .icon-pill { height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--pill-line); font-size: 12.5px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; }
+
+  .tabs { display: flex; gap: 26px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .tabs button { padding: 6px 0 10px; font-size: 16px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.active { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+
+  h2 { font-size: 26px; font-weight: 500; line-height: 1.25; }
+  .lead { color: var(--muted); font-size: 14px; margin: 6px 0 22px; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: in .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+  .control { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--pill-line); background: var(--block); transition: border-color .2s, box-shadow .2s; }
+  .control:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent); }
+  .control input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--ink); }
+  .control input::placeholder { color: var(--faint); }
+  .control button { font-size: 12.5px; color: var(--muted); }
+  .row-between { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 20px; font-size: 13px; }
+  .row-between label { display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+  .row-between input { accent-color: var(--ink); }
+  .link { color: var(--blue); text-decoration: none; font-size: 13px; }
+  .link:hover { text-decoration: underline; }
+
+  .btn { width: 100%; height: 48px; border-radius: 999px; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+  .btn-dark { background: var(--pill); color: var(--pill-text); }
+  .btn-dark:hover { filter: brightness(1.15); }
+  .btn-line { border: 1px solid var(--pill-line); background: var(--block); color: var(--ink); }
+  .btn-line:hover { border-color: var(--ink); }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--faint); font-size: 12.5px; margin: 18px 0; }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .stack > * + * { margin-top: 10px; }
+  .hint { font-size: 12px; color: var(--faint); margin-top: 6px; }
+  .meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }
+  .meter i { height: 4px; border-radius: 999px; background: var(--soft); }
+  .meter i.on { background: var(--up); }
+  .status { display: none; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; margin-bottom: 16px; }
+  .status.ok { display: block; background: var(--up-bg); color: var(--up); }
+  .status.err { display: block; background: var(--down-bg); color: var(--down); }
+  .legal { font-size: 12px; color: var(--faint); margin-top: 20px; text-align: center; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+  @media (max-width: 960px) {
+    .frame { grid-template-columns: 1fr; min-height: 0; }
+    .showcase { min-height: 260px; padding: 26px 26px 24px; }
+    .collage { display: none; }
+    .pitch { margin-top: 26px; }
+    .pitch h1 { font-size: 26px; }
+    .panel { border-left: 0; border-top: 1px solid var(--block-line); padding: 34px 26px 30px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 10px; }
+    .frame { border-width: 5px; border-radius: 24px; }
+    .showcase { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .float { transition: none; } .view.active { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="frame" id="frame">
+
+    <section class="showcase" aria-hidden="true">
+      <div class="brand"><i>P</i>Portfolio Pro</div>
+
+      <div class="collage" id="collage">
+        <div class="float f-stock" data-depth="18">
+          <div class="mini-who"><div class="mini-logo"><img src="https://financialmodelingprep.com/image-stock/NVDA.png" alt=""></div><div><b>NVIDIA</b><small>NVDA · NASDAQ</small></div></div>
+          <div class="mini-price"><b class="num">$224.89</b><span class="num">+2.10%</span></div>
+          <svg class="spark" viewBox="0 0 220 38" preserveAspectRatio="none"><path d="M0 30 L20 26 L40 28 L60 20 L80 22 L100 14 L120 17 L140 10 L160 12 L180 6 L200 8 L220 3" fill="none" stroke="var(--up)" stroke-width="2"/></svg>
+        </div>
+
+        <div class="float f-ruler" data-depth="30">
+          <small>มูลค่าที่แท้จริง</small>
+          <div class="v num">$389.67 <span style="font-size:12.5px;color:var(--up)">ต่ำกว่ามูลค่า 42%</span></div>
+          <div class="track"><s style="left:72%"></s><i style="left:38%"></i></div>
+          <div class="track-foot"><span>ถูก</span><span>แพง</span></div>
+        </div>
+
+        <div class="float f-hold" data-depth="24">
+          <div class="hrow"><span class="tag">NV</span><b>NVDA</b><span class="num" style="color:var(--up)">+79.3%</span></div>
+          <div class="hrow"><span class="tag">AA</span><b>AAPL</b><span class="num" style="color:var(--up)">+27.2%</span></div>
+          <div class="hrow"><span class="tag">PT</span><b>PTT.BK</b><span class="num" style="color:var(--down)">−7.5%</span></div>
+        </div>
+
+        <div class="float f-news" data-depth="36">
+          <div class="img">Bloomberg · 2 ชม.</div>
+          <p>Fed ส่งสัญญาณคงดอกเบี้ยยาวนานขึ้น</p>
+        </div>
+      </div>
+
+      <div class="pitch">
+        <h1>รู้มูลค่าจริง ก่อนตัดสินใจซื้อ</h1>
+        <p>ติดตามพอร์ตหุ้นไทยและสหรัฐ ประเมินมูลค่าด้วยหลายโมเดล และคำนวณภาษีเงินได้จากต่างประเทศในที่เดียว</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-top">
+        <button class="icon-pill" id="themeToggle">โหมดมืด</button>
+      </div>
+
+      <!-- sign in / sign up -->
+      <div id="authViews">
+        <nav class="tabs" id="tabs">
+          <button class="active" data-view="login">เข้าสู่ระบบ</button>
+          <button data-view="register">สมัครสมาชิก</button>
+        </nav>
+
+        <div class="status" id="status"></div>
+
+        <form class="view active" data-view="login" id="loginForm">
+          <h2>ยินดีต้อนรับกลับ</h2>
+          <p class="lead">เข้าสู่ระบบเพื่อดูพอร์ตและการวิเคราะห์ของคุณ</p>
+          <div class="field"><label for="loginIdentifier">อีเมลหรือชื่อผู้ใช้</label>
+            <div class="control"><input id="loginIdentifier" autocomplete="username" placeholder="you@example.com"></div></div>
+          <div class="field"><label for="loginPassword">รหัสผ่าน</label>
+            <div class="control"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" data-toggle="loginPassword">แสดง</button></div></div>
+          <div class="row-between">
+            <label><input type="checkbox" checked> จดจำฉันไว้</label>
+            <a href="#" class="link" data-go="forgot">ลืมรหัสผ่าน?</a>
+          </div>
+          <button class="btn btn-dark" type="submit">เข้าสู่ระบบ</button>
+          <div class="or">หรือ</div>
+          <div class="stack">
+            <button class="btn btn-line" type="button" id="googleBtn">
+              <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+              เข้าสู่ระบบด้วย Google
+            </button>
+            <button class="btn btn-line" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4"/></svg>
+              สแกน QR เพื่อเข้าสู่ระบบ
+            </button>
+          </div>
+        </form>
+
+        <form class="view" data-view="register" id="registerForm">
+          <h2>สร้างบัญชีใหม่</h2>
+          <p class="lead">ใช้ฟรี เริ่มติดตามพอร์ตได้ภายในหนึ่งนาที</p>
+          <div class="field"><label for="registerName">ชื่อที่แสดง</label>
+            <div class="control"><input id="registerName" autocomplete="name" placeholder="เช่น Bobby"></div></div>
+          <div class="field"><label for="registerEmail">อีเมล</label>
+            <div class="control"><input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+          <div class="field"><label for="registerPassword">รหัสผ่าน</label>
+            <div class="control"><input id="registerPassword" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร"><button type="button" data-toggle="registerPassword">แสดง</button></div>
+            <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+            <div class="hint" id="meterText">ใช้ตัวอักษร ตัวเลข และสัญลักษณ์ผสมกัน</div></div>
+          <button class="btn btn-dark" type="submit" style="margin-top:8px">สร้างบัญชี</button>
+          <div class="or">หรือ</div>
+          <button class="btn btn-line" type="button">สมัครด้วย Google</button>
+          <p class="legal">การสมัครถือว่ายอมรับ<a href="#" class="link">เงื่อนไขการใช้งาน</a> และ<a href="#" class="link">นโยบายความเป็นส่วนตัว</a></p>
+        </form>
+      </div>
+
+      <!-- forgot password -->
+      <form class="view" data-view="forgot" id="forgotForm">
+        <a href="#" class="back" data-go="login">← กลับไปเข้าสู่ระบบ</a>
+        <h2>ลืมรหัสผ่าน</h2>
+        <p class="lead">กรอกอีเมลที่ใช้สมัคร เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้</p>
+        <div class="field"><label for="forgotEmail">อีเมล</label>
+          <div class="control"><input id="forgotEmail" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+        <button class="btn btn-dark" type="submit" style="margin-top:6px">ส่งลิงก์รีเซ็ตรหัสผ่าน</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(view) {
+    const auth = view === 'login' || view === 'register';
+    $('authViews').style.display = auth ? '' : 'none';
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.dataset.view === view));
+    document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    $('status').className = 'status';
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-view], [data-go]');
+    if (t && (t.closest('#tabs') || t.dataset.go)) { e.preventDefault(); show(t.dataset.view || t.dataset.go); }
+    const eye = e.target.closest('[data-toggle]');
+    if (eye) { const i = $(eye.dataset.toggle); i.type = i.type === 'password' ? 'text' : 'password'; eye.textContent = i.type === 'password' ? 'แสดง' : 'ซ่อน'; }
+  });
+
+  // password strength (demo)
+  $('registerPassword').addEventListener('input', (e) => {
+    const v = e.target.value;
+    const score = [v.length >= 8, /[A-Z]/.test(v) && /[a-z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
+    document.querySelectorAll('#meter i').forEach((el, i) => el.classList.toggle('on', i < score));
+    $('meterText').textContent = ['ใช้ตัวอักษร ตัวเลข และสัญลักษณ์ผสมกัน', 'ยังเดาง่าย', 'พอใช้', 'ดี', 'แข็งแรงมาก'][score];
+  });
+
+  // demo submit feedback
+  ['loginForm', 'registerForm', 'forgotForm'].forEach((id) => $(id).addEventListener('submit', (e) => {
+    e.preventDefault();
+    const st = $('status');
+    if (id === 'forgotForm') { alert('(mockup) ส่งลิงก์รีเซ็ตรหัสผ่านแล้ว'); return; }
+    st.className = 'status ok';
+    st.textContent = id === 'loginForm' ? 'กำลังเข้าสู่ระบบ…' : 'สร้างบัญชีสำเร็จ กำลังพาไปหน้าแรก…';
+  }));
+
+  $('themeToggle').addEventListener('click', () => {
+    const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+    $('themeToggle').textContent = r.dataset.theme === 'dark' ? 'โหมดสว่าง' : 'โหมดมืด';
+  });
+
+  // collage parallax: cards drift gently toward the cursor, deeper cards move more
+  const floats = [...document.querySelectorAll('.float')];
+  $('frame').addEventListener('pointermove', (e) => {
+    if (reduce) return;
+    const r = $('frame').getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    floats.forEach((f) => { const d = +f.dataset.depth; f.style.transform = `translate(${(x * d).toFixed(1)}px, ${(y * d).toFixed(1)}px)`; });
+  });
+  $('frame').addEventListener('pointerleave', () => floats.forEach((f) => { f.style.transform = ''; }));
+</script>
+</body>
+</html>

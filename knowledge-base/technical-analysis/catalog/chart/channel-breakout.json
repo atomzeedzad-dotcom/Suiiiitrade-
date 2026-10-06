@@ -1,0 +1,38 @@
+{
+  "id": "channel-breakout",
+  "name_en": "Channel breakout",
+  "name_th": "การทะลุ channel",
+  "family": "chart",
+  "definition": "Fit a linear regression channel with two residual standard deviations on the prior 60 daily closes; confirm when the current close is at least 0.1 ATR outside the prior upper or lower channel.",
+  "definition_th": "คำนวณ linear regression channel ±2 standard deviations จากราคาปิด 60 วันก่อนหน้า; ยืนยันเมื่อราคาปิดวันนี้อยู่นอกขอบ channel เดิมอย่างน้อย 0.1 ATR.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Current close is at least 0.1 ATR outside the channel fit on prior bars.",
+  "parameters": {
+    "lookback": 60,
+    "scale": "linear",
+    "deviations": 2,
+    "breakoutAtr": 0.1,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "fit channel จากราคาปิดย้อนหลังตาม lookback แล้วเทียบ close ปัจจุบันกับขอบเดิมที่คำนวณก่อนแท่งปัจจุบัน.",
+  "professional_reading_th": "แยกตำแหน่งปิดนอก channel ออกจากการสร้าง channel และคำนวณทั้งสองอย่างด้วยข้อมูลที่ทราบ ณ วันนั้น.",
+  "common_mistakes_th": "อย่า fit channel รวมแท่ง breakout เอง และระบุสเกลกับตัวคูณ residual ทุกครั้ง.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

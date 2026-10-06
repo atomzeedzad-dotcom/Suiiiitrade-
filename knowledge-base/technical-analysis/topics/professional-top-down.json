@@ -1,0 +1,74 @@
+{
+  "what_it_measures_th": "จัดลำดับการตรวจตลาด กลุ่มอุตสาหกรรม หุ้น setup trigger stop เป้าหมาย และขนาดสถานะ",
+  "interpretation_rules_th": {
+    "bullish": "ผ่านทุกด่านที่กำหนดและมีราคาปิดยืนยัน trigger",
+    "bearish": "ผิดเงื่อนไข invalidation หรือด่านตลาดไม่ผ่าน",
+    "neutral": "มีข้อมูลสำคัญช่องใดไม่ทราบ"
+  },
+  "default_parameters": {
+    "sequence": [
+      "market",
+      "sector",
+      "stock",
+      "setup",
+      "trigger",
+      "stop",
+      "targets",
+      "size"
+    ]
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Show source/as-of for every gate."
+  ],
+  "common_failure_modes": [
+    "Top-down filters can overfit if thresholds are tuned on the test period.",
+    "Benchmark mapping can change through time."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range"
+  ],
+  "timeframe_notes": "Weekly context must use completed weeks; daily trigger uses completed daily bars.",
+  "parameters_to_test": [
+    "market gates and sector lookbacks selected on train/validation only"
+  ],
+  "sources": [
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "SET Index Ground Rules",
+      "publisher": "The Stock Exchange of Thailand",
+      "url": "https://media.set.or.th/set/Documents/2025/Feb/Index_Ground_Rule_EN.pdf",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "professional-top-down",
+  "tier": 4,
+  "name_en": "Top-down professional chart-reading workflow",
+  "name_th": "ลำดับวิเคราะห์กราฟจากภาพใหญ่สู่จุดเข้า",
+  "what_it_measures": "Orders analysis from market context to instrument-specific trigger and bounded risk.",
+  "formula": "Sequence: market regime -> sector/benchmark relative strength -> stock trend/structure -> setup -> close-confirmed trigger -> stop -> target(s) -> quantity=floor(riskBudget/(entry-stop)). Every stage must include timestamp, input source, and pass/fail/unknown status.",
+  "inputs": [
+    "benchmark bars",
+    "sector mapping",
+    "stock OHLCV",
+    "setup rules",
+    "portfolio risk budget"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "all mandatory upstream gates pass and trigger is confirmed"
+    ],
+    "bearish": [
+      "invalidation breached or market gate fails"
+    ],
+    "neutral": [
+      "any required field is unknown"
+    ]
+  }
+}

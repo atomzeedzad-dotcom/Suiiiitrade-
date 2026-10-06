@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "studyId": "ta-nonprofit-pattern-intelligence-2026-10-02",
+  "dataCutoff": "2023-12-31",
+  "knownLimitation": "All calendar years used here were previously explored by this project. No 2024-2026 outcome is opened by this study, and no historical period is described as a clean holdout.",
+  "purgeSessions": 20,
+  "validationWindows": [[2012,2013],[2014,2015],[2016,2017],[2018,2019],[2020,2021],[2022,2023]],
+  "touchHorizon": 20,
+  "respectConfirmationHorizonAfterTouch": 10,
+  "breakoutHorizon": 20,
+  "breakoutHoldBars": 5,
+  "touchAtr": 0.5,
+  "breakAtr": 0.5,
+  "candidateModels": ["always_base_rate","touch_count_logistic","touch_count_plus_age_logistic","full_logistic","small_gbm","full_logistic_platt","small_gbm_platt","full_logistic_isotonic","small_gbm_isotonic"],
+  "primaryComparisons": ["full_logistic_platt_vs_best_simple_baseline","small_gbm_platt_vs_best_simple_baseline","full_logistic_isotonic_vs_best_simple_baseline","small_gbm_isotonic_vs_best_simple_baseline"],
+  "multipleTesting": {
+    "method": "Benjamini-Hochberg",
+    "fullFamilyModels": ["full_logistic","small_gbm","full_logistic_platt","small_gbm_platt","full_logistic_isotonic","small_gbm_isotonic"],
+    "fullFamilyDefinition": "Every advanced model versus the fold-selected best simple baseline across three targets and six purged folds (108 comparisons).",
+    "primaryFamilyModels": ["full_logistic_platt","small_gbm_platt","full_logistic_isotonic","small_gbm_isotonic"],
+    "primaryFamilyDefinition": "The four calibrated candidates across three targets and six purged folds (72 comparisons), retained as a separately reported subset.",
+    "auditAmendment": "After the first historical run, code review found q-values were only assigned to the primary calibrated subset. This rerun adjusts the full advanced-model family. It is an exploratory correction after the initial results were inspected, not a new blind preregistration."
+  },
+  "targets": {
+    "line_respect": "Among rows whose side-specific line/zone is touched within 20 subsequent symbol sessions, positive means no close breaches the line by 0.5 signal-time ATR during the next 10 bars after the first touch. Rows are censored without a complete post-touch window.",
+    "zone_strength_rank": "The same binary respect outcome, restricted to horizontal support/resistance zones; rank factors are touch count, recency/age, confluence proxy, volume ratio and volatility context.",
+    "breakout_hold": "Among rows with a close at least 0.5 signal-time ATR beyond the side-specific line within 20 subsequent symbol sessions, positive means the following five closes remain beyond the line. False-break probability is the complement among these triggered events."
+  },
+  "featureSet": ["touch_count","age_bars","abs_distance_atr","slope_atr_per_bar","fit_error_log","volume_ratio_20","atr_percentile_252","nearest_other_zone_atr","side_support","line_trendline","line_channel","line_zone","line_neckline","line_pattern"],
+  "catalogDetectorStrideSessions": 5,
+  "catalogTrainingRows": "Causal triangle support/resistance edge candidates detected on five-session sampled daily prefixes; only objective touch-respect and breakout-hold labels with complete pre-2024 outcomes are added. Synthetic benchmark labels are never used as market outcomes.",
+  "calibration": {
+    "method": "Platt scaling and isotonic regression use only the final chronological 20% of each training fold, predicted by a model trained on the earlier 80%; the base model is then refit on all purged training rows.",
+    "calibrationFraction": 0.2,
+    "isotonicResolutionBins": 1024
+  },
+  "analogs": {
+    "seed": 20261002,
+    "windowLogReturns": 20,
+    "multiScaleBlocks": [1, 2, 4],
+    "shapeDistanceWeight": 0.75,
+    "atrScaledDistanceWeight": 0.25,
+    "forwardHorizons": [5, 10, 20],
+    "nearestNeighbors": 20,
+    "matchedVolatilityNeighbors": 20,
+    "randomBaselineNeighbors": 20,
+    "candidateStrideSessions": 20,
+    "purgeSessions": 20,
+    "maxQueryWindows": 240,
+    "maxCandidateWindows": 16000,
+    "minimumPriorCandidates": 100,
+    "queryStartYear": 2012,
+    "marketMatching": "same US or SET market; earlier same-symbol windows may be used only if outcome and purge end before query start",
+    "neighborOutcomeDistribution": ["next_period_return", "MFE", "MAE", "median", "p25", "p75", "hit_rate"]
+  },
+  "modelArtifactPolicy": "No artifact ships or is wired into runtime during this research task."
+}

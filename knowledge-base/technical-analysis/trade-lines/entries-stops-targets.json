@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-entries-stops-targets",
+  "name_en": "Conditional entries, invalidation, targets and R-multiples",
+  "name_th": "จุดเข้าแบบมีเงื่อนไข ระดับยกเลิก เป้าหมาย และ R-multiple",
+  "definition": "A plan is a fully specified hypothetical path: trigger/entry, structural or ATR-buffered invalidation, one or more targets, maximum holding time, and transaction-cost assumptions. It is not an instruction to transact.",
+  "anchoring_rules": ["Use entry at the next executable daily open after a close-confirmed event where available; if approximating same-close execution, label the assumption.", "Place stop at structure plus a fixed ATR buffer or at a predeclared ATR distance.", "Compute R as target distance divided by initial entry-to-stop risk."],
+  "validity_rules": ["Predeclare trigger, stop, target, time stop, holding horizon, costs and collision ordering.", "If stop and target both occur in the same daily candle, count the stop first.", "Report after-cost outcome and 2x-cost sensitivity."],
+  "invalidation_rules": ["An executable stop or time limit ends the plan.", "Missing bars, non-positive risk or impossible price ordering produce invalid/censored outcomes rather than an imputed win/loss."],
+  "subjectivity_level": "high before explicit rules; low in simulation after rule and fill assumptions are frozen.",
+  "parameters_to_test": ["trigger close / next open / break-and-retest", "stop buffer 0.75, 1, 1.5 ATR", "target 1.5R, 2R, 3R", "holding 5, 10, 20 bars", "cost 0.1% per side US and 0.25% per side SET, plus 2x"],
+  "sources": ["wilder-1978", "edwards-magee-2012", "park-irwin-2007", "nison-2001"]
+}

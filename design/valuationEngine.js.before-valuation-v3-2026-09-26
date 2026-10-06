@@ -1,0 +1,414 @@
+'use strict';
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value)));
+const finite = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    return Number.isFinite(Number(value)) ? Number(value) : null;
+};
+const positive = (value) => Number.isFinite(Number(value)) && Number(value) > 0;
+const median = (values) => {
+    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+};
+const round = (value, digits = 2) => {
+    const factor = 10 ** digits;
+    return Math.round((Number(value) + Number.EPSILON) * factor) / factor;
+};
+
+const CLASS_LABELS = {
+    financial: 'Financial',
+    'pre-profit': 'Pre-profit',
+    turnaround: 'Turnaround',
+    dividend: 'Dividend',
+    cyclical: 'Cyclical',
+    'hyper-growth': 'Hyper Growth',
+    'quality-growth': 'Quality Growth',
+    mature: 'Mature'
+};
+
+function assessDataQuality(input) {
+    const fields = {};
+    const issues = [];
+    const required = [
+        'price', 'marketCap', 'sharesOutstanding', 'epsTTM', 'forwardEps',
+        'revenuePerShare', 'ebitdaTTM', 'ocfPerShare', 'capexPerShare', 'fcfPerShare', 'cash', 'debt'
+    ];
+    for (const key of required) fields[key] = finite(input[key]) === null ? 'missing' : 'available';
+
+    if (positive(input.marketCap) && positive(input.price) && positive(input.sharesOutstanding)) {
+        const impliedShares = Number(input.marketCap) / Number(input.price);
+        const difference = Math.abs(Number(input.sharesOutstanding) - impliedShares) / impliedShares;
+        if (difference > 0.20) {
+            fields.sharesOutstanding = 'inconsistent';
+            issues.push('shares_market_cap_mismatch');
+        }
+    }
+    if (input.asOf && Date.now() - Date.parse(input.asOf) > 120 * 24 * 60 * 60 * 1000) {
+        fields.asOf = 'stale';
+        issues.push('financial_data_stale');
+    }
+    if (!input.currency) {
+        fields.currency = 'missing';
+        issues.push('currency_missing');
+    } else fields.currency = 'available';
+    if (input.fcfReliable === false && fields.fcfPerShare === 'available') {
+        fields.fcfPerShare = 'assumed';
+        issues.push('cash_flow_proxy_not_eligible');
+    }
+
+    const statuses = Object.values(fields);
+    const availableCount = statuses.filter((status) => status === 'available').length;
+    const penalty = statuses.filter((status) => status === 'inconsistent').length * 12 +
+        statuses.filter((status) => status === 'stale').length * 10;
+    return {
+        score: clamp(Math.round((availableCount / statuses.length) * 100 - penalty), 0, 100),
+        fields,
+        issues
+    };
+}
+
+function qualityScore(input) {
+    const components = [];
+    if (finite(input.returnOnInvestedCapital) !== null) components.push(clamp(Number(input.returnOnInvestedCapital) / 0.20, 0, 1));
+    if (finite(input.returnOnEquity) !== null) components.push(clamp(Number(input.returnOnEquity) / 0.25, 0, 1));
+    if (finite(input.operatingMargin) !== null) components.push(clamp(Number(input.operatingMargin) / 0.25, 0, 1));
+    if (finite(input.grossMargin) !== null) components.push(clamp(Number(input.grossMargin) / 0.55, 0, 1));
+    if (positive(input.ocfPerShare) && finite(input.fcfPerShare) !== null) components.push(clamp(Number(input.fcfPerShare) / Number(input.ocfPerShare), 0, 1));
+    return components.length ? Math.round(100 * components.reduce((sum, value) => sum + value, 0) / components.length) : null;
+}
+
+function financialRiskScore(input) {
+    const components = [];
+    if (finite(input.netDebtToEbitda) !== null) components.push(clamp((Number(input.netDebtToEbitda) + 0.5) / 4.5, 0, 1));
+    if (finite(input.debtToEquity) !== null) components.push(clamp(Number(input.debtToEquity) / 2, 0, 1));
+    if (finite(input.interestCoverage) !== null) components.push(1 - clamp(Number(input.interestCoverage) / 10, 0, 1));
+    if (finite(input.currentRatio) !== null) components.push(1 - clamp((Number(input.currentRatio) - 0.6) / 1.4, 0, 1));
+    if (finite(input.sharesGrowth) !== null) components.push(clamp(Number(input.sharesGrowth) / 0.10, 0, 1));
+    return components.length ? Math.round(100 * components.reduce((sum, value) => sum + value, 0) / components.length) : null;
+}
+
+function marketScore(input) {
+    const parts = [];
+    if (finite(input.priceTrend) !== null) parts.push(clamp(50 + Number(input.priceTrend) * 200, 0, 100));
+    if (finite(input.drawdown) !== null) parts.push(clamp(100 + Number(input.drawdown) * 200, 0, 100));
+    if (finite(input.earningsRevision) !== null) parts.push(clamp(50 + Number(input.earningsRevision) * 250, 0, 100));
+    return parts.length ? Math.round(parts.reduce((sum, value) => sum + value, 0) / parts.length) : null;
+}
+
+function classifyCompany(input, scores = {}) {
+    const sector = String(input.sector || '').toLowerCase();
+    if (/financial|bank|insurance/.test(sector)) return 'financial';
+    const eps = Number(input.epsTTM) || 0;
+    const fcf = Number(input.fcfPerShare) || 0;
+    const growth = conservativeGrowth(input, 'mature').rate;
+    const quality = scores.quality ?? qualityScore(input) ?? 0;
+    if (eps <= 0 && fcf <= 0) return 'pre-profit';
+    if (eps <= 0 && fcf > 0) return 'turnaround';
+    if (Number(input.dividendYield) >= 0.025) return 'dividend';
+    if (/energy|materials|mining|industrial/.test(sector) && Math.abs(Number(input.growthVolatility) || 0) > 0.12) return 'cyclical';
+    if (growth >= 0.25 && quality >= 60) return 'hyper-growth';
+    if (growth >= 0.12 || quality >= 70) return 'quality-growth';
+    return 'mature';
+}
+
+function conservativeGrowth(input, companyClass) {
+    const named = [input.analystGrowth, input.historicalGrowth, input.sustainableGrowth]
+        .map(finite).filter((value) => value !== null && value > -0.5 && value < 2);
+    const fallback = (input.growthEstimates || []).map(finite).filter((value) => value !== null && value > -0.5 && value < 2);
+    const candidates = named.length ? named : fallback;
+    const supportedValues = candidates.sort((a, b) => a - b);
+    const supported = supportedValues.length;
+    const raw = supported >= 3 ? median(supportedValues) : supported === 2 ? Math.min(...supportedValues) : supported === 1 ? supportedValues[0] : 0;
+    const caps = { 'hyper-growth': 0.35, 'quality-growth': 0.25, mature: 0.12, dividend: 0.08, cyclical: 0.10, turnaround: 0.12, 'pre-profit': 0.25, financial: 0.10 };
+    return { rate: clamp(raw, -0.20, caps[companyClass] || 0.12), checks: supported, candidates: supportedValues };
+}
+
+function buildGrowthPath(startGrowth, terminalGrowth = 0.025, years = 7, companyClass = 'mature') {
+    const caps = { 'hyper-growth': 0.35, 'quality-growth': 0.25, mature: 0.12, dividend: 0.08, cyclical: 0.10, turnaround: 0.12, 'pre-profit': 0.25, financial: 0.10 };
+    const start = clamp(startGrowth, -0.05, caps[companyClass] || 0.12);
+    const terminal = clamp(terminalGrowth, 0, 0.035);
+    const end = Math.max(terminal + 0.015, Math.min(start, terminal + 0.04));
+    if (years <= 1) return [start];
+    return Array.from({ length: years }, (_, index) => {
+        const progress = index / (years - 1);
+        return start + (end - start) * Math.pow(progress, 1.15);
+    });
+}
+
+function calculateMultiStageDcf(input, growth, companyClass, scenario = 'base') {
+    if (!positive(input.fcfPerShare)) return null;
+    const beta = clamp(finite(input.beta) ?? 1, 0.5, 2.5);
+    const riskFree = clamp(finite(input.riskFreeRate) ?? 0.042, 0.005, 0.10);
+    const erp = clamp(finite(input.equityRiskPremium) ?? 0.055, 0.035, 0.10);
+    const debtRatio = positive(input.marketCap) ? clamp((Number(input.debt) || 0) / (Number(input.marketCap) + (Number(input.debt) || 0)), 0, 0.45) : 0;
+    const costOfEquity = riskFree + beta * erp;
+    const afterTaxDebtCost = clamp(riskFree + 0.02, 0.03, 0.10) * 0.79;
+    let wacc = clamp(costOfEquity * (1 - debtRatio) + afterTaxDebtCost * debtRatio, 0.07, 0.16);
+    let terminalGrowth = clamp(finite(input.terminalGrowth) ?? Math.min(0.025, riskFree * 0.55), 0.01, 0.03);
+    let scenarioGrowth = growth;
+    if (scenario === 'bear') { wacc += 0.015; scenarioGrowth -= 0.04; terminalGrowth -= 0.004; }
+    if (scenario === 'bull') { wacc -= 0.008; scenarioGrowth += 0.025; terminalGrowth += 0.002; }
+    wacc = clamp(wacc, 0.065, 0.18);
+    terminalGrowth = clamp(terminalGrowth, 0.008, Math.min(0.03, wacc - 0.02));
+    const path = buildGrowthPath(scenarioGrowth, terminalGrowth, 7, companyClass);
+    let fcf = Number(input.fcfPerShare);
+    let pvCashFlows = 0;
+    path.forEach((rate, index) => {
+        fcf *= 1 + rate;
+        pvCashFlows += fcf / ((1 + wacc) ** (index + 1));
+    });
+    const terminalValue = fcf * (1 + terminalGrowth) / (wacc - terminalGrowth);
+    const pvTerminal = terminalValue / ((1 + wacc) ** path.length);
+    const enterpriseValue = pvCashFlows + pvTerminal;
+    const value = Math.max(0, enterpriseValue + (Number(input.netCashPerShare) || 0));
+    const terminalShare = enterpriseValue > 0 ? pvTerminal / enterpriseValue : 1;
+    return {
+        value,
+        growthPath: path,
+        wacc,
+        terminalGrowth,
+        terminalShare,
+        warning: terminalShare > 0.80 ? 'terminal_value_concentration' : null
+    };
+}
+
+function calculateConservativePeg(input, growthInfo, companyClass, scores) {
+    if (!positive(input.forwardEps) || !(growthInfo.rate > 0)) return null;
+    const qualityAdjustment = scores.quality === null ? 0 : clamp((scores.quality - 60) / 200, -0.10, 0.15);
+    const riskAdjustment = scores.financialRisk === null ? 0 : clamp((scores.financialRisk - 40) / 250, -0.04, 0.16);
+    const targetPeg = clamp(1 + qualityAdjustment - riskAdjustment, 0.8, 1.35);
+    const classCap = companyClass === 'hyper-growth' ? 45 : companyClass === 'quality-growth' ? 35 : 25;
+    const referenceCaps = [input.peerPE, input.historicalPE].map(finite).filter((value) => value !== null && value > 0).map((value) => value * 1.20);
+    const maximumPE = referenceCaps.length ? Math.min(classCap, ...referenceCaps) : classCap;
+    const fairMultiple = clamp(growthInfo.rate * 100 * targetPeg, 8, maximumPE);
+    const value = Number(input.forwardEps) * fairMultiple;
+    if (!positive(value)) return null;
+    return {
+        key: 'peg',
+        label: 'PEG',
+        value,
+        bear: value * 0.82,
+        bull: value * 1.18,
+        requestedWeight: growthInfo.checks >= 2 ? 0.25 : 0.10,
+        applicability: growthInfo.checks >= 2 ? 0.85 : 0.45,
+        dataCoverage: clamp(growthInfo.checks / 3, 0.3, 1),
+        scenarioWidth: 0.36,
+        meta: { targetPeg, fairMultiple, growthRate: growthInfo.rate, growthChecks: growthInfo.checks, maximumPE }
+    };
+}
+
+function buildComparableModel(input, companyClass) {
+    const isFinancial = companyClass === 'financial';
+    if (isFinancial) {
+        if (positive(input.bookValuePerShare) && positive(input.returnOnEquity)) {
+            const targetPB = clamp(Number(input.returnOnEquity) / 0.10, 0.7, 2.8);
+            const value = Number(input.bookValuePerShare) * targetPB;
+            return { key: 'financial', label: 'P/B และ ROE', value, bear: value * 0.85, bull: value * 1.15, requestedWeight: 0.45, applicability: 0.95, dataCoverage: 0.9, scenarioWidth: 0.30, meta: { targetMultiple: targetPB, source: 'roe_adjusted_pb' } };
+        }
+        const pe = median([finite(input.peerPE), finite(input.historicalPE)].filter(positive));
+        if (positive(input.forwardEps) && positive(pe)) {
+            const value = Number(input.forwardEps) * pe;
+            return { key: 'financial', label: 'P/E เปรียบเทียบ', value, bear: value * 0.85, bull: value * 1.15, requestedWeight: 0.45, applicability: 0.8, dataCoverage: 0.75, scenarioWidth: 0.30, meta: { targetMultiple: pe, source: 'peer_historical_pe' } };
+        }
+        return null;
+    }
+    if (positive(input.ebitdaTTM) && positive(input.sharesOutstanding) && positive(input.peerEvEbitda) && finite(input.netDebt) !== null) {
+        const normalizedMultiple = clamp(Number(input.peerEvEbitda), 5, 30);
+        const equityValue = Number(input.ebitdaTTM) * normalizedMultiple - (Number(input.netDebt) || 0);
+        const value = equityValue / Number(input.sharesOutstanding);
+        if (positive(value)) return { key: 'evEbitda', label: 'EV/EBITDA เปรียบเทียบ', value, bear: value * 0.85, bull: value * 1.15, requestedWeight: 0.30, applicability: 0.9, dataCoverage: 0.9, scenarioWidth: 0.30, meta: { targetMultiple: normalizedMultiple, source: 'peer_ev_ebitda' } };
+    }
+    const pe = median([finite(input.peerPE), finite(input.historicalPE)].filter(positive));
+    if (positive(input.forwardEps) && positive(pe)) {
+        const target = clamp(pe, 6, companyClass === 'hyper-growth' ? 45 : 35);
+        const value = Number(input.forwardEps) * target;
+        return { key: 'comparable', label: 'P/E เปรียบเทียบ', value, bear: value * 0.85, bull: value * 1.15, requestedWeight: 0.30, applicability: 0.8, dataCoverage: 0.75, scenarioWidth: 0.30, meta: { targetMultiple: target, source: 'peer_historical_pe' } };
+    }
+    return null;
+}
+
+function blendModels(models, price) {
+    const valid = (models || []).filter((model) => positive(model.value));
+    if (!valid.length) return { central: null, confidence: 0, reliableModelCount: 0, models: [] };
+    const center = median(valid.map((model) => Number(model.value)));
+    const withReliability = valid.map((model) => {
+        const ratio = Number(model.value) / center;
+        const distance = Math.abs(Math.log(Math.max(ratio, 0.001)));
+        const isOutlier = valid.length >= 3 && (ratio > 2 || ratio < 0.5);
+        const distanceFactor = isOutlier ? 0 : clamp(1 - distance / Math.log(2), 0.2, 1);
+        const widthFactor = clamp(1 - (Number(model.scenarioWidth) || 0.4) / 1.2, 0.45, 1);
+        const reliability = isOutlier ? 0 : clamp((Number(model.applicability) || 0.5) * (Number(model.dataCoverage) || 0.5) * distanceFactor * widthFactor, 0, 1);
+        return { ...model, reliability, excluded: isOutlier || reliability < 0.18, exclusionReason: isOutlier ? 'model_outlier' : reliability < 0.18 ? 'low_reliability' : null };
+    });
+    const usable = withReliability.filter((model) => !model.excluded);
+    const weighted = usable.map((model) => ({ ...model, rawWeight: Math.min(model.key === 'peg' ? 0.25 : 1, Number(model.requestedWeight) || 0) * model.reliability }));
+    const weightTotal = weighted.reduce((sum, model) => sum + model.rawWeight, 0);
+    const winsorLow = center * 0.65;
+    const winsorHigh = center * 1.55;
+    const central = weightTotal > 0
+        ? weighted.reduce((sum, model) => sum + clamp(model.value, winsorLow, winsorHigh) * model.rawWeight, 0) / weightTotal
+        : center;
+    const normalized = withReliability.map((model) => {
+        const active = weighted.find((entry) => entry.key === model.key);
+        return { ...model, effectiveWeight: active && weightTotal > 0 ? active.rawWeight / weightTotal : 0 };
+    });
+    const reliableModelCount = normalized.filter((model) => !model.excluded && model.reliability >= 0.35).length;
+    const spread = valid.length > 1 ? (Math.max(...valid.map((model) => model.value)) - Math.min(...valid.map((model) => model.value))) / Math.max(center, 0.01) : 1;
+    let confidence = Math.round(100 * clamp(0.30 + reliableModelCount * 0.18 + (1 - clamp(spread / 2, 0, 1)) * 0.25, 0, 1));
+    if (reliableModelCount <= 1) confidence = Math.min(confidence, 45);
+    return { central, confidence, reliableModelCount, models: normalized };
+}
+
+function buildDecision({ price, range, confidence, reliableModelCount, scores, technical = null }) {
+    const risk = finite(scores.financialRisk);
+    const quality = finite(scores.quality);
+    const market = finite(scores.market);
+    const riskForSizing = risk === null ? 60 : risk;
+    const marginOfSafety = clamp(0.12 + riskForSizing / 400 + (100 - confidence) / 500, 0.12, 0.35);
+    const buyZone = range.base * (1 - marginOfSafety);
+    const addZone = range.base * (1 - Math.min(0.45, marginOfSafety + 0.12));
+    let action = 'hold';
+    if ((risk !== null && risk >= 70) || (quality !== null && quality < 40)) action = 'avoid';
+    else if (confidence < 55 || reliableModelCount < 2) action = 'watch';
+    else if (price <= buyZone && scores.valuation >= 65 && quality !== null && quality >= 55 && risk !== null && risk <= 55) action = 'accumulate';
+    else if (price < range.base) action = 'watch';
+    else if (price > range.bull) action = 'trim';
+
+    let trading = { action: 'unavailable', reason: 'technical_data_missing', entry: null, invalidation: null, positionRiskPct: null };
+    if (technical && positive(technical.support) && positive(technical.atr) && market !== null && market >= 55) {
+        const entry = Math.min(price, Number(technical.support) + Number(technical.atr) * 0.5);
+        const invalidation = Number(technical.support) - Number(technical.atr);
+        trading = invalidation >= entry ? {
+            action: 'unavailable', reason: 'price_below_invalidation', entry: null, invalidation: null, positionRiskPct: null
+        } : {
+            action: price <= range.base ? 'wait-confirmation' : 'avoid-chasing',
+            reason: 'trend_and_volatility',
+            entry,
+            invalidation,
+            positionRiskPct: invalidation > 0 ? round((entry - invalidation) / entry * 100, 2) : null
+        };
+    }
+    return {
+        longTerm: { action, buyZone, addZone, fairValue: range.base, trimZone: range.bull, marginOfSafety },
+        trading
+    };
+}
+
+function evaluateValuation(input) {
+    const dataQuality = assessDataQuality(input);
+    const scores = {
+        quality: qualityScore(input),
+        financialRisk: financialRiskScore(input),
+        market: marketScore(input)
+    };
+    const companyClass = classifyCompany(input, scores);
+    const growth = conservativeGrowth(input, companyClass);
+    const models = [];
+
+    const dcfExclusionReason = input.fcfReliable === false
+        ? 'unsupported_cash_flow_proxy'
+        : finite(input.netCashPerShare) === null ? 'missing_net_cash' : null;
+    const dcfBase = dcfExclusionReason ? null : calculateMultiStageDcf(input, growth.rate, companyClass, 'base');
+    const dcfBear = dcfExclusionReason ? null : calculateMultiStageDcf(input, growth.rate, companyClass, 'bear');
+    const dcfBull = dcfExclusionReason ? null : calculateMultiStageDcf(input, growth.rate, companyClass, 'bull');
+    if (dcfBase && positive(dcfBase.value)) {
+        models.push({
+            key: 'dcf', label: 'กระแสเงินสดคิดลด', value: dcfBase.value,
+            bear: dcfBear ? dcfBear.value : dcfBase.value * 0.8,
+            bull: dcfBull ? dcfBull.value : dcfBase.value * 1.2,
+            requestedWeight: companyClass === 'financial' ? 0.10 : 0.50,
+            applicability: dcfBase.warning ? 0.65 : 0.95,
+            dataCoverage: positive(input.ocfPerShare) && finite(input.capexPerShare) !== null ? 1 : 0.65,
+            scenarioWidth: dcfBear && dcfBull ? (dcfBull.value - dcfBear.value) / Math.max(dcfBase.value, 0.01) : 0.5,
+            meta: dcfBase
+        });
+    } else if (dcfExclusionReason && positive(input.fcfPerShare)) {
+        models.push({ key: 'dcf', label: 'กระแสเงินสดคิดลด', value: 0, excluded: true, exclusionReason: dcfExclusionReason, requestedWeight: 0, applicability: 0, dataCoverage: 0, scenarioWidth: 0 });
+    }
+    const peg = calculateConservativePeg(input, growth, companyClass, scores);
+    if (peg && companyClass !== 'pre-profit' && companyClass !== 'turnaround') models.push(peg);
+    const comparable = buildComparableModel(input, companyClass);
+    if (comparable) models.push(comparable);
+
+    if (companyClass === 'financial') {
+        models.push({ key: 'evEbitda', label: 'EV/EBITDA', value: 0, excluded: true, exclusionReason: 'not_applicable_to_financials', requestedWeight: 0, applicability: 0, dataCoverage: 0, scenarioWidth: 0 });
+    }
+
+    const blend = blendModels(models, Number(input.price));
+    const reportedModels = [
+        ...blend.models,
+        ...models.filter((model) => model.excluded && !blend.models.some((item) => item.key === model.key))
+    ];
+    if (!blend.central || blend.reliableModelCount === 0) {
+        return {
+            status: 'unavailable',
+            companyClass,
+            companyClassLabel: CLASS_LABELS[companyClass],
+            dataQuality,
+            confidence: { score: 0, level: 'low', reliableModelCount: 0 },
+            valuationRange: { bear: null, base: null, bull: null, central: null },
+            models: reportedModels,
+            scores: { ...scores, valuation: null },
+            decision: {
+                longTerm: { action: 'watch', buyZone: null, addZone: null, fairValue: null, trimZone: null, marginOfSafety: null },
+                trading: { action: 'unavailable', reason: 'valuation_unavailable', entry: null, invalidation: null, positionRiskPct: null }
+            },
+            reasons: { supports: [], risks: ['ไม่มีโมเดลมูลค่าที่น่าเชื่อถือเพียงพอ'] },
+            assumptions: { growthRate: growth.rate, growthChecks: growth.checks, growthCandidates: growth.candidates }
+        };
+    }
+    const active = blend.models.filter((model) => model.effectiveWeight > 0);
+    const weightedScenario = (key, fallback) => active.length
+        ? active.reduce((sum, model) => sum + (positive(model[key]) ? Number(model[key]) : Number(model.value)) * model.effectiveWeight, 0)
+        : fallback;
+    const base = blend.central || Number(input.price);
+    const bear = Math.min(base, weightedScenario('bear', base * 0.8));
+    const bull = Math.max(base, weightedScenario('bull', base * 1.2));
+    const range = { bear, base, bull, central: base };
+    let confidenceScore = Math.round(blend.confidence * 0.72 + dataQuality.score * 0.28);
+    if (blend.reliableModelCount <= 1) confidenceScore = Math.min(confidenceScore, 45);
+    scores.valuation = base > 0 ? Math.round(clamp(50 + ((base - Number(input.price)) / base) * 100, 0, 100)) : 0;
+    const decision = buildDecision({ price: Number(input.price), range, confidence: confidenceScore, reliableModelCount: blend.reliableModelCount, scores, technical: input.technical });
+
+    const supports = [];
+    const risks = [];
+    if (scores.quality >= 65) supports.push(`คุณภาพธุรกิจ ${scores.quality}/100`);
+    if (scores.financialRisk <= 40) supports.push(`ความเสี่ยงการเงินอยู่ในระดับต่ำ ${scores.financialRisk}/100`);
+    if (Number(input.price) < range.base) supports.push(`ราคาต่ำกว่ามูลค่ากรณีฐาน ${round((1 - Number(input.price) / range.base) * 100, 1)}%`);
+    if (growth.checks >= 2) supports.push(`การเติบโตอ้างอิงข้อมูลอิสระ ${growth.checks} ชุด`);
+    if (blend.reliableModelCount < 2) risks.push('มีโมเดลที่น่าเชื่อถือไม่ถึง 2 โมเดล');
+    if (scores.financialRisk > 55) risks.push(`ความเสี่ยงการเงินสูง ${scores.financialRisk}/100`);
+    if (growth.checks < 2) risks.push('ข้อมูลการเติบโตยังไม่มีแหล่งอิสระเพียงพอ');
+    if (dataQuality.issues.length) risks.push(...dataQuality.issues.map((issue) => `คุณภาพข้อมูล: ${issue}`));
+    const outliers = blend.models.filter((model) => model.exclusionReason === 'model_outlier');
+    if (outliers.length) risks.push(`ตัดโมเดลค่าผิดกลุ่ม: ${outliers.map((model) => model.label).join(', ')}`);
+    if (Number(input.price) > range.bull) risks.push('ราคาสูงกว่ากรณีดีของมูลค่าพื้นฐาน');
+
+    return {
+        status: blend.reliableModelCount === 1 ? 'single-model' : 'available',
+        companyClass,
+        companyClassLabel: CLASS_LABELS[companyClass],
+        dataQuality,
+        confidence: { score: confidenceScore, level: confidenceScore >= 70 ? 'high' : confidenceScore >= 50 ? 'medium' : 'low', reliableModelCount: blend.reliableModelCount },
+        valuationRange: Object.fromEntries(Object.entries(range).map(([key, value]) => [key, round(value)])),
+        models: reportedModels,
+        scores,
+        decision,
+        reasons: { supports: supports.slice(0, 3), risks: risks.slice(0, 3) },
+        assumptions: { growthRate: growth.rate, growthChecks: growth.checks, growthCandidates: growth.candidates }
+    };
+}
+
+module.exports = {
+    assessDataQuality,
+    classifyCompany,
+    buildGrowthPath,
+    calculateMultiStageDcf,
+    calculateConservativePeg,
+    buildComparableModel,
+    blendModels,
+    buildDecision,
+    evaluateValuation
+};

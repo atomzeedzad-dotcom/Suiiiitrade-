@@ -1,0 +1,35 @@
+{
+  "id": "trendline-volume-break",
+  "name_en": "Trendline break with volume",
+  "name_th": "การทะลุเส้นพร้อมปริมาณ",
+  "family": "line",
+  "definition": "A trendline break with volume defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามการทะลุเส้นพร้อมปริมาณโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "Volume multiple and break geometry are not yet a frozen event definition."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Volume multiple and break geometry are not yet a frozen event definition.",
+  "how_drawn_th": "เปรียบเทียบราคาปิดที่ข้ามเส้นกับ volume ของวันนั้นเทียบค่าเฉลี่ยย้อนหลังที่ประกาศไว้.",
+  "professional_reading_th": "ปริมาณใช้เป็นบริบทของการทะลุ ส่วนเส้นและวันยืนยันยังต้องมาจากกฎจุดยึดเดียวกัน.",
+  "common_mistakes_th": "daily volume สูงไม่พิสูจน์แรงซื้อสุทธิ; ต้องระบุ lookback, ตัวคูณ และวิธีจัดการ volume ที่ขาด.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

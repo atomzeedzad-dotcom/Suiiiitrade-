@@ -1,0 +1,41 @@
+{
+  "id": "vcp-contractions",
+  "name_en": "Volatility contraction pattern candidate",
+  "name_th": "รูปแบบหดตัวของความผันผวน",
+  "family": "chart",
+  "definition": "Within 20–120 bars after a 20% prior advance, require three successive peak-to-trough contractions with each absolute depth at least 20% smaller than the previous one; report the pivot high as the breakout boundary.",
+  "definition_th": "ภายใน 20–120 แท่งหลังราคาขึ้นก่อนหน้าอย่างน้อย 20% ต้องพบการหดตัวจากยอดสู่ฐานสามครั้ง โดยความลึกแต่ละครั้งลดลงอย่างน้อย 20% จากครั้งก่อน; ใช้ยอด pivot เป็นขอบ breakout.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "priorAdvancePct": 0.2,
+    "lookback": [
+      20,
+      120
+    ],
+    "contractions": 3,
+    "maxDepthRatio": 0.8,
+    "volumeUsed": false
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The objective geometry and confirmation test are not implemented as a reproducible detector.",
+  "how_drawn_th": "วัดความลึกยอดถึงฐานของการย่อต่อเนื่องสามช่วง และตรวจว่าแต่ละช่วงตื้นลงเมื่อเทียบครั้งก่อน.",
+  "professional_reading_th": "รายงานลำดับการหดตัวและยอดที่ใช้เป็นขอบอ้างอิง; volume ไม่ได้เป็นส่วนของกฎนี้.",
+  "common_mistakes_th": "แนวคิด VCP มักพิจารณาปริมาณด้วย แต่กฎนี้ไม่ได้ใช้ volume; อย่าอนุมานเงื่อนไขที่ไม่มีในตัวตรวจ.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

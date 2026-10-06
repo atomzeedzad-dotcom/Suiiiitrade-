@@ -1,0 +1,73 @@
+{
+  "what_it_measures_th": "เปรียบเทียบแนวโน้มสัปดาห์ สัญญาณวัน และผลตอบแทนเทียบ benchmark ที่ระบุ",
+  "interpretation_rules_th": {
+    "bullish": "แนวโน้มรายสัปดาห์ขึ้น มี trigger รายวัน และผลตอบแทนเทียบ benchmark เป็นบวก",
+    "bearish": "แนวโน้มรายสัปดาห์ลง มี trigger รายวัน และผลตอบแทนเทียบ benchmark เป็นลบ",
+    "neutral": "ไม่มี trigger รายวัน กรอบเวลาขัดแย้ง หรือ benchmark ขาดข้อมูล"
+  },
+  "default_parameters": {
+    "weeklyEma": 20,
+    "rsLookback": 63,
+    "triggerMissing": "neutral"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Use only completed weekly bars.",
+    "Map each symbol to an explicit benchmark/sector before ranking."
+  ],
+  "common_failure_modes": [
+    "Survivorship and index-membership changes.",
+    "Adjusted-close vendor changes alter ratios.",
+    "Sector rotations overlap with broad-market beta."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "Weekly state is carried forward only after week close.",
+  "parameters_to_test": [
+    "RS lookback: 21,63,126 bars",
+    "weekly average: 10,20,40"
+  ],
+  "sources": [
+    {
+      "title": "SET50 Index Profile",
+      "publisher": "The Stock Exchange of Thailand",
+      "url": "https://www.set.or.th/en/market/index/set50/profile",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "SET Index Ground Rules",
+      "publisher": "The Stock Exchange of Thailand",
+      "url": "https://media.set.or.th/set/Documents/2025/Feb/Index_Ground_Rule_EN.pdf",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "multi-timeframe-relative-strength",
+  "tier": 3,
+  "name_en": "Multi-timeframe trend, relative strength, and rotation",
+  "name_th": "วิเคราะห์หลายกรอบเวลา Relative Strength และ Sector Rotation",
+  "what_it_measures": "Compares weekly context, daily triggers, and total-return-like relative price ratios against explicit benchmarks.",
+  "formula": "Weekly trend is calculated only from completed weekly aggregates. RelativeStrength[t]=asset_adjClose[t]/benchmark_adjClose[t], aligned on date; normalize first common valid value to 100. Sector rotation rank = trailing 63-bar relative-strength return minus its cross-sectional median, with universe membership timestamp recorded.",
+  "inputs": [
+    "daily OHLCV/adjClose",
+    "SPY/QQQ or ^SET/^SET50 bars",
+    "sector symbol mapping"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "weekly_close > weekly_EMA20 AND daily trigger==true AND RS63>0"
+    ],
+    "bearish": [
+      "weekly_close < weekly_EMA20 AND daily trigger==true AND RS63<0"
+    ],
+    "neutral": [
+      "daily trigger missing/false OR weekly context and daily trigger disagree OR benchmark missing"
+    ]
+  }
+}

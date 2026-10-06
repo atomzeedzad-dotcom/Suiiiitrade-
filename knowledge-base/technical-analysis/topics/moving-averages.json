@@ -1,0 +1,72 @@
+{
+  "what_it_measures_th": "ทำให้ราคาเรียบตามช่วงเวลาเพื่ออ่านแนวโน้มและวัดสัญญาณตัดกันที่มีความล่าช้า",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดและเส้นเฉลี่ยเรียงจากสั้นไปยาวในทิศขึ้น",
+    "bearish": "ราคาปิดและเส้นเฉลี่ยเรียงจากสั้นไปยาวในทิศลง",
+    "neutral": "เส้นเฉลี่ยเรียงตัวสลับหรือข้อมูลยังไม่ครบ"
+  },
+  "default_parameters": {
+    "smaPeriods": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "emaPeriods": [
+      20,
+      50,
+      100,
+      200
+    ]
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Check slope and market regime; crossover is delayed by construction."
+  ],
+  "common_failure_modes": [
+    "Whipsaws in range markets.",
+    "EMA seeds differ across packages if initialization conventions differ."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "20/50/100/200 denote bars, so weekly versions are not daily equivalents.",
+  "parameters_to_test": [
+    "fast/slow pairs: 20/50, 50/200",
+    "SMA versus EMA"
+  ],
+  "sources": [
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "moving-averages",
+  "tier": 1,
+  "name_en": "SMA, EMA, and moving-average crossovers",
+  "name_th": "ค่าเฉลี่ย SMA, EMA และจุดตัดค่าเฉลี่ย",
+  "what_it_measures": "Smooths price over fixed windows; crossovers describe lagging trend changes.",
+  "formula": "SMA_n[t] = sum(x[t-n+1..t])/n. EMA seed = SMA_n at t=n-1; alpha=2/(n+1); EMA[t]=alpha*x[t]+(1-alpha)*EMA[t-1]. Defaults: 20/50/100/200. Golden cross = SMA50 crosses above SMA200; death cross is inverse.",
+  "inputs": [
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close > EMA20 > EMA50 > EMA100 > EMA200"
+    ],
+    "bearish": [
+      "close < EMA20 < EMA50 < EMA100 < EMA200"
+    ],
+    "neutral": [
+      "averages are mixed or not initialized"
+    ]
+  }
+}

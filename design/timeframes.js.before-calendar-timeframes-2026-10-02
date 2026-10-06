@@ -1,0 +1,149 @@
+'use strict';
+// Time frames for the technical tab (TradingView-style): interval + visible range, with the limits Yahoo Finance
+// publishes for each interval. Intraday bars use epoch seconds as `time`; daily/weekly bars use 'YYYY-MM-DD'.
+const INTERVALS = Object.freeze({
+    '1m': { yahoo: '1m', seconds: 60, intraday: true, maxDays: 7, fetchDays: 6, label: '1 นาที' },
+    '2m': { yahoo: '2m', seconds: 120, intraday: true, maxDays: 60, fetchDays: 58, label: '2 นาที' },
+    '5m': { yahoo: '5m', seconds: 300, intraday: true, maxDays: 60, fetchDays: 58, label: '5 นาที' },
+    '15m': { yahoo: '15m', seconds: 900, intraday: true, maxDays: 60, fetchDays: 58, label: '15 นาที' },
+    '30m': { yahoo: '30m', seconds: 1800, intraday: true, maxDays: 60, fetchDays: 58, label: '30 นาที' },
+    '1h': { yahoo: '60m', seconds: 3600, intraday: true, maxDays: 730, fetchDays: 700, label: '1 ชั่วโมง' },
+    '90m': { yahoo: '90m', seconds: 5400, intraday: true, maxDays: 60, fetchDays: 58, label: '90 นาที' },
+    '1d': { yahoo: '1d', seconds: 86400, intraday: false, maxDays: Infinity, fetchDays: null, label: 'รายวัน' },
+    '1wk': { yahoo: '1wk', seconds: 604800, intraday: false, maxDays: Infinity, fetchDays: null, label: 'รายสัปดาห์' },
+    '1mo': { yahoo: '1mo', seconds: 2592000, intraday: false, maxDays: Infinity, fetchDays: null, label: 'รายเดือน' }
+});
+// visible window in calendar days (ytd and 1d are resolved against the last bar)
+const RANGES = Object.freeze({ '1d': 1, '5d': 5, '1mo': 31, '3mo': 93, '6mo': 186, 'ytd': null, '1y': 365, '2y': 730, '5y': 1825, 'max': 36500 });
+const MAX_DAILY_RANGE_DAYS = 1825; // 5y of daily bars; anything longer must use weekly bars
+const MIN_BARS_DAILY = { '1d': 20, '1wk': 20 };
+
+function describeInterval(interval) {
+    if (Object.prototype.hasOwnProperty.call(INTERVALS, interval)) return { ...INTERVALS[interval], sourceInterval: interval, derived: false };
+    const match = /^(\d{1,4})(m|h)$/.exec(String(interval));
+    if (!match) return null;
+    const minutes = Number(match[1]) * (match[2] === 'h' ? 60 : 1);
+    if (!Number.isInteger(minutes) || minutes < 1 || minutes > 1440) return null;
+    // Prefer deeper source history, then the largest compatible divisor within that history limit.
+    const base = ['1h', '90m', '30m', '15m', '5m', '2m', '1m'].find((key) => minutes * 60 % INTERVALS[key].seconds === 0);
+    const cfg = INTERVALS[base];
+    return { ...cfg, seconds: minutes * 60, sourceInterval: base, derived: minutes * 60 !== cfg.seconds,
+        label: match[2] === 'h' ? Number(match[1]) + ' ชั่วโมง' : minutes + ' นาที' };
+}
+
+function catalog() {
+    return { sources: Object.entries(INTERVALS).map(([id, cfg]) => ({ id, ...cfg, maxDays: Number.isFinite(cfg.maxDays) ? cfg.maxDays : null })),
+        presets: ['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m', '1h', '90m', '2h', '4h', '1d', '1wk', '1mo'],
+        customMaxMinutes: 1440, rangeDays: RANGES, dailyMaxDays: MAX_DAILY_RANGE_DAYS, multiPeriodMinDays: 150 };
+}
+
+function rangeDays(range, asOfMs) {
+    if (range === 'ytd') {
+        const d = new Date(asOfMs);
+        return Math.max(1, Math.ceil((asOfMs - Date.UTC(d.getUTCFullYear(), 0, 1)) / 86400000) + 1);
+    }
+    return RANGES[range];
+}
+
+// Validates a combination; returns { ok, interval, range, error } where error explains the data limit in Thai.
+function resolve(intervalIn, rangeIn, now = Date.now()) {
+    const interval = intervalIn || '1d', range = rangeIn || '6mo';
+    const cfg = describeInterval(interval);
+    if (!cfg) return { ok: false, error: 'กรอบเวลาต้องเป็นนาทีหรือชั่วโมง ไม่เกิน 1,440 นาที หรือเลือกวัน/สัปดาห์/เดือน' };
+    if (!Object.prototype.hasOwnProperty.call(RANGES, range)) return { ok: false, error: 'Unsupported range' };
+    const days = rangeDays(range, now);
+    if (cfg.intraday && days > cfg.maxDays) return { ok: false, error: `กรอบ ${cfg.label} ย้อนหลังได้ไม่เกิน ${cfg.maxDays} วัน (ข้อจำกัดของแหล่งข้อมูล)` };
+    if (interval === '1d' && (days > MAX_DAILY_RANGE_DAYS || range === '1d' || range === '5d')) return { ok: false, error: 'กรอบรายวันใช้กับช่วง 1 เดือนถึง 5 ปี' };
+    if (['1wk', '1mo'].includes(interval) && days < 150) return { ok: false, error: 'กรอบรายสัปดาห์/เดือนใช้กับช่วง 6 เดือนขึ้นไป' };
+    return { ok: true, interval, range, cfg, days };
+}
+
+// Calendar days of history to request so indicators (EMA200, swing zones) are warm before the visible window.
+function fetchSpanDays(interval, days) {
+    const cfg = describeInterval(interval);
+    if (cfg.intraday) return cfg.fetchDays;
+    if (interval === '1wk') return Math.min(36500, Math.max(days + 4200, 4400));
+    if (interval === '1mo') return Math.min(36500, Math.max(days + 8400, 8800));
+    return days + 420;
+}
+
+const finite = (v) => v !== null && v !== undefined && Number.isFinite(Number(v));
+
+// Intraday rows: { date: Date|string|number, open, high, low, close, volume } -> sorted unique epoch-second bars.
+function normalizeIntraday(rows) {
+    const byTime = new Map();
+    for (const r of Array.isArray(rows) ? rows : []) {
+        const t = r && r.date !== undefined && r.date !== null ? new Date(r.date).getTime() : NaN;
+        if (!Number.isFinite(t)) continue;
+        const open = Number(r.open), high = Number(r.high), low = Number(r.low), close = Number(r.close);
+        if (![open, high, low, close].every((v) => Number.isFinite(v) && v > 0)) continue;
+        if (high < Math.max(open, close) - 1e-9 || low > Math.min(open, close) + 1e-9) continue;
+        const vol = Number(r.volume);
+        byTime.set(Math.floor(t / 1000), { time: Math.floor(t / 1000), open, high, low, close, volume: finite(r.volume) && vol >= 0 ? vol : null });
+    }
+    return [...byTime.values()].sort((a, b) => a.time - b.time);
+}
+
+const dateFormatters = new Map();
+function sessionDateKey(time, timezone = 'UTC') {
+    if (!dateFormatters.has(timezone)) {
+        dateFormatters.set(timezone, new Intl.DateTimeFormat('en-CA', { timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit' }));
+        if (dateFormatters.size > 32) dateFormatters.delete(dateFormatters.keys().next().value);
+    }
+    return dateFormatters.get(timezone).format(new Date(time * 1000));
+}
+
+function aggregateIntraday(rows, seconds, timezone) {
+    const bars = normalizeIntraday(rows), sessions = new Map();
+    for (const bar of bars) { const day = sessionDateKey(bar.time, timezone || 'UTC'); if (!sessions.has(day)) sessions.set(day, []); sessions.get(day).push(bar); }
+    const result = [];
+    // The fetched first session may start midway through a session; do not infer an opening anchor from it.
+    for (const session of [...sessions.values()].slice(1)) {
+        const anchor = session[0].time, buckets = new Map();
+        for (const bar of session) {
+            const t = anchor + Math.floor((bar.time - anchor) / seconds) * seconds;
+            const item = buckets.get(t);
+            if (!item) buckets.set(t, { date: new Date(t * 1000), open: bar.open, high: bar.high, low: bar.low, close: bar.close, volume: bar.volume, sourceBarCount: 1 });
+            else { item.high = Math.max(item.high, bar.high); item.low = Math.min(item.low, bar.low); item.close = bar.close;
+                item.volume = item.volume == null || bar.volume == null ? null : item.volume + bar.volume; item.sourceBarCount++; }
+        }
+        result.push(...buckets.values());
+    }
+    return result;
+}
+
+const cache = new Map();
+function remember(key, ttl, fn) {
+    const hit = cache.get(key);
+    if (hit && Date.now() - hit.t < ttl) return Promise.resolve(hit.v);
+    return Promise.resolve().then(fn).then((v) => {
+        cache.set(key, { t: Date.now(), v });
+        if (cache.size > 300) cache.delete(cache.keys().next().value);
+        return v;
+    });
+}
+
+// Intraday, daily and weekly bars straight from Yahoo's chart endpoint. Returns { rows, timezone }.
+async function loadBars(yf, symbol, interval, range, now = Date.now()) {
+    const r = resolve(interval, range, now);
+    if (!r.ok) throw new RangeError(r.error);
+    const cfg = r.cfg;
+    const span = fetchSpanDays(interval, r.days);
+    const stamp = cfg.intraday ? Math.floor(now / 30000) : Math.floor(now / 600000);
+    const key = `tf:${symbol}:${interval}:${span}:${stamp}`;
+    return remember(key, cfg.intraday ? 30000 : 600000, async () => {
+        const period1 = new Date(now - span * 864e5);
+        const req = { period1, interval: cfg.yahoo };
+        if (cfg.intraday) req.includePrePost = false; // regular session only, like the default TradingView chart
+        const c = await yf.chart(symbol, req, { validateResult: false });
+        const rows = (c.quotes || []).filter((q) => q && q.date && finite(q.close)).map((q) => ({ date: cfg.intraday ? q.date : new Date(q.date).toISOString().slice(0, 10), open: q.open, high: q.high, low: q.low, close: q.close, volume: q.volume }));
+        const timezone = (c.meta && (c.meta.exchangeTimezoneName || c.meta.timezone)) || 'UTC';
+        return { rows: cfg.derived ? aggregateIntraday(rows, cfg.seconds, timezone) : rows, timezone,
+            timeframe: { interval, label: cfg.label, sourceInterval: cfg.sourceInterval, sourceLabel: INTERVALS[cfg.sourceInterval].label,
+                derived: cfg.derived, maxHistoryDays: Number.isFinite(cfg.maxDays) ? cfg.maxDays : null,
+                aggregation: cfg.derived ? 'observed_regular_session_ohlcv' : 'provider_native',
+                notice: cfg.derived ? 'รวมแท่งจริงจากกรอบ ' + INTERVALS[cfg.sourceInterval].label + ' ตามวันซื้อขายของตลาด; ตัดวันแรกที่ข้อมูลอาจไม่ครบออก และแท่งล่าสุดอาจยังไม่ปิด' : null } };
+    });
+}
+
+module.exports = { INTERVALS, RANGES, describeInterval, catalog, sessionDateKey, aggregateIntraday, resolve, rangeDays, fetchSpanDays, normalizeIntraday, loadBars, finite };

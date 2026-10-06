@@ -1,0 +1,44 @@
+{
+  "id": "parallel-flag",
+  "name_en": "Flags",
+  "name_th": "ธงราคา",
+  "family": "chart",
+  "definition": "A flagpole advances at least 2 ATR over 5–20 bars; the next 5–20 bars form a parallel countertrend channel whose range is at most half the pole; confirmation is a close through the channel in pole direction.",
+  "definition_th": "เสาธงเคลื่อนที่อย่างน้อย 2 ATR ใน 5–20 แท่ง; ช่วง 5–20 แท่งถัดมาเป็น channel สวนทางแบบขนานและมีช่วงไม่เกินครึ่งเสา; ยืนยันเมื่อราคาปิดทะลุ channel ไปทิศเดียวกับเสา.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "poleBars": [
+      5,
+      20
+    ],
+    "poleMoveAtr": 2,
+    "flagBars": [
+      5,
+      20
+    ],
+    "maxFlagToPoleRange": 0.5,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Pole, consolidation bounds and duration need a frozen detector.",
+  "how_drawn_th": "ระบุช่วงเสาธงก่อน จากนั้นตรวจกรอบพักตัวสวนทางที่มีขอบเกือบขนานและจำกัดสัดส่วนกรอบเทียบเสา.",
+  "professional_reading_th": "ธงแยกการเร่งของราคาออกจากการพักตัวชั่วคราว; ต้องรอ close ผ่านขอบตามทิศของเสา.",
+  "common_mistakes_th": "คำว่า flagpole และกรอบพักตัวมีเกณฑ์หลายแบบ; อย่าเลือกช่วงเสาหลังรู้จุดทะลุ.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

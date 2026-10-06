@@ -1,0 +1,750 @@
+{
+  "schemaVersion": "short-term-model-review-evidence-v1",
+  "reviewedAt": "2026-10-05T04:16:32.559Z",
+  "scope": "Read-only model/source review; no model fit, weights export, runtime change or deploy performed.",
+  "sourceSnapshots": [
+    {
+      "path": "data/ta/us-model-exploratory/researched-context-report.json",
+      "sha256": "b57667b10db84f54faee8d55dc0fff513563bda058853f80e4a10683f3229d83"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/expanded-two-stage-sip-2026-10-04T22-47-35-744Z.json",
+      "sha256": "b6202437bc8e1cfe64b5e5b2590865c7f3abeafd382944ee9782d49e2d81d4a1"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/expanded-final-holdout-sip-2026-10-04T23-22-04-519Z.json",
+      "sha256": "a3c930afce8b866a6c303b66eadca814942dfd350aa723602c55f42caf9e447f"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/expert-breakout-report.json",
+      "sha256": "876e4eb9ada8520de153c0928521ff72c8beb2d7626d9b2b15fb2a673f09d614"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/expert-pullback-report-one-position-v1.json",
+      "sha256": "731fe4182e33700e483d674b29fcfb6ac145be8eac46ac190d12d0dd322229a1"
+    },
+    {
+      "path": "scripts/ta-data/train-short-term.js",
+      "sha256": "7f93cf98be78920b01d24acd56f30527a79ae79aef7e31a88477b98ef2971856"
+    },
+    {
+      "path": "services/ta/shortTermForecastLabels.js",
+      "sha256": "b304d53f970914e67ff105d55e46a16bebf4f2a72e7c2f6bec3bd301cedfaec5"
+    },
+    {
+      "path": "services/ta/shortTermForecast.js",
+      "sha256": "33f0b5e936d22e24c846260e0b9482240b004802341eea9ea9ffb5be1f602247"
+    },
+    {
+      "path": "scripts/ta-data/train-researched-context.js",
+      "sha256": "07b50f962415284c5a9df2fa6f6644ad1fe53bce4122a5c8520cd366751012d8"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/train-expanded-experiment.js",
+      "sha256": "a268afd00ef5899d5770a8bae5551c047c337154fe95d7a79f26f67c98300869"
+    },
+    {
+      "path": "data/ta/us-model-exploratory/train-expanded-two-stage.js",
+      "sha256": "d30e54c67272e1c6f75f8698eb69c4129dc9054ba9bfe82e4c27de81088b64bb"
+    },
+    {
+      "path": "data/ta/incoming/alpaca-sip-quotes/2026-10-05T03-21-32-396Z/manifest.json",
+      "sha256": "0391dc652b944a77f92b4753694d3c117ce9811809ad28739771e774e74038c8"
+    },
+    {
+      "path": "data/ta/incoming/alpaca-sip-quotes/2026-10-05T03-21-32-396Z/quotes.jsonl",
+      "sha256": "458d6e8a8265923122a0114c6c0160039097ac2da13691b891c6467b26dc39a0"
+    },
+    {
+      "path": "data/ta/incoming/alpaca-corporate-actions/2026-10-05/manifest-v2.json",
+      "sha256": "022914a371df07f73d89320643de89c3550d234b88301da1d5a20e04437a746a"
+    }
+  ],
+  "development": {
+    "reportCreatedAt": "2026-10-05T03:51:30.666Z",
+    "cohort": {
+      "instrumentCount": 70,
+      "observations": 2071538,
+      "developmentRows": 1974926
+    },
+    "validationRows": 1020748,
+    "validationFolds": 6,
+    "trainingRowsAcrossFoldsNotUnique": 8264196,
+    "classOrder": [
+      "down",
+      "sideways",
+      "up"
+    ],
+    "actualClassCounts": [
+      184271,
+      649382,
+      187095
+    ],
+    "actualClassRates": [
+      0.18052545780153378,
+      0.6361824857849342,
+      0.18329205641353205
+    ],
+    "allRows": {
+      "baseline": {
+        "observations": 1020748,
+        "accuracy": 0.4832563962897797,
+        "balancedAccuracy": 0.35872380975860013,
+        "recalls": [
+          0.2744707523158826,
+          0.6331820099725586,
+          0.16851866698735937
+        ],
+        "confusionMatrix": [
+          [
+            50577,
+            104120,
+            29574
+          ],
+          [
+            146842,
+            411177,
+            91363
+          ],
+          [
+            49900,
+            105666,
+            31529
+          ]
+        ]
+      },
+      "spyMarketContext": {
+        "observations": 1020748,
+        "accuracy": 0.4866832949954347,
+        "balancedAccuracy": 0.36509996471353917,
+        "recalls": [
+          0.2819217348361924,
+          0.6330526562177579,
+          0.1803255030866672
+        ],
+        "confusionMatrix": [
+          [
+            51950,
+            100336,
+            31985
+          ],
+          [
+            145178,
+            411093,
+            93111
+          ],
+          [
+            51333,
+            102024,
+            33738
+          ]
+        ]
+      },
+      "researchedContextModel": {
+        "observations": 1020748,
+        "accuracy": 0.4866558641310098,
+        "balancedAccuracy": 0.3649229211118084,
+        "recalls": [
+          0.24278372614247495,
+          0.6329679603068764,
+          0.2190170768860739
+        ],
+        "confusionMatrix": [
+          [
+            44738,
+            100296,
+            39237
+          ],
+          [
+            124797,
+            411038,
+            113547
+          ],
+          [
+            44407,
+            101711,
+            40977
+          ]
+        ]
+      }
+    },
+    "probability": {
+      "baseline": {
+        "observations": 1020748,
+        "brier": 0.17568609599044016,
+        "logLoss": 0.9048397191687451,
+        "classPriorBrier": 0.17637595805332432,
+        "brierSkill": 0.0006898620628841556
+      },
+      "spyMarketContext": {
+        "observations": 1020748,
+        "brier": 0.1753281630379104,
+        "logLoss": 0.9033407630803526,
+        "classPriorBrier": 0.17637595805332432,
+        "brierSkill": 0.0010477950154139104
+      },
+      "researchedContextModel": {
+        "observations": 1020748,
+        "brier": 0.17528570488093143,
+        "logLoss": 0.9032135861828469,
+        "classPriorBrier": 0.17637595805332432,
+        "brierSkill": 0.001090253172392891
+      }
+    },
+    "highVolatility": {
+      "baseline": {
+        "observations": 237624,
+        "accuracy": 0.4918568831431169,
+        "balancedAccuracy": 0.3522360135638836,
+        "recalls": [
+          0.2286062741378142,
+          0.6715617951048716,
+          0.15653997144896503
+        ],
+        "confusionMatrix": [
+          [
+            10122,
+            27576,
+            6579
+          ],
+          [
+            28950,
+            99737,
+            19828
+          ],
+          [
+            10620,
+            27194,
+            7018
+          ]
+        ]
+      },
+      "spyMarketContext": {
+        "observations": 237624,
+        "accuracy": 0.45431858734807934,
+        "balancedAccuracy": 0.35828881805460777,
+        "recalls": [
+          0.2676558935790591,
+          0.5778877554455779,
+          0.2293228051391863
+        ],
+        "confusionMatrix": [
+          [
+            11851,
+            22633,
+            9793
+          ],
+          [
+            34047,
+            85825,
+            28643
+          ],
+          [
+            12375,
+            22176,
+            10281
+          ]
+        ]
+      },
+      "researchedContextModel": {
+        "observations": 237624,
+        "accuracy": 0.45816079183920816,
+        "balancedAccuracy": 0.35964393650423526,
+        "recalls": [
+          0.2353140456670506,
+          0.5847624819041848,
+          0.2588552819414704
+        ],
+        "confusionMatrix": [
+          [
+            10419,
+            22921,
+            10937
+          ],
+          [
+            29882,
+            86846,
+            31787
+          ],
+          [
+            10805,
+            22422,
+            11605
+          ]
+        ]
+      }
+    },
+    "derived": {
+      "balancedAccuracyDifferenceVsSpyPercentagePoints": -0.017704360173076417,
+      "brierReductionVsSpy": 0.00004245815697898059,
+      "alwaysSidewaysRawAccuracy": 0.6361824857849342,
+      "strictDirectionCallCoverage": 0.39941591852249525,
+      "strictDirectionCallPrecision": 0.21023882581192682,
+      "strictPrecisionMeaning": "Exact up/down class match when a direction is called. True sideways counts as incorrect; not trade win rate or pure return-sign accuracy."
+    },
+    "folds": [
+      {
+        "id": "fold-1",
+        "start": "2020-12-04",
+        "endExclusive": "2021-09-29",
+        "validationRows": 167398,
+        "baselineBalancedAccuracy": 0.35746548589731014,
+        "spyBalancedAccuracy": 0.36362779171291476,
+        "candidateBalancedAccuracy": 0.3613755390015066,
+        "candidateConditionalDirectionAuc": 0.4962005224223075,
+        "spyBrier": 0.1738467959891471,
+        "candidateBrier": 0.17381248926852738
+      },
+      {
+        "id": "fold-2",
+        "start": "2021-09-29",
+        "endExclusive": "2022-07-26",
+        "validationRows": 169688,
+        "baselineBalancedAccuracy": 0.36014459118370556,
+        "spyBalancedAccuracy": 0.3651996969648205,
+        "candidateBalancedAccuracy": 0.36727482410131856,
+        "candidateConditionalDirectionAuc": 0.5245481959379732,
+        "spyBrier": 0.17927722019959275,
+        "candidateBrier": 0.17921812962656558
+      },
+      {
+        "id": "fold-3",
+        "start": "2022-07-26",
+        "endExclusive": "2023-05-18",
+        "validationRows": 170157,
+        "baselineBalancedAccuracy": 0.35470135146804216,
+        "spyBalancedAccuracy": 0.36319334720154317,
+        "candidateBalancedAccuracy": 0.3611900572214448,
+        "candidateConditionalDirectionAuc": 0.5211167531875482,
+        "spyBrier": 0.17965757527618215,
+        "candidateBrier": 0.17962642293418923
+      },
+      {
+        "id": "fold-4",
+        "start": "2023-05-18",
+        "endExclusive": "2024-03-14",
+        "validationRows": 171446,
+        "baselineBalancedAccuracy": 0.3593975797899063,
+        "spyBalancedAccuracy": 0.3654969922420977,
+        "candidateBalancedAccuracy": 0.36590340326600135,
+        "candidateConditionalDirectionAuc": 0.504541258783293,
+        "spyBrier": 0.174594402899663,
+        "candidateBrier": 0.1745582420464937
+      },
+      {
+        "id": "fold-5",
+        "start": "2024-03-14",
+        "endExclusive": "2025-01-07",
+        "validationRows": 170023,
+        "baselineBalancedAccuracy": 0.3635540709626037,
+        "spyBalancedAccuracy": 0.3693006798287928,
+        "candidateBalancedAccuracy": 0.3712242370169909,
+        "candidateConditionalDirectionAuc": 0.5140265298152459,
+        "spyBrier": 0.17291221141994043,
+        "candidateBrier": 0.17289435144872753
+      },
+      {
+        "id": "fold-6",
+        "start": "2025-01-07",
+        "endExclusive": "2025-11-03",
+        "validationRows": 172036,
+        "baselineBalancedAccuracy": 0.3577854253285319,
+        "spyBalancedAccuracy": 0.36228819738568535,
+        "candidateBalancedAccuracy": 0.3620393984435604,
+        "candidateConditionalDirectionAuc": 0.49126052219545147,
+        "spyBrier": 0.17171123433667226,
+        "candidateBrier": 0.17163548151359234
+      }
+    ],
+    "pairedUncertaintyVsSpyAvailable": false
+  },
+  "historicalHoldout": {
+    "reportCreatedAt": "2026-10-04T22:59:04.474Z",
+    "wasAlreadyEvaluated": true,
+    "latestResearchedCandidateDirectlyExcludedThisPeriod": true,
+    "interpretation": "Earlier baseline evaluation observed this period. It must not be described as globally untouched for continued model selection; this does not establish direct label leakage in the latest candidate.",
+    "protocol": {
+      "target": "15-minute down/sideways/up; entry next 5-minute open, exit third future 5-minute close; neutral band 0.5*ATR14/close*sqrt(3).",
+      "sampleCadenceMinutes": 30,
+      "trainingData": "All eligible rows before 2026-05-12, with labels ending before first holdout signal; scaler, class weights, and volatility threshold fit on training only.",
+      "evaluationData": "Signals from 2026-05-12 through 2026-10-02; no holdout rows used for fitting, threshold selection, or model selection.",
+      "trendRegimes": "SPY prior 20-session return: bull >= +5%, bear <= -5%, otherwise range.",
+      "volatilityRegime": "High-volatility threshold is training-only 75th percentile of prior 20-session realized volatility.",
+      "executionCostsIncluded": false,
+      "weightsRetained": false,
+      "appForecastApproved": false
+    },
+    "validationStartDate": "2026-05-12",
+    "validationEndDateExclusive": "2026-10-03",
+    "trainingRows": 2083286,
+    "validationRows": 84000,
+    "eventModel": {
+      "observations": 84000,
+      "positiveRate": 0.33625,
+      "predictedPositiveRate": 0.36701190476190476,
+      "accuracy": 0.5760714285714286,
+      "balancedAccuracy": 0.5364245925899256,
+      "brier": 0.22240133203503143,
+      "logLoss": 0.6368097709933239,
+      "confusionMatrix": [
+        [
+          36658,
+          19097
+        ],
+        [
+          16513,
+          11732
+        ]
+      ],
+      "rocAuc": 0.5499648639504173,
+      "averagePrecision": 0.37756534318361623,
+      "trainingClassCounts": [
+        1323954,
+        759332
+      ],
+      "trainingClassWeights": [
+        0.7867667607786978,
+        1.371788624738586
+      ],
+      "probabilityCorrection": "inverse training-fold class weights",
+      "decisionRule": "equal-class-weighted event probability >= 0.5"
+    },
+    "conditionalDirectionModel": {
+      "observations": 28245,
+      "positiveRate": 0.5162329615861214,
+      "predictedPositiveRate": 0.49566294919454773,
+      "accuracy": 0.5061426801203753,
+      "balancedAccuracy": 0.5062901164888959,
+      "brier": 0.25011676136266703,
+      "logLoss": 0.6933817819464165,
+      "confusionMatrix": [
+        [
+          6980,
+          6684
+        ],
+        [
+          7265,
+          7316
+        ]
+      ],
+      "rocAuc": 0.5033830387770043,
+      "averagePrecision": 0.5123226821934079
+    },
+    "combinedModel": {
+      "observations": 84000,
+      "classRates": [
+        0.16266666666666665,
+        0.66375,
+        0.17358333333333334
+      ],
+      "predictedClassRates": [
+        0.0006547619047619047,
+        0.9991547619047619,
+        0.00019047619047619048
+      ],
+      "accuracy": 0.6633809523809524,
+      "balancedAccuracy": 0.3333275607432801,
+      "macroF1": 0.26638212265988,
+      "brier": 0.1672512783651753,
+      "logLoss": 0.8699593951728096,
+      "confusionMatrix": [
+        [
+          7,
+          13651,
+          6
+        ],
+        [
+          34,
+          55714,
+          7
+        ],
+        [
+          14,
+          14564,
+          3
+        ]
+      ]
+    },
+    "classBalancedActionPolicy": {
+      "observations": 84000,
+      "classRates": [
+        0.16266666666666665,
+        0.66375,
+        0.17358333333333334
+      ],
+      "predictedClassRates": [
+        0.19208333333333333,
+        0.6329880952380952,
+        0.17492857142857143
+      ],
+      "accuracy": 0.5080714285714286,
+      "balancedAccuracy": 0.36134595144235576,
+      "macroF1": 0.3602601551530203,
+      "recalls": [
+        0.21765222482435598,
+        0.6574836337548202,
+        0.2089019957478911
+      ],
+      "confusionMatrix": [
+        [
+          2974,
+          8157,
+          2533
+        ],
+        [
+          9982,
+          36658,
+          9115
+        ],
+        [
+          3179,
+          8356,
+          3046
+        ]
+      ]
+    },
+    "classPrior": {
+      "observations": 84000,
+      "classRates": [
+        0.16266666666666665,
+        0.66375,
+        0.17358333333333334
+      ],
+      "predictedClassRates": [
+        0,
+        1,
+        0
+      ],
+      "accuracy": 0.66375,
+      "balancedAccuracy": 0.3333333333333333,
+      "macroF1": 0.2659654395191585,
+      "brier": 0.16803319388423585,
+      "logLoss": 0.8733278668863301,
+      "confusionMatrix": [
+        [
+          0,
+          13664,
+          0
+        ],
+        [
+          0,
+          55755,
+          0
+        ],
+        [
+          0,
+          14581,
+          0
+        ]
+      ]
+    },
+    "dailyBrierSkill95CI": {
+      "mean": 0.000781915518971132,
+      "lower": 0.0005903072075082384,
+      "upper": 0.0009988913063015356,
+      "resamples": 1000,
+      "blockLength": 20,
+      "confidence": 0.95,
+      "dateClusters": 100
+    },
+    "actionDecisionUncertainty": {
+      "classBalancedActionAccuracy95CI": {
+        "mean": 0.36177644379284885,
+        "lower": 0.35727648491603287,
+        "upper": 0.36590925150306747,
+        "resamples": 1000,
+        "blockLength": 20,
+        "confidence": 0.95,
+        "dateClusters": 100
+      },
+      "pairedDailyBalancedAccuracyDifference": {
+        "classPrior": {
+          "meanDailyBalancedAccuracyDifference": 0.0284431104595157,
+          "pairedSessions": 100,
+          "blockBootstrap95CI": {
+            "mean": 0.0284431104595157,
+            "lower": 0.02389080068840147,
+            "upper": 0.03296086851609779,
+            "resamples": 1000,
+            "blockLength": 20,
+            "confidence": 0.95,
+            "dateClusters": 100
+          }
+        },
+        "trendRule": {
+          "meanDailyBalancedAccuracyDifference": 0.0284431104595157,
+          "pairedSessions": 100,
+          "blockBootstrap95CI": {
+            "mean": 0.0284431104595157,
+            "lower": 0.02389080068840147,
+            "upper": 0.03296086851609779,
+            "resamples": 1000,
+            "blockLength": 20,
+            "confidence": 0.95,
+            "dateClusters": 100
+          }
+        },
+        "momentumRule": {
+          "meanDailyBalancedAccuracyDifference": 0.0284431104595157,
+          "pairedSessions": 100,
+          "blockBootstrap95CI": {
+            "mean": 0.0284431104595157,
+            "lower": 0.02389080068840147,
+            "upper": 0.03296086851609779,
+            "resamples": 1000,
+            "blockLength": 20,
+            "confidence": 0.95,
+            "dateClusters": 100
+          }
+        }
+      },
+      "method": "Stationary bootstrap over session-level balanced accuracy, 20-session blocks; days missing an actual class are excluded."
+    }
+  },
+  "technicalSetups": {
+    "costsAreAssumedRoundTripNotObservedFills": true,
+    "rMeaning": "Initial planned price risk unit; not portfolio capital return.",
+    "breakout": {
+      "executedValidationTrades": 31304,
+      "metricsByAssumedRoundTripCost": {
+        "0bp": {
+          "trades": 31304,
+          "winRate": 0.3943266036289292,
+          "expectancyR": 0.006361746724334617,
+          "totalR": 199.14811945857085,
+          "maxDrawdownR": 383.49218965799054,
+          "maxConsecutiveLosses": 48,
+          "targetExitRate": 0.21533989266547407,
+          "stopExitRate": 0.5235113723485817,
+          "timeOrDataExitRate": 0.26114873498594426
+        },
+        "5bp": {
+          "trades": 31304,
+          "winRate": 0.3641707130079223,
+          "expectancyR": -0.30854939558215266,
+          "totalR": -9658.830279303707,
+          "maxDrawdownR": 9664.921813016328,
+          "maxConsecutiveLosses": 48,
+          "targetExitRate": 0.21533989266547407,
+          "stopExitRate": 0.5235113723485817,
+          "timeOrDataExitRate": 0.26114873498594426
+        },
+        "10bp": {
+          "trades": 31304,
+          "winRate": 0.3279133657040634,
+          "expectancyR": -0.6234605378886423,
+          "totalR": -19516.80867806606,
+          "maxDrawdownR": 19519.714204320426,
+          "maxConsecutiveLosses": 48,
+          "targetExitRate": 0.21533989266547407,
+          "stopExitRate": 0.5235113723485817,
+          "timeOrDataExitRate": 0.26114873498594426
+        }
+      },
+      "metaSelectedTrades": 7,
+      "metaThreshold": 0.55,
+      "metaMetrics": {
+        "0bp": {
+          "trades": 7,
+          "winRate": 0.42857142857142855,
+          "expectancyR": -0.19044101231125785,
+          "totalR": -1.333087086178805,
+          "maxDrawdownR": 1.7780301179809728,
+          "maxConsecutiveLosses": 3,
+          "targetExitRate": 0,
+          "stopExitRate": 0.14285714285714285,
+          "timeOrDataExitRate": 0.8571428571428571
+        },
+        "5bp": {
+          "trades": 7,
+          "winRate": 0.42857142857142855,
+          "expectancyR": -0.20593321486445745,
+          "totalR": -1.4415325040512021,
+          "maxDrawdownR": 1.8438173115642231,
+          "maxConsecutiveLosses": 3,
+          "targetExitRate": 0,
+          "stopExitRate": 0.14285714285714285,
+          "timeOrDataExitRate": 0.8571428571428571
+        },
+        "10bp": {
+          "trades": 7,
+          "winRate": 0.42857142857142855,
+          "expectancyR": -0.221425417417657,
+          "totalR": -1.549977921923599,
+          "maxDrawdownR": 1.909604505147473,
+          "maxConsecutiveLosses": 3,
+          "targetExitRate": 0,
+          "stopExitRate": 0.14285714285714285,
+          "timeOrDataExitRate": 0.8571428571428571
+        }
+      }
+    },
+    "pullback": {
+      "eligibleSignalBarOpportunities": 5920815,
+      "setupCoverageOfEligibleBars": 0.020945258380814128,
+      "allSetups": {
+        "trades": 124013,
+        "winRate": 0.444590486481256,
+        "targetHitRate": 0.24520816366026144,
+        "grossExpectancyR": -0.00011526400514982244,
+        "meanMaxAdverseExcursionR": -0.8106704505929763,
+        "meanMaxFavorableExcursionR": 0.8793969240778369,
+        "outcomeClasses": {
+          "data_gap": 34,
+          "session_end": 2585,
+          "stop": 52976,
+          "stop_ambiguous": 60,
+          "stop_gap": 901,
+          "target": 30409,
+          "time_stop": 37048
+        },
+        "byRoundTripCostBps": {
+          "0": -0.00011526400514982244,
+          "5": -0.2049250181956655,
+          "10": -0.4097347723861804
+        }
+      },
+      "metaSelected": {
+        "trades": 12,
+        "winRate": 0.3333333333333333,
+        "targetHitRate": 0,
+        "grossExpectancyR": -0.40883189261882075,
+        "meanMaxAdverseExcursionR": -1.2279090924493266,
+        "meanMaxFavorableExcursionR": 0.4874640332058804,
+        "outcomeClasses": {
+          "stop": 5,
+          "time_stop": 7
+        },
+        "byRoundTripCostBps": {
+          "0": -0.40883189261882075,
+          "5": -0.5136484795525226,
+          "10": -0.6184650664862245
+        }
+      }
+    }
+  },
+  "quotes": {
+    "status": "complete",
+    "rows": 200,
+    "selectedEvents": 100,
+    "symbols": [
+      "AAPL",
+      "JPM",
+      "NVDA",
+      "TSLA",
+      "XOM"
+    ],
+    "missingCoveragePercent": 0,
+    "meanSpreadBps": 2.0849681154434005,
+    "medianSpreadBps": 1.691389294673566,
+    "p95SpreadBps": 5.783432689740878,
+    "percentileMethod": "Nearest lower order statistic floor((n-1)*p)",
+    "maxQuoteAgeMs": 3651,
+    "fillSimulator": false
+  },
+  "runtime": {
+    "weightsRetainedInLatestReport": false,
+    "appForecastReadyInLatestReport": false,
+    "artifactValidationFunctionAlwaysFalse": true
+  }
+}

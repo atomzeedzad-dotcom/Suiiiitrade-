@@ -1,0 +1,67 @@
+{
+  "what_it_measures_th": "สะสมปริมาณตามทิศทางราคาปิดและวัดตำแหน่งปิดในช่วงราคาประจำวัน",
+  "interpretation_rules_th": {
+    "bullish": "CMF ตัดขึ้นเหนือศูนย์; รายงานความชัน OBV เป็นสถานะแยก",
+    "bearish": "CMF ตัดลงใต้ศูนย์; รายงานความชัน OBV เป็นสถานะแยก",
+    "neutral": "ไม่มีเหตุการณ์ตัดศูนย์หรือข้อมูลปริมาณใช้ไม่ได้"
+  },
+  "default_parameters": {
+    "obvStart": 0,
+    "cmfPeriod": 20,
+    "missingOrZeroVolume": "direction unavailable"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Check price structure and use only real volume."
+  ],
+  "common_failure_modes": [
+    "Cumulative OBV level depends on initialization; compare slopes, not absolute levels.",
+    "Daily OHLCV cannot reveal volume at price."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range"
+  ],
+  "timeframe_notes": "CMF20 uses daily bars; intraday money flow is unavailable.",
+  "parameters_to_test": [
+    "CMF: 20, 21",
+    "OBV slope lookback: 10, 20, 50"
+  ],
+  "sources": [
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "volume-indicators",
+  "tier": 2,
+  "name_en": "OBV and Chaikin Money Flow",
+  "name_th": "OBV และ Chaikin Money Flow",
+  "what_it_measures": "Accumulates signed volume (OBV) and weights volume by close location in the daily range (CMF).",
+  "formula": "OBV[0]=0; OBV[t]=OBV[t-1]+V[t] if C[t]>C[t-1], minus V[t] if lower, unchanged if equal. CMF20=sum(MFM*V)/sum(V), MFM=((C-L)-(H-C))/(H-L), and MFM=0 when H=L.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]",
+    "volume[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "bullish_event = CMF[t-1] <= 0 AND CMF[t] > 0; independently report OBV20 slope > 0 as state"
+    ],
+    "bearish": [
+      "bearish_event = CMF[t-1] >= 0 AND CMF[t] < 0; independently report OBV20 slope < 0 as state"
+    ],
+    "neutral": [
+      "neither CMF crossing; or required volume is missing/zero"
+    ]
+  }
+}

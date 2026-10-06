@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Pro — ข่าวตลาดวันนี้ (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens taken from fastwork.com: #F5F5F3 page, #131922 ink/dark, white cards, pill controls */
+  :root {
+    --page: #F5F5F3;
+    --frame: #FFFFFF;
+    --card: #FFFFFF;
+    --soft: #F1F2F4;
+    --line: #E3E5E8;
+    --ink: #131922;
+    --ink-2: #3C434E;
+    --muted: #7A818C;
+    --up: #007004; --up-bg: #E4F4E6;
+    --down: #C0392B; --down-bg: #FBE9E7;
+    --blue: #2483FF;
+    --pill-dark: #131922; --pill-dark-text: #FFFFFF;
+    --shadow: 0 1px 2px rgba(19,25,34,.04);
+    --lift: 0 18px 40px rgba(19,25,34,.14);
+  }
+  :root[data-theme="dark"] {
+    --page: #0D1219;
+    --frame: #131922;
+    --card: #1F252E;
+    --soft: #262D38;
+    --line: rgba(255,255,255,.09);
+    --ink: #F5F5F3;
+    --ink-2: #C9CDD3;
+    --muted: #8D95A1;
+    --up: #5BD37A; --up-bg: rgba(91,211,122,.13);
+    --down: #FF8A7A; --down-bg: rgba(255,138,122,.13);
+    --pill-dark: #F5F5F3; --pill-dark-text: #131922;
+    --shadow: none;
+    --lift: 0 18px 40px rgba(0,0,0,.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Anuphan', system-ui, sans-serif; background: var(--page); color: var(--ink); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 12px; }
+
+  /* ---------- Floating header (fastwork style) ---------- */
+  .header {
+    position: sticky; top: 14px; z-index: 50;
+    margin: 14px auto 0; width: min(1180px, calc(100% - 32px));
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 8px 8px 20px; border-radius: 999px;
+    background: color-mix(in srgb, var(--frame) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    border: 1px solid var(--line);
+  }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; margin-right: 18px; white-space: nowrap; }
+  .logo svg { width: 22px; height: 22px; }
+  .nav { display: flex; gap: 2px; }
+  .nav a { padding: 8px 14px; border-radius: 999px; color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+  .nav a:hover { background: var(--soft); color: var(--ink); }
+  .nav a.active { color: var(--ink); font-weight: 600; background: var(--soft); }
+  .header-end { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+  .icon-pill { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--frame); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .btn-dark { height: 40px; padding: 0 20px; border-radius: 999px; background: var(--pill-dark); color: var(--pill-dark-text); font-weight: 600; font-size: 14px; }
+
+  /* ---------- Page frame (the big rounded panel in the reference) ---------- */
+  .frame { width: min(1180px, calc(100% - 32px)); margin: 22px auto 60px; background: var(--frame); border: 1px solid var(--line); border-radius: 28px; padding: 30px 32px 36px; }
+  .eyebrow { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+
+  /* Top block: left summary + right featured banner */
+  .top { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .headline-row { display: flex; gap: 18px; align-items: flex-start; }
+  .date-badge { width: 72px; height: 72px; border-radius: 50%; background: var(--ink); color: var(--frame); display: grid; place-items: center; text-align: center; flex: none; position: relative; }
+  .date-badge b { font-size: 24px; line-height: 1; font-weight: 600; }
+  .date-badge small { display: block; font-size: 11px; opacity: .75; }
+  .live-dot { position: absolute; right: 2px; bottom: 4px; width: 14px; height: 14px; border-radius: 50%; background: #1FAA2E; border: 3px solid var(--frame); }
+  h1 { font-size: 30px; font-weight: 500; letter-spacing: -.01em; line-height: 1.2; }
+  .handle { color: var(--muted); font-size: 13px; margin: 4px 0 10px; }
+  .summary { color: var(--ink-2); font-size: 14px; max-width: 46ch; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; padding: 12px 6px; background: var(--card); }
+  .stat { text-align: center; }
+  .stat b { display: block; font-size: 17px; font-weight: 600; }
+  .stat span { font-size: 11.5px; color: var(--muted); }
+  .stat .chg { font-size: 11.5px; font-weight: 600; }
+  .stat .chg.up { color: var(--up); } .stat .chg.down { color: var(--down); }
+
+  .feature { display: block; position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3.6 / 1; background: #1a1f2a; }
+  .feature::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,18,.72) 0%, rgba(10,12,18,.15) 70%); }
+  .feature-text { position: absolute; left: 22px; bottom: 18px; right: 30%; z-index: 1; color: #fff; }
+  .feature-text small { font-size: 12px; opacity: .8; }
+  .feature-text b { display: block; font-size: 19px; font-weight: 600; line-height: 1.3; margin-top: 4px; }
+  .chips-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .chip { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; color: var(--ink-2); }
+  .chip:hover { border-color: var(--ink-2); color: var(--ink); }
+  .updated { margin-left: auto; color: var(--muted); font-size: 12.5px; display: inline-flex; align-items: center; gap: 5px; }
+
+  /* Tabs */
+  .tabs { scrollbar-width: none; display: flex; gap: 32px; border-bottom: 1px solid var(--line); margin: 30px 0 18px; overflow-x: auto; }
+  .tabs button { padding: 10px 0 12px; color: var(--muted); font-size: 16px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+  .tabs button.active { color: var(--ink); border-color: var(--ink); font-weight: 500; }
+
+  /* Body: masonry (left) + ranked list (right) */
+  .body { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap: 30px; }
+  .body > * { min-width: 0; }
+  .masonry { columns: 3; column-gap: 12px; }
+  .tile {
+    display: block; break-inside: avoid; margin-bottom: 12px; position: relative; border-radius: 16px; overflow: hidden; background: var(--soft);
+    transform: translate3d(0,0,0) scale(var(--s,1)); box-shadow: var(--shadow);
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, filter .25s ease;
+    will-change: transform;
+  }
+  .tile.near { box-shadow: var(--lift); z-index: 2; }
+  .tile img { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tile:hover img { transform: scale(1.06); }
+  .tile-cap {
+    position: absolute; inset: auto 0 0 0; padding: 40px 14px 12px; color: #fff;
+    background: linear-gradient(0deg, rgba(8,10,15,.85) 0%, rgba(8,10,15,0) 100%);
+    transform: translateY(calc(100% - 64px)); transition: transform .3s cubic-bezier(.2,.8,.2,1);
+  }
+  .tile:hover .tile-cap, .tile:focus-visible .tile-cap { transform: translateY(0); }
+  .tile-src { font-size: 11px; opacity: .85; display: flex; gap: 6px; align-items: center; }
+  .tile-title { font-size: 14px; font-weight: 600; line-height: 1.35; margin-top: 4px; }
+  .tile-more { font-size: 12px; margin-top: 8px; opacity: .9; display: inline-flex; gap: 4px; align-items: center; }
+  .tag-mini { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(255,255,255,.92); color: #131922; z-index: 1; }
+
+  .side-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .side-head h2 { font-size: 18px; font-weight: 500; }
+  .side-head a { font-size: 14px; font-weight: 500; }
+  .row {
+    display: flex; gap: 14px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 12px; background: var(--card);
+    transform: translate3d(0,0,0) scale(var(--s,1)); transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s;
+  }
+  .row.near { box-shadow: var(--lift); border-color: transparent; }
+  .row-thumb { width: 124px; height: 94px; border-radius: 11px; overflow: hidden; flex: none; background: var(--soft); }
+  .row-body { min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .row-title { font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-meta { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .row-meta .sep { color: var(--muted); }
+  .move { font-weight: 600; } .move.up { color: var(--up); } .move.down { color: var(--down); }
+  .row-sub { font-size: 13px; color: var(--muted); margin-top: 4px; display: flex; gap: 5px; align-items: center; }
+
+  /* Cursor spotlight inside the frame */
+  .frame { position: relative; overflow: hidden; }
+  .spot { position: absolute; width: 420px; height: 420px; border-radius: 50%; pointer-events: none; left: 0; top: 0;
+    background: radial-gradient(circle, color-mix(in srgb, var(--blue) 10%, transparent) 0%, transparent 65%);
+    transform: translate(-50%, -50%); opacity: 0; transition: opacity .3s; z-index: 0; }
+  .frame:hover .spot { opacity: 1; }
+  .frame > *:not(.spot) { position: relative; z-index: 1; }
+
+  @media (max-width: 1000px) {
+    .top, .body { grid-template-columns: 1fr; }
+    .nav { display: none; }
+    .masonry { columns: 2; }
+  }
+  @media (max-width: 560px) {
+    .frame { padding: 20px 16px 28px; border-radius: 22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 12px; }
+    h1 { font-size: 24px; }
+    .row-thumb { width: 96px; height: 80px; }
+    .icon-pill.lang { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .row, .tile img, .tile-cap { transition: none !important; }
+    .spot { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg>
+    Portfolio Pro
+  </a>
+  <nav class="nav">
+    <a href="#" class="active">ข่าวสาร</a>
+    <a href="#">วิเคราะห์หุ้น</a>
+    <a href="#">พอร์ตของฉัน</a>
+    <a href="#">ภาษีต่างประเทศ</a>
+    <a href="#">งบการเงิน</a>
+  </nav>
+  <div class="header-end">
+    <button class="icon-pill lang" aria-label="เปลี่ยนภาษา">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>TH
+    </button>
+    <button class="icon-pill" id="themeToggle" aria-label="สลับโหมดมืด">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="btn-dark">เข้าสู่ระบบ</button>
+  </div>
+</header>
+
+<main class="frame" id="frame">
+  <div class="spot" id="spot"></div>
+
+  <div class="eyebrow">ภาพรวมตลาดประจำวัน</div>
+
+  <section class="top">
+    <div>
+      <div class="headline-row">
+        <div class="date-badge"><div><b>23</b><small>ก.ย.</small></div><span class="live-dot" title="ข้อมูลอัปเดตสด"></span></div>
+        <div>
+          <h1>ข่าวตลาดวันนี้</h1>
+          <div class="handle">อัปเดตล่าสุด 10:30 น. · 128 ข่าวใหม่</div>
+          <p class="summary">หุ้นเทคโนโลยีนำตลาดขึ้นหลัง Fed ส่งสัญญาณคงดอกเบี้ย ขณะที่ SET ทรงตัว นักลงทุนจับตาตัวเลขเงินเฟ้อคืนนี้</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="num">5,450</b><span>S&amp;P 500</span><div class="chg up num">+0.45%</div></div>
+        <div class="stat"><b class="num">17,850</b><span>NASDAQ</span><div class="chg up num">+0.85%</div></div>
+        <div class="stat"><b class="num">1,420</b><span>SET</span><div class="chg down num">−0.12%</div></div>
+        <div class="stat"><b class="num">33.22</b><span>USD/THB</span><div class="chg up num">+0.08%</div></div>
+      </div>
+    </div>
+
+    <div>
+      <a class="feature" href="#" aria-label="ข่าวเด่น: Fed คงดอกเบี้ย">
+        <img src="https://picsum.photos/seed/fedrate/1100/320" alt="">
+        <div class="feature-text">
+          <small>ข่าวเด่น · Bloomberg</small>
+          <b>Fed ส่งสัญญาณคงดอกเบี้ยยาวนานขึ้นเพื่อสกัดเงินเฟ้อ</b>
+        </div>
+      </a>
+      <div class="chips-row">
+        <button class="chip">ดอกเบี้ย Fed</button>
+        <button class="chip">หุ้นเทค</button>
+        <button class="chip">เงินเฟ้อ</button>
+        <span class="updated">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          ตลาดสหรัฐปิดอีก 3 ชม.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="หมวดข่าว">
+    <button class="active" data-cat="all">ทั้งหมด</button>
+    <button data-cat="us">หุ้นสหรัฐ</button>
+    <button data-cat="th">หุ้นไทย</button>
+    <button data-cat="macro">เศรษฐกิจ</button>
+    <button data-cat="crypto">คริปโต</button>
+  </nav>
+
+  <section class="body">
+    <div class="masonry" id="masonry"></div>
+
+    <aside>
+      <div class="side-head"><h2>หุ้นที่ถูกพูดถึงมากที่สุด</h2><a href="#">ดูทั้งหมด</a></div>
+      <div id="ranked"></div>
+    </aside>
+  </section>
+</main>
+
+<script>
+  const news = [
+    { cat:'us',    h:340, seed:'nvda-chip',  src:'CNBC',            t:'2 ชม.', tag:'NVDA',  title:'NVIDIA เปิดตัวชิปรุ่นใหม่ ดันรายได้ Data Center' },
+    { cat:'macro', h:260, seed:'powell',     src:'Bloomberg',       t:'3 ชม.', tag:'Fed',   title:'พาวเวลย้ำเงินเฟ้อยังสูงกว่าเป้าหมาย 2%' },
+    { cat:'th',    h:200, seed:'bangkok',    src:'ประชาชาติธุรกิจ',  t:'4 ชม.', tag:'SET',   title:'SET ปิดบวกรับแรงซื้อกลุ่มพลังงาน' },
+    { cat:'macro', h:230, seed:'gold-bars',  src:'Financial Times', t:'5 ชม.', tag:'ทองคำ', title:'สถาบันเพิ่มถือทองคำท่ามกลางความไม่แน่นอน' },
+    { cat:'us',    h:300, seed:'apple-store',src:'Reuters',         t:'6 ชม.', tag:'AAPL',  title:'Apple เตรียมเปิดตัวบริการ AI ในเอเชีย' },
+    { cat:'crypto',h:220, seed:'bitcoin',    src:'CoinDesk',        t:'7 ชม.', tag:'BTC',   title:'บิตคอยน์แกว่งแคบก่อนตัวเลข CPI' },
+    { cat:'th',    h:270, seed:'ptt-refinery',src:'กรุงเทพธุรกิจ',  t:'8 ชม.', tag:'PTT',   title:'PTT ประกาศลงทุนพลังงานสะอาดเพิ่ม' },
+    { cat:'macro', h:210, seed:'oil-rig',    src:'Reuters',         t:'9 ชม.', tag:'น้ำมัน', title:'ราคาน้ำมันผันผวนหลังสต็อกสหรัฐสูงกว่าคาด' },
+    { cat:'us',    h:250, seed:'tesla-car',  src:'Yahoo Finance',   t:'10 ชม.',tag:'TSLA',  title:'Tesla ยอดส่งมอบไตรมาสนี้ดีกว่าคาด' },
+  ];
+
+  const ranked = [
+    { seed:'nvidia-hq', name:'NVIDIA (NVDA)',   price:'$176.42', move:+2.10, mentions:'1.2K', rating:'ข่าวบวก 82%' },
+    { seed:'apple-hq',  name:'Apple (AAPL)',    price:'$339.75', move:+0.23, mentions:'860',  rating:'ข่าวบวก 64%' },
+    { seed:'cpall',     name:'CP ALL (CPALL.BK)', price:'฿44.75', move:+1.13, mentions:'410', rating:'ข่าวบวก 71%' },
+    { seed:'tesla-hq',  name:'Tesla (TSLA)',    price:'$248.50', move:-1.64, mentions:'720',  rating:'ข่าวบวก 48%' },
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function renderMasonry(cat) {
+    const list = cat === 'all' ? news : news.filter(n => n.cat === cat);
+    document.getElementById('masonry').innerHTML = list.map(n => `
+      <a class="tile" href="#" style="height:${n.h}px" aria-label="${esc(n.title)}">
+        <span class="tag-mini">${esc(n.tag)}</span>
+        <img src="https://picsum.photos/seed/${n.seed}/500/${n.h * 2}" alt="" loading="lazy">
+        <div class="tile-cap">
+          <div class="tile-src">${esc(n.src)} · ${esc(n.t)}ที่แล้ว</div>
+          <div class="tile-title">${esc(n.title)}</div>
+          <div class="tile-more">อ่านข่าว
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </div>
+        </div>
+      </a>`).join('') || `<p style="color:var(--muted)">ยังไม่มีข่าวในหมวดนี้</p>`;
+    collectTargets();
+  }
+
+  document.getElementById('ranked').innerHTML = ranked.map(r => `
+    <a class="row" href="#">
+      <div class="row-thumb"><img src="https://picsum.photos/seed/${r.seed}/260/200" alt="" loading="lazy"></div>
+      <div class="row-body">
+        <div class="row-title">${esc(r.name)}</div>
+        <div class="row-meta num">${esc(r.price)} <span class="sep">·</span>
+          <span class="move ${r.move >= 0 ? 'up' : 'down'}">${r.move >= 0 ? '+' : '−'}${Math.abs(r.move).toFixed(2)}%</span>
+        </div>
+        <div class="row-sub num">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H7l-3 3z"/></svg>
+          ${esc(r.mentions)} ข่าว · ${esc(r.rating)}
+        </div>
+      </div>
+    </a>`).join('');
+
+  // ---- Tabs ----
+  document.getElementById('tabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('active', x === b));
+    renderMasonry(b.dataset.cat);
+  });
+
+  // ---- Proximity interaction: cards lift as the cursor approaches ----
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let targets = [];
+  function collectTargets() { targets = [...document.querySelectorAll('.tile, .row')]; }
+  const frame = document.getElementById('frame');
+  const spot = document.getElementById('spot');
+  let raf = 0, mx = -9999, my = -9999;
+
+  function update() {
+    raf = 0;
+    const RADIUS = 220;
+    for (const el of targets) {
+      const r = el.getBoundingClientRect();
+      const cx = Math.max(r.left, Math.min(mx, r.right));
+      const cy = Math.max(r.top, Math.min(my, r.bottom));
+      const d = Math.hypot(mx - cx, my - cy);               // distance to the card's edge
+      const k = Math.max(0, 1 - d / RADIUS);                 // 1 when touching, 0 when far
+      const lift = reduce ? 0 : k * k;
+      el.style.setProperty('--s', (1 + lift * 0.035).toFixed(4));
+      el.style.transform = `translate3d(0, ${(-lift * 6).toFixed(2)}px, 0) scale(var(--s))`;
+      el.classList.toggle('near', k > 0.55);
+    }
+  }
+  frame.addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    const fr = frame.getBoundingClientRect();
+    spot.style.left = (e.clientX - fr.left) + 'px';
+    spot.style.top = (e.clientY - fr.top) + 'px';
+    if (!raf) raf = requestAnimationFrame(update);
+  });
+  frame.addEventListener('pointerleave', () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(update); });
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+
+  // ---- Theme ----
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  });
+
+  renderMasonry('all');
+  collectTargets();
+</script>
+</body>
+</html>

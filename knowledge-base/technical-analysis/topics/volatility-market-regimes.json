@@ -1,0 +1,71 @@
+{
+  "what_it_measures_th": "จัดกลุ่มช่วงตลาดจาก ADX ความผันผวนย้อนหลัง และความชันค่าเฉลี่ยระยะยาว",
+  "interpretation_rules_th": {
+    "bullish": "ตลาดมีแนวโน้ม ADX สูง เส้น SMA200 ชันขึ้น และหุ้นที่มีข้อมูลส่วนใหญ่ขึ้น",
+    "bearish": "ตลาดมีแนวโน้ม ADX สูง เส้น SMA200 ชันลง และหุ้นที่มีข้อมูลส่วนใหญ่ลง",
+    "neutral": "สัญญาณไม่ครบหรือค่าตลาดอยู่ช่วงก้ำกึ่ง"
+  },
+  "default_parameters": {
+    "atrPercentileLookback": 120,
+    "realizedVolPeriod": 20,
+    "trendAdx": 25,
+    "trendSma": 200
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Declare threshold and membership date; unknown regime is not forced into a class."
+  ],
+  "common_failure_modes": [
+    "Current constituent universe creates survivorship bias.",
+    "Implied volatility is unavailable from this daily OHLCV dataset.",
+    "ADX levels are heuristics."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range",
+    "high-vol"
+  ],
+  "timeframe_notes": "Daily only; implied volatility is marked unavailable unless licensed options data is supplied.",
+  "parameters_to_test": [
+    "ADX: 20,25,30",
+    "ATR percentile cut: 50%,75%,90%",
+    "SMA slope span: 20,40"
+  ],
+  "sources": [
+    {
+      "title": "Directional Movement Index (DMI)",
+      "publisher": "Fidelity Learning Center",
+      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/DMI",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "volatility-market-regimes",
+  "tier": 3,
+  "name_en": "Volatility and market regime filters",
+  "name_th": "ตัวกรองความผันผวนและภาวะตลาด",
+  "what_it_measures": "Classifies volatility and trend context from trailing ATR, realized returns, ADX, 200-day slope, and constituent breadth.",
+  "formula": "ATR percentile[t]=rank(ATR14[t] within trailing 252 valid ATR values)/count. Realized volatility20=sqrt(252)*populationStdDev(log returns over 20 bars). Trend regime: ADX14>=25; range: ADX14<20; middle band unknown. Bull/bear: SMA200 slope over 20 bars positive/negative. Breadth=advancing eligible symbols / symbols with valid bars on date.",
+  "inputs": [
+    "OHLCV",
+    "universe membership by date",
+    "ADX14",
+    "SMA200"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "ADX>=25 AND SMA200 slope20>0 AND breadth>0.5"
+    ],
+    "bearish": [
+      "ADX>=25 AND SMA200 slope20<0 AND breadth<0.5"
+    ],
+    "neutral": [
+      "otherwise or insufficient breadth coverage"
+    ]
+  }
+}

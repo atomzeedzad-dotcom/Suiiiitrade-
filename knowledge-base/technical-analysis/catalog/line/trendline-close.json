@@ -1,0 +1,35 @@
+{
+  "id": "trendline-close",
+  "name_en": "Close-anchored trendline",
+  "name_th": "เส้นแนวโน้มยึดราคาปิด",
+  "family": "line",
+  "definition": "A close-anchored trendline defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นแนวโน้มยึดราคาปิดโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "The causal line engine anchors confirmed high/low pivots; it does not fit a separate line through close-price pivots."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The causal line engine anchors confirmed high/low pivots; it does not fit a separate line through close-price pivots.",
+  "how_drawn_th": "ลากเส้นผ่านราคาปิดของ pivot ที่ยืนยันแล้วอย่างน้อยสองจุด แล้วฉายค่าตามเวลาโดยใช้ anchor เดิม.",
+  "professional_reading_th": "ราคาปิดลดผลจากจุดสุดขั้วระหว่างวัน เหมาะกับการติดตามว่าตลาดยอมรับระดับราคาในช่วงปิดหรือไม่.",
+  "common_mistakes_th": "อย่านำ pivot ที่ยังไม่ยืนยันมาลากย้อนหลัง และอย่าสลับเกณฑ์ราคาปิดกับ high/low.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

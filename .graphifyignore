@@ -1,0 +1,5 @@
+# Keep the graph focused on maintained source; this directory contains historical snapshots.
+design/
+
+# Ignore Graphify's own generated graph and cache.
+graphify-out/

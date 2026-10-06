@@ -1,0 +1,235 @@
+{
+  "source": "https://historicaldata.net",
+  "retrievedAtUtc": "2026-10-03T18:20:06.381Z",
+  "endpoints": [
+    "https://historicaldata.net/api/catalog",
+    "https://historicaldata.net/api/status",
+    "https://historicaldata.net/api/symbol/{symbol}?product=stocks"
+  ],
+  "scopeNote": "Public metadata only. No sample or paid market-data rows requested or downloaded. Provider aggregate counts are not an eligible common-stock or per-listing coverage count.",
+  "datasets": [
+    {
+      "id": "stocks",
+      "name": "Historical US stock and ETF data",
+      "format": "CSV",
+      "frequencies": [
+        "daily",
+        "1-minute"
+      ],
+      "declaredStart": "2003-10-01",
+      "docs": "https://historicaldata.net/stocks.html",
+      "schema": "https://historicaldata.net/stocks.html#schema",
+      "limits": "https://historicaldata.net/stocks.html#gaps"
+    },
+    {
+      "id": "options",
+      "name": "Historical US end-of-day option chains",
+      "format": "CSV",
+      "frequencies": [
+        "end-of-day"
+      ],
+      "declaredStart": "2002-02-08",
+      "docs": "https://historicaldata.net/options.html",
+      "schema": "https://historicaldata.net/options.html#schema",
+      "limits": "https://historicaldata.net/options.html#gaps"
+    }
+  ],
+  "stockOffers": [
+    {
+      "id": "stk-day",
+      "name": "Stock daily bars — historical archive",
+      "product": "stocks",
+      "amount": 399,
+      "billing": "one-time",
+      "history": "October 2003 onward; verify symbol coverage",
+      "includedUpdateMonths": 2,
+      "includesDailyBars": true,
+      "detailsUrl": "https://historicaldata.net/stocks.html#pricing"
+    },
+    {
+      "id": "stk-day-sub",
+      "name": "Stock daily-bar updates",
+      "product": "stocks",
+      "amount": 39,
+      "billing": "monthly",
+      "history": "New trading days and the latest three weeks; not the full archive",
+      "includedUpdateMonths": 0,
+      "includesDailyBars": true,
+      "detailsUrl": "https://historicaldata.net/stocks.html#pricing"
+    },
+    {
+      "id": "stk-min",
+      "name": "Stock 1-minute bars — historical archive",
+      "product": "stocks",
+      "amount": 699,
+      "billing": "one-time",
+      "history": "October 2003 onward; verify symbol coverage",
+      "includedUpdateMonths": 2,
+      "includesDailyBars": true,
+      "detailsUrl": "https://historicaldata.net/stocks.html#pricing"
+    },
+    {
+      "id": "stk-min-sub",
+      "name": "Stock 1-minute-bar updates",
+      "product": "stocks",
+      "amount": 69,
+      "billing": "monthly",
+      "history": "New trading days and the latest three weeks; minute bars only",
+      "includedUpdateMonths": 0,
+      "includesDailyBars": false,
+      "detailsUrl": "https://historicaldata.net/stocks.html#pricing"
+    }
+  ],
+  "licenseTiers": [
+    {
+      "id": "single",
+      "maxUsers": 1,
+      "priceMultiplier": 1
+    },
+    {
+      "id": "team",
+      "maxUsers": 10,
+      "priceMultiplier": 2
+    },
+    {
+      "id": "organization",
+      "maxUsers": null,
+      "priceMultiplier": 3,
+      "scope": "one legal entity"
+    }
+  ],
+  "stockStatus": {
+    "available": true,
+    "source": "v2-stats.json",
+    "firstDate": "2003-10-01",
+    "lastDate": "2026-10-02",
+    "activeCount": 15856,
+    "delistedCount": 23262,
+    "renamedCount": 392,
+    "daySizeBytes": 5026644481,
+    "minuteSizeBytes": 732206752986,
+    "releaseId": "3d25a2eec417985c6585d4d4bcb2e37963df725ef4d4a6623d769d5a873a61f4",
+    "coverage": {
+      "day_by_symbol": {
+        "first_day": "2003-10-01",
+        "last_day": "2026-10-02",
+        "complete_through": null,
+        "basis": "observed row dates across all generated files",
+        "reason": "Observed endpoints do not prove every security traded on every date."
+      },
+      "minute_by_symbol": {
+        "first_day": null,
+        "last_day": null,
+        "complete_through": null,
+        "basis": "unverified",
+        "reason": "Per-file endpoint evidence is incomplete. Shard maxima and incremental channel dates are not archive-wide coverage."
+      },
+      "day_by_date": {
+        "first_day": "2026-09-08",
+        "last_day": "2026-10-02",
+        "basis": "dated delivery files",
+        "missing_days": []
+      },
+      "minute_by_date": {
+        "first_day": "2026-09-08",
+        "last_day": "2026-10-02",
+        "basis": "dated delivery files",
+        "missing_days": []
+      }
+    },
+    "note": "SHA256-verified immutable metadata snapshot. firstDate/lastDate describe daily files only. The minute archive end date remains unknown when coverage.minute_by_symbol.last_day is null; minute update dates do not replace it."
+  },
+  "symbolChecks": [
+    {
+      "symbol": "AAPL",
+      "found": true,
+      "source": "v2-published-stock-files",
+      "stockStatsDate": "2026-10-02",
+      "records": [
+        {
+          "file": "AAPL_day.csv",
+          "name": "Apple Inc.",
+          "type": "CS",
+          "active": true,
+          "delistDate": null,
+          "firstDate": "2003-10-01",
+          "lastDate": "2026-10-02",
+          "sizeDayBytes": 706879,
+          "sizeMinuteBytes": 422726348
+        }
+      ],
+      "limitation": "Dates are the first and last rows of each daily file, not a completeness guarantee or minute-bar date range. Minute size is null when no matching file is published. Identity boundaries can be incomplete; a missing symbol is not proof of no historical trading."
+    },
+    {
+      "symbol": "MSFT",
+      "found": true,
+      "source": "v2-published-stock-files",
+      "stockStatsDate": "2026-10-02",
+      "records": [
+        {
+          "file": "MSFT_day.csv",
+          "name": "Microsoft Corp",
+          "type": "CS",
+          "active": true,
+          "delistDate": null,
+          "firstDate": "2003-10-01",
+          "lastDate": "2026-10-02",
+          "sizeDayBytes": 703836,
+          "sizeMinuteBytes": 343395196
+        }
+      ],
+      "limitation": "Dates are the first and last rows of each daily file, not a completeness guarantee or minute-bar date range. Minute size is null when no matching file is published. Identity boundaries can be incomplete; a missing symbol is not proof of no historical trading."
+    },
+    {
+      "symbol": "TWTR",
+      "found": true,
+      "source": "v2-published-stock-files",
+      "stockStatsDate": "2026-10-02",
+      "records": [
+        {
+          "file": "TWTR_day_delisted_2007-06-21.csv",
+          "name": "TWEETER HOME ENTERTMT GR INC",
+          "type": "CS",
+          "active": false,
+          "delistDate": "2007-06-21",
+          "firstDate": "2003-10-01",
+          "lastDate": "2007-06-20",
+          "sizeDayBytes": 80428,
+          "sizeMinuteBytes": 14932781
+        },
+        {
+          "file": "TWTR_day_delisted_2022-10-31.csv",
+          "name": "Twitter, Inc.",
+          "type": "CS",
+          "active": false,
+          "delistDate": "2022-10-31",
+          "firstDate": "2013-11-07",
+          "lastDate": "2022-10-27",
+          "sizeDayBytes": 230711,
+          "sizeMinuteBytes": 114469605
+        }
+      ],
+      "limitation": "Dates are the first and last rows of each daily file, not a completeness guarantee or minute-bar date range. Minute size is null when no matching file is published. Identity boundaries can be incomplete; a missing symbol is not proof of no historical trading."
+    },
+    {
+      "symbol": "LEH",
+      "found": true,
+      "source": "v2-published-stock-files",
+      "stockStatsDate": "2026-10-02",
+      "records": [
+        {
+          "file": "LEH_day_delisted_2008-09-18.csv",
+          "name": "LEHMAN BROTHERS HOLDINGS",
+          "type": "CS",
+          "active": false,
+          "delistDate": "2008-09-18",
+          "firstDate": "2003-10-01",
+          "lastDate": "2008-09-17",
+          "sizeDayBytes": 143488,
+          "sizeMinuteBytes": 53876187
+        }
+      ],
+      "limitation": "Dates are the first and last rows of each daily file, not a completeness guarantee or minute-bar date range. Minute size is null when no matching file is published. Identity boundaries can be incomplete; a missing symbol is not proof of no historical trading."
+    }
+  ]
+}

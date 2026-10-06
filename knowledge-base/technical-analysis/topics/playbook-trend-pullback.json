@@ -1,0 +1,69 @@
+{
+  "what_it_measures_th": "ทดสอบการย่อในแนวโน้มที่ยังยืนยันด้วยค่าเฉลี่ยและจุด invalidation",
+  "interpretation_rules_th": {
+    "bullish": "แนวโน้มขึ้น ย่อลงใกล้ EMA20 และปิดกลับขึ้นเหนือ EMA20",
+    "bearish": "ราคาปิดต่ำกว่าจุดตัดขาดทุนที่วางไว้",
+    "neutral": "ยังไม่มี trigger หรือผลตอบแทนต่อความเสี่ยงต่ำกว่า 1.5"
+  },
+  "default_parameters": {
+    "ema": [
+      20,
+      50
+    ],
+    "atrPeriod": 14,
+    "minimumRewardRisk": 1.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Do not enter before the close-confirmed trigger."
+  ],
+  "common_failure_modes": [
+    "EMA touch occurs after trend has already broken.",
+    "ATR stop ignores gaps and liquidity."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "Daily bars; next-bar open is the conservative backtest fill.",
+  "parameters_to_test": [
+    "pullback tolerance: .25,.5,1 ATR",
+    "minimum R:R: 1.5,2"
+  ],
+  "sources": [
+    {
+      "title": "Average True Range (ATR)",
+      "publisher": "Fidelity Learning Center",
+      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/atr",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Trading Basics",
+      "publisher": "U.S. SEC Investor.gov",
+      "url": "https://www.investor.gov/sites/default/files/trading101basics.pdf",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "playbook-trend-pullback",
+  "tier": 4,
+  "name_en": "Setup playbook: trend pullback to EMA",
+  "name_th": "แผนเทรด: ย่อในแนวโน้มเข้าหา EMA",
+  "what_it_measures": "Tests a confirmed uptrend pullback with a defined close-based trigger and structure/ATR stop.",
+  "formula": "Trend: EMA20>EMA50>EMA100 and EMA50 slope20>0. Setup: prior low <= EMA20+0.5*ATR14 while close>=EMA50. Trigger: close crosses above EMA20. Stop=min(recent confirmed swing low, EMA50)-0.5*ATR14; target1=entry+1.5R; target2=entry+3R; minimum planned R:R=1.5. Invalidate on close below stop.",
+  "inputs": [
+    "OHLCV",
+    "EMA20/50/100",
+    "ATR14",
+    "confirmed swing low"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "trend and pullback predicates pass AND close crosses above EMA20"
+    ],
+    "bearish": [
+      "close < stop"
+    ],
+    "neutral": [
+      "no trigger or planned R:R < 1.5"
+    ]
+  }
+}

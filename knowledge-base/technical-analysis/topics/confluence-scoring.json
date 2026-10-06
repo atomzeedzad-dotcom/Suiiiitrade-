@@ -1,0 +1,73 @@
+{
+  "what_it_measures_th": "รวมหลักฐานจากกลุ่ม trend momentum volume structure และ regime ด้วยน้ำหนักที่ต้อง fit จากข้อมูล",
+  "interpretation_rules_th": {
+    "bullish": "คะแนนผ่านเกณฑ์บวกที่ตรึงไว้ก่อนเปิดชุดทดสอบ",
+    "bearish": "คะแนนต่ำกว่าเกณฑ์ลบที่ตรึงไว้ก่อนเปิดชุดทดสอบ",
+    "neutral": "คะแนนอยู่กลางหรือยังไม่ได้ fit น้ำหนัก"
+  },
+  "default_parameters": {
+    "weights": null,
+    "thresholds": null,
+    "fit": "train/validation only; currently unavailable"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Publish fitted weights, training dates, validation method, and independent categories."
+  ],
+  "common_failure_modes": [
+    "RSI/Stochastic/CCI redundancy; data snooping; out-of-sample edge decay."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range"
+  ],
+  "timeframe_notes": "No default numeric weights are asserted until measured.",
+  "parameters_to_test": [
+    "category weights and thresholds selected on train/validation only"
+  ],
+  "sources": [
+    {
+      "title": "Multicollinearity",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/multicollinearity",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+      "publisher": "The Journal of Finance",
+      "url": "https://doi.org/10.1111/0022-1082.00163",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "confluence-scoring",
+  "tier": 4,
+  "name_en": "Transparent confluence score",
+  "name_th": "คะแนน Confluence ที่ตรวจสอบได้",
+  "what_it_measures": "Combines distinct evidence categories without double-counting correlated indicators.",
+  "formula": "Score[t]=sum_c(w_c*evidence_c[t]); evidence categories are trend, momentum, volume, structure, and regime, each normalized to {-1,0,1}. Weights w_c are unknown before a locked walk-forward study; estimate only on training/validation data using nested chronological selection, then freeze for the final 20% test. Never choose weights from final-test results.",
+  "inputs": [
+    "trend evidence",
+    "momentum evidence",
+    "volume evidence",
+    "structure evidence",
+    "regime evidence",
+    "train/validation labels"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "score >= frozen upper threshold"
+    ],
+    "bearish": [
+      "score <= frozen lower threshold"
+    ],
+    "neutral": [
+      "otherwise or weights not yet fitted"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "what_it_measures_th": "จำแนกโครงสร้างแนวโน้มจากจุดสูงและจุดต่ำที่ยืนยันแล้ว โดยไม่นับจุดสวิงก่อนมีแท่งยืนยัน",
+  "interpretation_rules_th": {
+    "bullish": "จุดสูงและจุดต่ำที่ยืนยันแล้วสองชุดล่าสุดสูงขึ้นทั้งคู่",
+    "bearish": "จุดสูงและจุดต่ำที่ยืนยันแล้วสองชุดล่าสุดต่ำลงทั้งคู่",
+    "neutral": "จุดสูงกับจุดต่ำให้ทิศไม่ตรงกันหรือมีข้อมูลไม่พอ"
+  },
+  "default_parameters": {
+    "pivotWidth": 3,
+    "uniqueness": true,
+    "useAt": "pivot index + 3 bars"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Wait k bars to confirm each pivot; do not backdate a signal to the pivot bar."
+  ],
+  "common_failure_modes": [
+    "Centered pivots leak future bars if timestamped at the center.",
+    "Trendlines depend on pivot and tolerance choices."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "The k=3 default is bar-based; weekly and daily swings are distinct.",
+  "parameters_to_test": [
+    "pivot width: 2, 3, 5",
+    "minimum pivot separation in ATR units"
+  ],
+  "sources": [
+    {
+      "title": "How to Read Stock Charts and Trading Patterns",
+      "publisher": "Charles Schwab",
+      "url": "https://www.schwab.com/learn/story/how-to-read-stock-charts-and-trading-patterns",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+      "publisher": "The Journal of Finance",
+      "url": "https://doi.org/10.1111/0022-1082.00265",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "trend-swings",
+  "tier": 1,
+  "name_en": "Trend, swing points, trendlines, and channels",
+  "name_th": "แนวโน้ม จุดสวิง เส้นแนวโน้ม และกรอบราคา",
+  "what_it_measures": "Describes directional structure using confirmed local extrema and fitted price boundaries.",
+  "formula": "With pivot width k=3, pivot_high[i] iff high[i] is the unique maximum in [i-k,i+k]; pivot_low is analogously the unique minimum. A pivot is usable only at i+k (confirmation time). Uptrend = last two confirmed highs strictly rise AND last two confirmed lows strictly rise; downtrend = both strictly fall. Trendline is a line through two confirmed pivots; channel uses parallel line through opposite-side pivot.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]",
+    "pivot width k"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "HH2 > HH1 AND HL2 > HL1"
+    ],
+    "bearish": [
+      "LH2 < LH1 AND LL2 < LL1"
+    ],
+    "neutral": [
+      "mixed highs/lows or fewer than two confirmed pivots of each side"
+    ]
+  }
+}

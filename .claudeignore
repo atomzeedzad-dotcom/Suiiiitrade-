@@ -1,0 +1,2 @@
+# Graphify rewrites these generated files during refresh; keep them out of Claude prompt caching.
+graphify-out/

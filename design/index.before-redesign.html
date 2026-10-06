@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login • Real Balance Sheet Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #09090b;
+      --panel-strong: #0f0f12;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --muted: #71717a;
+      --lime: #ffffff;
+      --lime-soft: rgba(255, 255, 255, 0.05);
+      --danger: #f43f5e;
+      --font-body: "Manrope", sans-serif;
+      --font-heading: "Outfit", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      letter-spacing: -0.01em;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0.35;
+    }
+
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 28px;
+      padding: 28px;
+    }
+
+    .brand-panel,
+    .auth-panel {
+      min-height: calc(100vh - 56px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .brand-panel {
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brand-top,
+    .brand-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      background: var(--lime);
+      color: #000000;
+      border-radius: 0.5rem;
+      font-weight: 900;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    .hero-copy {
+      max-width: 760px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 8vw, 84px);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+
+    .hero-copy p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.7;
+      margin: 24px 0 0;
+    }
+
+    .auth-panel {
+      background: var(--panel);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-box h2 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 36px;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    .auth-box > p {
+      margin: 10px 0 24px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #000000;
+      border: 1px solid var(--line);
+      padding: 6px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+    }
+
+    .tab-btn {
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: 900 16px var(--font-body);
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--lime);
+      color: #000000;
+    }
+
+    .form {
+      display: none;
+      gap: 14px;
+    }
+
+    .form.active { display: grid; }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      background: #000000;
+      border: 1px solid var(--line);
+      padding: 0 14px;
+      border-radius: 8px;
+    }
+
+    .input-wrap:focus-within {
+      border-color: rgba(255, 255, 255, 0.4);
+      box-shadow: 0 0 0 4px var(--lime-soft);
+    }
+
+    .input-wrap svg {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex: 0 0 auto;
+    }
+
+    input {
+      width: 100%;
+      height: 50px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      font: 800 17px var(--font-body);
+    }
+
+    input::placeholder { color: #656560; }
+    
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover, 
+    input:-webkit-autofill:focus, 
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 30px #000000 inset !important;
+      -webkit-text-fill-color: var(--text) !important;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+
+    .submit {
+      height: 54px;
+      border: 0;
+      background: var(--lime);
+      color: #000000;
+      font: 900 17px var(--font-body);
+      cursor: pointer;
+      margin-top: 4px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      border-radius: 8px;
+    }
+
+    .submit:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .google-btn {
+      height: 54px;
+      border: 1px solid var(--line);
+      background: #0b0b0d;
+      color: var(--text);
+      font: 800 15px var(--font-body);
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.2s ease;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .google-btn:hover {
+      background: #1a1a1f;
+    }
+
+    .google-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 20px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .divider:not(:empty)::before { margin-right: .25em; }
+    .divider:not(:empty)::after { margin-left: .25em; }
+
+    .forgot-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: -6px;
+    }
+    
+    .forgot-link:hover { color: var(--lime); }
+
+    .toggle-pw {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      transition: color 0.2s;
+    }
+    .toggle-pw:hover { color: var(--text); }
+    .toggle-pw svg { width: 18px; height: 18px; }
+
+    .status {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      background: #000000;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      border-radius: 8px;
+    }
+
+    .status.show { display: block; }
+    .status.ok { border-color: rgba(255,255,255,0.3); color: var(--text); }
+    .status.error { border-color: rgba(244,63,94,0.4); color: #ffd8dd; }
+
+    @media (max-width: 920px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .brand-panel, .auth-panel {
+        min-height: auto;
+      }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      border: 3px solid var(--bg-base, #000);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+  
+    /* Page Transitions */
+    .page-transition-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .page-transition-overlay.active {
+      opacity: 1;
+    }
+
+    /* Enhance Auth Panel Glassmorphism */
+    .auth-panel {
+      background: rgba(9, 9, 11, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .brand-panel {
+      animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Canvas Styling */
+    .interactive-chart-container {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 65%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: auto;
+      cursor: grab;
+      /* Mask to fade out top of canvas */
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%);
+      mask-image: linear-gradient(to bottom, transparent, black 30%);
+    }
+    .interactive-chart-container:active {
+      cursor: grabbing;
+    }
+    canvas#interactiveChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-transition-overlay" id="pageTransitionOverlay"></div>
+  <main class="page">
+    <section class="brand-panel">
+      <div class="brand-top">
+        <a class="brand" href="/">
+          <span class="logo">P</span>
+          <span>Portfolio Pro</span>
+        </a>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Secure portfolio access.</h1>
+        <p>ทดสอบระบบล็อกอินแบบจำลอง (Mock Authentication) ข้อมูลจะถูกบันทึกแยกตาม User ภายในเว็บบราวเซอร์ของคุณ เพื่อทดสอบฟังก์ชันต่างๆ</p>
+      </div>
+      <div class="interactive-chart-container" id="chartContainer">
+        <canvas id="interactiveChart"></canvas>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-box">
+        <h2 id="formTitle">Login</h2>
+        <p id="formLead">ใช้ email เพื่อเข้าสู่ระบบและโหลด Portfolio ของคุณ</p>
+
+        <div class="tabs" id="tabsGroup">
+          <button class="tab-btn active" id="loginTab" type="button" onclick="setMode('login')">Login</button>
+          <button class="tab-btn" id="registerTab" type="button" onclick="setMode('register')">Register</button>
+        </div>
+
+        <form class="form active" id="loginForm">
+          <label>
+            Email or Username
+            <span class="input-wrap">
+              <i data-lucide="mail"></i>
+              <input id="loginIdentifier" type="text" placeholder="email หรือ username" required>
+            </span>
+          </label>
+          <label>
+            Password
+            <span class="input-wrap">
+              <i data-lucide="lock"></i>
+              <input id="loginPassword" type="password" placeholder="secret123" required>
+              <button type="button" class="toggle-pw" onclick="togglePassword('loginPassword', this)">
+                <i data-lucide="eye"></i>
+              </button>
+            </span>
+          </label>
+          <a class="forgot-link" onclick="setMode('forgot')">Forgot Password?</a>
+          <button class="submit" type="submit">Sign In</button>
+        </form>
+
+        <form class="form" id="registerForm">
+          <label>
+            Name
+            <span class="input-wrap">
+              <i data-lucide="user"></i>
+              <input id="registerName" type="text" placeholder="Atom" required>
+            </span>
+          </label>
+          <label>
+            Email
+            <span class="input-wrap">
+              <i data-lucide="mail"></i>
+              <input id="registerEmail" type="email" placeholder="atom@example.com" required>
+            </span>
+          </label>
+          <label>
+            Password
+            <span class="input-wrap">
+              <i data-lucide="lock"></i>
+              <input id="registerPassword" type="password" placeholder="อย่างน้อย 6 ตัวอักษร" minlength="6" required>
+              <button type="button" class="toggle-pw" onclick="togglePassword('registerPassword', this)">
+                <i data-lucide="eye"></i>
+              </button>
+            </span>
+          </label>
+          <button class="submit" type="submit">Create Account</button>
+        </form>
+
+        <form class="form" id="forgotForm">
+          <label>
+            Reset Password
+            <span class="input-wrap">
+              <i data-lucide="mail"></i>
+              <input id="forgotEmail" type="email" placeholder="กรอกอีเมลของคุณเพื่อส่งลิงก์" required>
+            </span>
+          </label>
+          <button class="submit" type="submit">Send Reset Link</button>
+          <a class="forgot-link" onclick="setMode('login')" style="text-align: center; margin-top: 10px;">Back to Login</a>
+        </form>
+
+        <div id="socialBox">
+          <div class="divider">or continue with</div>
+          
+          <button type="button" onclick="startQRScanner()" class="w-full h-[54px] border border-white/20 bg-black hover:bg-white/10 text-white font-[800] text-[15px] rounded-xl flex items-center justify-center gap-3 transition mb-4" style="width:100%; height:54px; border:1px solid rgba(255,255,255,0.2); background:#0b0b0d; color:#fff; font-weight:800; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:14px;">
+            <i data-lucide="qr-code"></i>
+            Scan QR Code
+          </button>
+
+          <div id="qr-reader" style="display:none; width:100%; border-radius:12px; overflow:hidden; margin-bottom:14px; border:1px solid rgba(255,255,255,0.1);"></div>
+          
+          <div id="googleBtnContainer"></div>
+          <button type="button" class="google-btn" id="googleFallbackBtn" onclick="try { handleSupabaseGoogleLogin(); } catch(e) { alert('JS Error: ' + e.message); }" style="display:flex;">
+            <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+              <g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)">
+                <path fill="#4285F4" d="M -3.264 51.509 C -3.264 50.719 -3.334 49.969 -3.454 49.239 L -14.754 49.239 L -14.754 53.749 L -8.284 53.749 C -8.574 55.229 -9.424 56.479 -10.684 57.329 L -10.684 60.329 L -6.824 60.329 C -4.564 58.239 -3.264 55.159 -3.264 51.509 Z"/>
+                <path fill="#34A853" d="M -14.754 63.239 C -11.514 63.239 -8.804 62.159 -6.824 60.329 L -10.684 57.329 C -11.764 58.049 -13.134 58.489 -14.754 58.489 C -17.884 58.489 -20.534 56.369 -21.484 53.529 L -25.464 53.529 L -25.464 56.619 C -23.494 60.539 -19.444 63.239 -14.754 63.239 Z"/>
+                <path fill="#FBBC05" d="M -21.484 53.529 C -21.734 52.809 -21.864 52.039 -21.864 51.239 C -21.864 50.439 -21.724 49.669 -21.484 48.949 L -21.484 45.859 L -25.464 45.859 C -26.284 47.479 -26.754 49.299 -26.754 51.239 C -26.754 53.179 -26.284 54.999 -25.464 56.619 L -21.484 53.529 Z"/>
+                <path fill="#EA4335" d="M -14.754 43.989 C -12.984 43.989 -11.404 44.599 -10.154 45.789 L -6.734 42.369 C -8.804 40.429 -11.514 39.239 -14.754 39.239 C -19.444 39.239 -23.494 41.939 -25.464 45.859 L -21.484 48.949 C -20.534 46.109 -17.884 43.989 -14.754 43.989 Z"/>
+              </g>
+            </svg>
+            Sign in with Google
+          </button>
+        </div>
+
+        <div class="status" id="statusBox"></div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.38.4/dist/umd/supabase.min.js"></script>
+  <script>
+
+    function transitionToDashboard(url = '/dashboard.html') {
+      const overlay = document.getElementById('pageTransitionOverlay');
+      if (overlay) {
+        overlay.classList.add('active');
+        setTimeout(() => {
+          window.location.href = url;
+        }, 600);
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    window.supabaseClient = null;
+    try {
+      const SUPABASE_URL = 'https://wnexqzztsrjyozvnxypz.supabase.co';
+      const SUPABASE_ANON_KEY = 'sb_publishable__GvihEkzrgi-t_ncfaqt9A_m-jKfk8r';
+      window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    } catch(err) {
+      console.error("Failed to initialize Supabase:", err);
+    }
+
+    window.handleSupabaseGoogleLogin = async function() {
+      console.log('Button clicked! Starting Supabase Google Auth...');
+      if (!window.supabaseClient) {
+        alert("Supabase is not initialized. Please check your internet connection and refresh.");
+        return;
+      }
+      try {
+        clearStatus();
+        showStatus('ok', 'Redirecting to Google Login...');
+        const { data, error } = await window.supabaseClient.auth.signInWithOAuth({
+          provider: 'google',
+          options: {
+            redirectTo: window.location.origin + '/dashboard.html',
+            queryParams: {
+              prompt: 'select_account'
+            }
+          }
+        });
+        
+        console.log('Supabase response:', { data, error });
+        
+        if (error) {
+          console.error('Supabase Auth Error:', error);
+          showStatus('error', error.message);
+        }
+      } catch (e) {
+        console.error('Unexpected error during login:', e);
+        showStatus('error', 'เกิดข้อผิดพลาด: ' + e.message);
+      }
+    }
+
+    // Check if we are already logged in
+    if (window.supabaseClient) {
+      window.supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === 'SIGNED_IN' && session) {
+          transitionToDashboard('/dashboard.html');
+        }
+      });
+    }
+
+    const statusBox = document.getElementById('statusBox');
+
+    function setMode(mode) {
+      const loginMode = mode === 'login';
+      const registerMode = mode === 'register';
+      const forgotMode = mode === 'forgot';
+
+      document.getElementById('tabsGroup').style.display = forgotMode ? 'none' : 'grid';
+      document.getElementById('socialBox').style.display = forgotMode ? 'none' : 'block';
+
+      document.getElementById('loginTab').classList.toggle('active', loginMode);
+      document.getElementById('registerTab').classList.toggle('active', registerMode);
+      
+      document.getElementById('loginForm').classList.toggle('active', loginMode);
+      document.getElementById('registerForm').classList.toggle('active', registerMode);
+      document.getElementById('forgotForm').classList.toggle('active', forgotMode);
+
+      if (loginMode) {
+        document.getElementById('formTitle').textContent = 'Login';
+        document.getElementById('formLead').textContent = 'ลงชื่อเข้าใช้ด้วย email หรือ username เพื่อเปิดพอร์ตโฟลิโอ';
+      } else if (registerMode) {
+        document.getElementById('formTitle').textContent = 'Register';
+        document.getElementById('formLead').textContent = 'สร้างบัญชีใหม่เพื่อซิงค์ข้อมูลข้ามอุปกรณ์';
+      } else {
+        document.getElementById('formTitle').textContent = 'Reset Password';
+        document.getElementById('formLead').textContent = 'ระบบจะส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลของคุณ';
+      }
+      clearStatus();
+    }
+
+    function clearStatus() {
+      statusBox.className = 'status';
+      statusBox.textContent = '';
+    }
+
+    function showStatus(type, message) {
+      statusBox.className = `status show ${type}`;
+      statusBox.textContent = message;
+    }
+
+    function loginUser(token, user) {
+      localStorage.setItem('portfolio_token', token);
+      localStorage.setItem('portfolio_user', JSON.stringify(user));
+      showStatus('ok', `เข้าสู่ระบบสำเร็จ! ยินดีต้อนรับ ${user.name}`);
+      transitionToDashboard('/dashboard?tab=portfolio');
+    }
+
+    // === Toggle Password Visibility ===
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      btn.innerHTML = isPassword
+        ? '<i data-lucide="eye-off"></i>'
+        : '<i data-lucide="eye"></i>';
+      lucide.createIcons({ nodes: [btn] });
+    }
+
+    // === Login Form (supports email OR username) ===
+    document.getElementById('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearStatus();
+      const identifier = document.getElementById('loginIdentifier').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      try {
+        showStatus('ok', 'กำลังตรวจสอบข้อมูลกับ Supabase...');
+        const { data, error } = await window.supabaseClient.auth.signInWithPassword({
+          email: identifier,
+          password: password,
+        });
+        
+        if (error) {
+          showStatus('error', error.message || 'อีเมล หรือรหัสผ่านไม่ถูกต้อง');
+        } else {
+          showStatus('ok', `เข้าสู่ระบบสำเร็จ!`);
+          transitionToDashboard('/dashboard.html');
+        }
+      } catch (error) {
+        showStatus('error', 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
+      }
+    });
+
+    // === Register Form ===
+    document.getElementById('registerForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearStatus();
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value;
+
+      try {
+        showStatus('ok', 'กำลังสร้างบัญชีผู้ใช้กับ Supabase...');
+        const { data, error } = await window.supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: name,
+            }
+          }
+        });
+        
+        if (error) {
+          showStatus('error', error.message || 'ไม่สามารถลงทะเบียนได้');
+        } else {
+          showStatus('ok', `สร้างบัญชีสำเร็จ! กรุณาตรวจสอบอีเมลเพื่อยืนยัน (หากเปิด Confirm Email) หรือล็อกอินได้เลย`);
+          setTimeout(() => {
+            if (data.session) {
+               transitionToDashboard('/dashboard.html');
+            } else {
+               setMode('login');
+            }
+          }, 2000);
+        }
+      } catch (error) {
+        showStatus('error', 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
+      }
+    });
+
+    // === Forgot Password — calls real API ===
+    document.getElementById('forgotForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearStatus();
+      const email = document.getElementById('forgotEmail').value.trim();
+      
+      try {
+        showStatus('ok', 'กำลังส่งลิงก์รีเซ็ตรหัสผ่าน...');
+        const res = await fetch('/api/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.success) {
+          let msg = 'ส่งลิงก์รีเซ็ตรหัสผ่านไปที่อีเมลของคุณแล้ว กรุณาตรวจสอบ Inbox';
+          // Dev mode: show the link directly
+          if (data.devResetLink) {
+            msg += `\n\n[Dev Mode] Reset Link: ${data.devResetLink}`;
+          }
+          showStatus('ok', msg);
+        } else {
+          showStatus('error', data.message || 'เกิดข้อผิดพลาด');
+        }
+      } catch (error) {
+        showStatus('error', 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
+      }
+    });
+
+    // HTML5 QR Scanner Logic...
+    let html5QrCode = null;
+    let isQrScanning = false;
+
+    async function startQRScanner() {
+      const qrReader = document.getElementById('qr-reader');
+      qrReader.style.display = 'block';
+      clearStatus();
+      showStatus('ok', 'กำลังเปิดกล้อง โปรดอนุญาตการเข้าถึงกล้อง...');
+
+      // Dynamic close button setup
+      let closeBtn = document.getElementById('close-qr-btn');
+      if (!closeBtn) {
+        closeBtn = document.createElement('button');
+        closeBtn.id = 'close-qr-btn';
+        closeBtn.type = 'button';
+        closeBtn.className = 'w-full h-[48px] border border-white/10 bg-zinc-900 hover:bg-zinc-800 text-white rounded-xl flex items-center justify-center gap-2 transition mt-2';
+        closeBtn.style.cssText = 'width:100%; height:48px; border:1px solid rgba(255,255,255,0.1); background:#18181b; color:#fff; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:8px;';
+        closeBtn.innerHTML = '<i data-lucide="x"></i> ปิดกล้องสแกน';
+        closeBtn.onclick = stopQRScanner;
+        qrReader.parentNode.insertBefore(closeBtn, qrReader.nextSibling);
+        if (window.lucide) lucide.createIcons();
+      }
+      closeBtn.style.display = 'flex';
+
+      try {
+        if (!html5QrCode) {
+          html5QrCode = new Html5Qrcode("qr-reader");
+        }
+
+        if (isQrScanning) {
+          await html5QrCode.stop();
+          isQrScanning = false;
+        }
+
+        await html5QrCode.start(
+          { facingMode: "environment" },
+          {
+            fps: 10,
+            qrbox: { width: 250, height: 250 },
+            aspectRatio: 1.0
+          },
+          onScanSuccess,
+          onScanFailure
+        );
+
+        isQrScanning = true;
+        clearStatus(); // Clear "Starting..." status once camera is active
+      } catch (err) {
+        console.error("Failed to start QR Scanner:", err);
+        showStatus('error', `ไม่สามารถเข้าถึงกล้องได้: ${err.message || err}. โปรดตรวจสอบว่าเปิดกล้องไว้ หรือใช้การเชื่อมต่อแบบปลอดภัย (HTTPS)`);
+        if (closeBtn) closeBtn.style.display = 'none';
+        qrReader.style.display = 'none';
+        isQrScanning = false;
+      }
+    }
+
+    async function stopQRScanner() {
+      const qrReader = document.getElementById('qr-reader');
+      const closeBtn = document.getElementById('close-qr-btn');
+      
+      if (html5QrCode && isQrScanning) {
+        try {
+          await html5QrCode.stop();
+        } catch (e) {
+          console.error("Failed to stop scanner:", e);
+        }
+      }
+      
+      isQrScanning = false;
+      if (qrReader) qrReader.style.display = 'none';
+      if (closeBtn) closeBtn.style.display = 'none';
+      clearStatus();
+    }
+
+    async function onScanSuccess(decodedText, decodedResult) {
+      if (decodedText.startsWith('http://spoo.me/') || decodedText.startsWith('https://spoo.me/')) {
+        await stopQRScanner();
+        showStatus('ok', 'กำลังโหลดข้อมูลจาก QR Code...');
+        window.location.href = decodedText;
+        return;
+      }
+      if (decodedText.includes('qr_refresh=')) {
+        await stopQRScanner();
+        const urlParams = new URLSearchParams(decodedText.split('?')[1]);
+        const token = urlParams.get('qr_refresh');
+        if (token) {
+          showStatus('ok', 'กำลังเข้าสู่ระบบผ่าน QR Code...');
+          try {
+            if (!window.supabaseClient) {
+              throw new Error("ระบบล็อกอิน Supabase ไม่พร้อมใช้งาน");
+            }
+            const { data, error } = await window.supabaseClient.auth.refreshSession({
+              refresh_token: token
+            });
+            if (error) {
+              showStatus('error', 'QR Code หมดอายุหรือไม่ถูกต้อง: ' + error.message);
+            } else {
+              showStatus('ok', 'เข้าสู่ระบบสำเร็จ! กำลังไปที่ Dashboard...');
+              transitionToDashboard('/dashboard.html');
+            }
+          } catch (err) {
+            showStatus('error', 'เกิดข้อผิดพลาด: ' + err.message);
+          }
+        }
+      } else {
+        showStatus('error', 'QR Code ไม่ถูกต้อง');
+      }
+    }
+
+    function onScanFailure(error) {
+      // Ignore scan failures to keep scanning smoothly
+    }
+
+    async function checkQRLogin() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const accessToken = urlParams.get('qr_access');
+      const refreshToken = urlParams.get('qr_refresh') || urlParams.get('qr_login');
+      
+      if (accessToken && refreshToken) {
+        showStatus('ok', 'กำลังเข้าสู่ระบบผ่าน QR Code...');
+        try {
+          if (!window.supabaseClient) throw new Error("ระบบล็อกอิน Supabase ไม่พร้อมใช้งาน");
+          const { data, error } = await window.supabaseClient.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken
+          });
+          if (error) {
+            console.error("Supabase setSession error:", error);
+            showStatus('error', 'QR Code หมดอายุหรือไม่ถูกต้อง');
+            window.history.replaceState({}, document.title, "/");
+          } else {
+            showStatus('ok', 'เข้าสู่ระบบสำเร็จ! กำลังไปที่ Dashboard...');
+            window.history.replaceState({}, document.title, "/");
+            transitionToDashboard('/dashboard.html');
+          }
+        } catch (e) {
+          console.error("QR Verification error:", e);
+          showStatus('error', 'เกิดข้อผิดพลาดในการตรวจสอบ QR Code');
+          window.history.replaceState({}, document.title, "/");
+        }
+      } else if (refreshToken && !accessToken) {
+        showStatus('ok', 'กำลังเข้าสู่ระบบผ่าน QR Code...');
+        try {
+          if (!window.supabaseClient) throw new Error("ระบบล็อกอิน Supabase ไม่พร้อมใช้งาน");
+          const { data, error } = await window.supabaseClient.auth.refreshSession({ refresh_token: refreshToken });
+          if (error) {
+            console.error("Supabase refreshSession error:", error);
+            showStatus('error', 'QR Code หมดอายุหรือไม่ถูกต้อง');
+            window.history.replaceState({}, document.title, "/");
+          } else {
+            showStatus('ok', 'เข้าสู่ระบบสำเร็จ! กำลังไปที่ Dashboard...');
+            window.history.replaceState({}, document.title, "/");
+            transitionToDashboard('/dashboard.html');
+          }
+        } catch (e) {
+          console.error("QR Verification error:", e);
+          showStatus('error', 'เกิดข้อผิดพลาดในการตรวจสอบ QR Code');
+          window.history.replaceState({}, document.title, "/");
+        }
+      }
+    }
+
+    lucide.createIcons();
+    checkQRLogin();
+  
+    // === Interactive Stock Chart ===
+    (function() {
+      const canvas = document.getElementById('interactiveChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      
+      let points = [];
+      const numPoints = 120; // more points for jagged look
+      let yOffset = 0;
+      let targetYOffset = 0;
+      let trend = 0; // -1 to 1
+      let targetTrend = 0;
+      
+      function initCanvas() {
+        const container = document.getElementById('chartContainer');
+        width = container.clientWidth;
+        height = container.clientHeight;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+        
+        points = [];
+        let currentY = height / 2;
+        for(let i=0; i<numPoints; i++) {
+          points.push({
+            x: (i / (numPoints - 1)) * width,
+            y: currentY
+          });
+          currentY += (Math.random() - 0.5) * 20; // jagged random walk
+        }
+      }
+      
+      window.addEventListener('resize', initCanvas);
+      initCanvas();
+      
+      let isDragging = false;
+      let lastY = 0;
+      
+      function handleStart(e) {
+        isDragging = true;
+        lastY = e.touches ? e.touches[0].clientY : e.clientY;
+        document.getElementById('chartContainer').style.cursor = 'grabbing';
+      }
+      function handleMove(e) {
+        if(!isDragging) return;
+        const currentY = e.touches ? e.touches[0].clientY : e.clientY;
+        const deltaY = currentY - lastY;
+        lastY = currentY;
+        
+        targetTrend -= deltaY * 0.1; // more responsive
+        targetTrend = Math.max(-2, Math.min(2, targetTrend));
+        
+        targetYOffset += deltaY * 1.5;
+      }
+      function handleEnd() {
+        isDragging = false;
+        document.getElementById('chartContainer').style.cursor = 'grab';
+        targetTrend = 0; 
+        targetYOffset = 0;
+      }
+      
+      const chartContainer = document.getElementById('chartContainer');
+      chartContainer.addEventListener('mousedown', handleStart);
+      window.addEventListener('mousemove', handleMove);
+      window.addEventListener('mouseup', handleEnd);
+      
+      chartContainer.addEventListener('touchstart', handleStart, {passive: true});
+      window.addEventListener('touchmove', handleMove, {passive: false});
+      window.addEventListener('touchend', handleEnd);
+      
+      function drawGrid() {
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        // vertical lines
+        for(let x = 0; x < width; x += 40) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+        }
+        // horizontal lines
+        for(let y = 0; y < height; y += 40) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        drawGrid();
+        
+        trend += (targetTrend - trend) * 0.1;
+        yOffset += (targetYOffset - yOffset) * 0.1;
+        
+        const speed = 2;
+        for(let i=0; i<numPoints; i++) {
+          points[i].x -= speed;
+        }
+        
+        if(points[0].x < - (width / numPoints)) {
+          points.shift();
+          const lastPoint = points[points.length - 1];
+          // more volatile jagged movement
+          let newY = lastPoint.y + (Math.random() - 0.5) * 25 - trend * 15;
+          // Soft centering
+          newY += (height/2 - newY) * 0.02; 
+          newY = Math.max(10, Math.min(height - 10, newY));
+          
+          points.push({
+            x: lastPoint.x + (width / (numPoints - 1)),
+            y: newY
+          });
+        }
+        
+        // Base Teal color from image
+        let colorStr = 'rgba(21, 139, 139, 1)';
+        let glowColor = 'rgba(21, 139, 139, 0.2)';
+        
+        if (trend > 0.2) {
+          const intensity = Math.min(1, trend);
+          colorStr = `rgba(16, 185, 129, ${0.7 + 0.3*intensity})`; 
+          glowColor = `rgba(16, 185, 129, ${0.3 * intensity})`;
+        } else if (trend < -0.2) {
+          const intensity = Math.min(1, -trend);
+          colorStr = `rgba(244, 63, 94, ${0.7 + 0.3*intensity})`;
+          glowColor = `rgba(244, 63, 94, ${0.3 * intensity})`;
+        }
+        
+        // Fill area
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, height);
+        for(let i=0; i<numPoints; i++) {
+          ctx.lineTo(points[i].x, points[i].y + yOffset);
+        }
+        ctx.lineTo(points[numPoints-1].x, height);
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, height);
+        gradient.addColorStop(0, glowColor);
+        gradient.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        
+        // Stroke jagged line
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y + yOffset);
+        for(let i=1; i<numPoints; i++) {
+          ctx.lineTo(points[i].x, points[i].y + yOffset);
+        }
+        
+        ctx.strokeStyle = colorStr;
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'miter';
+        
+        ctx.shadowColor = colorStr;
+        ctx.shadowBlur = 8;
+        
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        
+        requestAnimationFrame(draw);
+      }
+      
+      draw();
+    })();
+
+  </script>
+</body>
+</html>

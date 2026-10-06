@@ -1,0 +1,35 @@
+{
+  "id": "zigzag-atr",
+  "name_en": "ATR ZigZag",
+  "name_th": "ZigZag แบบ ATR",
+  "family": "swing",
+  "definition": "Alternating close-price pivots confirmed after a reversal of N times causal ATR.",
+  "definition_th": "จุดสวิงสลับกันที่ยืนยันเมื่อกลับตัวครบ ATR ที่คำนวณจากข้อมูลก่อนหน้า.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "defaultAtrMultiple": 2,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Confirmed pivots are timestamped only after the configured right-side window or reversal threshold.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "ระบุตำแหน่งสวิงด้วยกฎที่กำหนดและบันทึกวันที่ยืนยันแยกจากวันที่เกิดจุด.",
+  "professional_reading_th": "ใช้จัดลำดับโครงสร้างราคาและระบุจุดที่ข้อมูลเพิ่งยืนยันแล้ว.",
+  "common_mistakes_th": "ห้ามเลื่อนวันยืนยันกลับไปวันเกิด pivot และต้องระบุความกว้างหน้าต่าง.",
+  "failure_modes_th": "เปลี่ยนพารามิเตอร์แล้วได้สวิงต่างกัน; ความถี่และความแรงยังไม่ใช่ความน่าเชื่อถือเชิงพยากรณ์.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

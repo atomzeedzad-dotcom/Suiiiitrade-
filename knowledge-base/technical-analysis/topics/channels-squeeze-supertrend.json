@@ -1,0 +1,84 @@
+{
+  "what_it_measures_th": "คำนวณกรอบราคา ช่อง ATR การหดตัวของ BandWidth และทิศ Supertrend",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดทะลุกรอบก่อนหน้าหรือกลับขึ้นเหนือเส้น Supertrend",
+    "bearish": "ราคาปิดหลุดกรอบก่อนหน้าหรือกลับลงใต้เส้น Supertrend",
+    "neutral": "ความผันผวนหดตัวแต่ยังไม่มีทิศเบรกเอาต์"
+  },
+  "default_parameters": {
+    "keltner": [
+      20,
+      10,
+      2
+    ],
+    "donchianPeriod": 20,
+    "squeezeLookback": 120,
+    "squeezeQuantile": 0.2,
+    "percentileMethod": "nearest-rank ceil(q*n)",
+    "supertrend": [
+      10,
+      3
+    ]
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Require a close beyond the prior channel boundary; volume is optional secondary evidence."
+  ],
+  "common_failure_modes": [
+    "Current-bar channel includes the breakout high and leaks it; use prior channel for signals.",
+    "Squeeze does not predict direction."
+  ],
+  "best_market_regime": [
+    "trend",
+    "high-vol"
+  ],
+  "timeframe_notes": "Use completed bars only; intraday Supertrend parameters are separate.",
+  "parameters_to_test": [
+    "Keltner: EMA20/ATR10/2, EMA20/ATR20/1.5",
+    "Donchian: 20, 55",
+    "squeeze percentile: 10%, 20%, 30%"
+  ],
+  "sources": [
+    {
+      "title": "Technical Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Bollinger Band Squeeze",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "channels-squeeze-supertrend",
+  "tier": 2,
+  "name_en": "Keltner, Donchian, squeeze, and Supertrend",
+  "name_th": "Keltner, Donchian, Squeeze และ Supertrend",
+  "what_it_measures": "Describes range boundaries, ATR envelopes, volatility contraction/expansion, and a trailing trend state.",
+  "formula": "Keltner default: EMA20(close) ± 2*ATR10. Donchian20: rolling highest high and lowest low over 20 bars. BandWidth%=100*(BBupper-BBlower)/BBmiddle; squeeze if BandWidth is at/below its trailing 20th percentile over 120 prior values; %B=(C-BBlower)/(BBupper-BBlower). Supertrend default ATR10*3 around (H+L)/2 with prior final-band carry and close-based direction flips.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]",
+    "volume[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close > prior Donchian upper OR close crosses above Supertrend line after squeeze"
+    ],
+    "bearish": [
+      "close < prior Donchian lower OR close crosses below Supertrend line after squeeze"
+    ],
+    "neutral": [
+      "squeeze is on without breakout direction"
+    ]
+  }
+}

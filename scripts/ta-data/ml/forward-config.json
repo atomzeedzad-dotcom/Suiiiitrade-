@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "predictionStartRule": "first completed daily bar dated on or after the freeze date; never backfill earlier bars",
+  "logPath": "data/ta/forward/predictions-YYYY-MM.jsonl",
+  "fixedUniverse": "verified US and SET symbols from the local TA manifest at freeze time",
+  "lineTargets": ["line_respect", "zone_strength_rank", "breakout_hold"],
+  "candidateModels": ["always_base_rate", "full_logistic_platt", "small_gbm_platt", "full_logistic_isotonic", "small_gbm_isotonic"],
+  "minimumMatureSignalDatesPerMarket": 60,
+  "labels": {
+    "line_respect": { "touchHorizon": 20, "afterTouchHorizon": 10, "touchAtr": 0.5, "breakAtr": 0.5 },
+    "breakout_hold": { "breakoutHorizon": 20, "holdBars": 5, "breakAtr": 0.5 }
+  },
+  "statuses": {
+    "learned": "ยังไม่ผ่านการทดสอบล่วงหน้า",
+    "historical": "ผลย้อนหลัง ไม่รับประกันอนาคต"
+  },
+  "neverShipFromForwardScorer": true
+}

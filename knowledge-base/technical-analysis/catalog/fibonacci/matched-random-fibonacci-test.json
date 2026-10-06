@@ -1,0 +1,130 @@
+{
+  "id": "matched-random-fibonacci-test",
+  "name_en": "Matched-random Fibonacci reaction test",
+  "name_th": "ทดสอบปฏิกิริยา Fibonacci เทียบระดับสุ่ม",
+  "family": "fibonacci",
+  "definition": "A predeclared comparison of post-touch price reaction at 38.2%, 50% and 61.8% retracements against five nearby matched-random levels per confirmed swing.",
+  "definition_th": "เปรียบเทียบการตอบสนองหลังแตะระดับ retracement 38.2%, 50% และ 61.8% กับระดับสุ่มที่จับคู่ใกล้เคียงห้าระดับต่อสวิง.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "config": "scripts/ta-data/ml/fibonacci-predeclare.json",
+    "report": "data/ta/fibonacci-reaction-report.json"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Confirmed swing anchors remain timestamped; most recent anchor may change when a later swing confirms.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "คำนวณระดับตามอัตราส่วนที่ประกาศจากสวิงที่ยืนยันแล้ว พร้อมแสดงจุดอ้างอิง.",
+  "professional_reading_th": "ใช้แสดงการแบ่งสัดส่วนระยะทางระหว่างจุดสองจุด.",
+  "common_mistakes_th": "อย่าเลือกสวิงหลังเห็นผลราคา และอย่าอ้างว่าระดับเป็นแรงพยากรณ์.",
+  "failure_modes_th": "การเลือก swing และชุด ratio เป็น convention; ผลไม่เป็นความน่าจะเป็นที่สอบเทียบแล้ว.",
+  "benchmark": {
+    "method": "predeclared_fibonacci_vs_matched_random_level_reaction_audit",
+    "dataCutoff": "2023-12-31",
+    "completedSwingGroups": 97020,
+    "results": [
+      {
+        "ratio": 0.382,
+        "swingGroups": 97020,
+        "dailyBlocks": 4423,
+        "fibonacci": {
+          "levels": 97020,
+          "touched": 79649,
+          "reactions": 37420,
+          "touchRate": 0.8209544423830138,
+          "reactionRate": 0.38569367140795713,
+          "conditionalReactionRate": 0.46981129706587654
+        },
+        "matchedRandom": {
+          "levels": 485100,
+          "touched": 395981,
+          "reactions": 185370,
+          "touchRate": 0.8162873634302206,
+          "reactionRate": 0.3821273964131107,
+          "conditionalReactionRate": 0.468128521317942
+        },
+        "reactionRateDifference": 0.0018679849619879568,
+        "ci95": [
+          -0.0006925594599237968,
+          0.0043269209859789284
+        ],
+        "pValue": 0.17191662992908774,
+        "standardError": 0.0013674138244569106,
+        "method": "20-session stationary bootstrap CI over daily paired fib-minus-random reaction-rate differences; HAC mean p-value with 20-session lag",
+        "qValue": 0.2578749448936316
+      },
+      {
+        "ratio": 0.5,
+        "swingGroups": 97020,
+        "dailyBlocks": 4423,
+        "fibonacci": {
+          "levels": 97020,
+          "touched": 77056,
+          "reactions": 38227,
+          "touchRate": 0.7942279942279943,
+          "reactionRate": 0.39401154401154403,
+          "conditionalReactionRate": 0.49609375
+        },
+        "matchedRandom": {
+          "levels": 485100,
+          "touched": 384187,
+          "reactions": 190627,
+          "touchRate": 0.7919748505462791,
+          "reactionRate": 0.39296433725005153,
+          "conditionalReactionRate": 0.496182848456611
+        },
+        "reactionRateDifference": 0.0022723673999166293,
+        "ci95": [
+          -0.00018296068713656615,
+          0.005020902729357877
+        ],
+        "pValue": 0.10189439249467935,
+        "standardError": 0.001389200109802135,
+        "method": "20-session stationary bootstrap CI over daily paired fib-minus-random reaction-rate differences; HAC mean p-value with 20-session lag",
+        "qValue": 0.2578749448936316
+      },
+      {
+        "ratio": 0.618,
+        "swingGroups": 97020,
+        "dailyBlocks": 4423,
+        "fibonacci": {
+          "levels": 97020,
+          "touched": 72354,
+          "reactions": 37478,
+          "touchRate": 0.7457637600494743,
+          "reactionRate": 0.3862914862914863,
+          "conditionalReactionRate": 0.5179810376758714
+        },
+        "matchedRandom": {
+          "levels": 485100,
+          "touched": 360050,
+          "reactions": 186441,
+          "touchRate": 0.7422180993609565,
+          "reactionRate": 0.3843351886209029,
+          "conditionalReactionRate": 0.5178197472573254
+        },
+        "reactionRateDifference": 0.0009777445177718749,
+        "ci95": [
+          -0.001490626301565696,
+          0.0032345312463079815
+        ],
+        "pValue": 0.4412457849688298,
+        "standardError": 0.0012696483276855729,
+        "method": "20-session stationary bootstrap CI over daily paired fib-minus-random reaction-rate differences; HAC mean p-value with 20-session lag",
+        "qValue": 0.4412457849688298
+      }
+    ]
+  },
+  "worked_example": {
+    "status": "no_positive_real_examples_found",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

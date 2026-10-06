@@ -1,0 +1,66 @@
+{
+  "what_it_measures_th": "ทดสอบการปิดทะลุฐานราคาด้วยปริมาณและเป้าหมายที่กำหนดล่วงหน้า",
+  "interpretation_rules_th": {
+    "bullish": "ปิดเหนือ High 20 วันก่อนหน้าและปริมาณอย่างน้อย 1.5 เท่า",
+    "bearish": "เบรกเอาต์ล้มเหลวเมื่อปิดกลับต่ำกว่าขอบฐาน",
+    "neutral": "ไม่มีการเบรกหรือปริมาณยืนยันไม่พอ"
+  },
+  "default_parameters": {
+    "baseLookback": 20,
+    "volumeRatio": 1.5,
+    "atrPeriod": 14,
+    "minimumRewardRisk": 1.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Use prior highs only; exclude current bar from base."
+  ],
+  "common_failure_modes": [
+    "Survivorship and volatility clustering.",
+    "Volume ratio is not comparable across different trading venues."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "Entry at next bar open avoids same-close look-ahead.",
+  "parameters_to_test": [
+    "base length: 20,40,60",
+    "volume ratio: 1.2,1.5,2"
+  ],
+  "sources": [
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Bollinger Band Squeeze",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "playbook-breakout-base",
+  "tier": 4,
+  "name_en": "Setup playbook: base breakout with volume",
+  "name_th": "แผนเทรด: เบรกเอาต์จากฐานพร้อมปริมาณ",
+  "what_it_measures": "Tests close break from a prior range with a trailing-volume confirmation.",
+  "formula": "BaseHigh=max(high[t-20..t-1]); trigger if close[t]>BaseHigh AND volume[t]/SMA20(volume)[t]>=1.5. Entry=next open; stop=BaseHigh-ATR14; target=entry+2*(entry-stop); minimum planned R:R=1.5. Invalidate on close back below BaseHigh or stop, whichever comes first.",
+  "inputs": [
+    "OHLCV",
+    "ATR14",
+    "SMA20(volume)"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close > prior20High AND volume_ratio20 >= 1.5"
+    ],
+    "bearish": [
+      "failed breakout closes below prior20High"
+    ],
+    "neutral": [
+      "breakout lacks volume or no breakout"
+    ]
+  }
+}

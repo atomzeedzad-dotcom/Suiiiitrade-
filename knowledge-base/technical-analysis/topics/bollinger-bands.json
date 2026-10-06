@@ -1,0 +1,64 @@
+{
+  "what_it_measures_th": "วัดตำแหน่งราคาและการหดขยายของส่วนเบี่ยงเบนมาตรฐานรอบค่าเฉลี่ย",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดทะลุแถบบนและมีโครงสร้างราคายืนยัน",
+    "bearish": "ราคาปิดหลุดแถบล่างและมีโครงสร้างราคายืนยัน",
+    "neutral": "ราคายังอยู่ในแถบหรือแตะแถบโดยไม่มีสัญญาณยืนยัน"
+  },
+  "default_parameters": {
+    "period": 20,
+    "deviations": 2,
+    "standardDeviation": "population"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Squeeze break needs independent direction confirmation because contraction is nondirectional."
+  ],
+  "common_failure_modes": [
+    "Band touches can persist during trends.",
+    "Population versus sample standard deviation changes results."
+  ],
+  "best_market_regime": [
+    "range",
+    "high-vol"
+  ],
+  "timeframe_notes": "Default 20 bars and 2 standard deviations.",
+  "parameters_to_test": [
+    "period: 20, 30",
+    "multiplier: 1.5, 2, 2.5"
+  ],
+  "sources": [
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Bollinger Band Squeeze",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "bollinger-bands",
+  "tier": 1,
+  "name_en": "Bollinger Bands",
+  "name_th": "Bollinger Bands",
+  "what_it_measures": "Places standard-deviation bands around a moving average to describe relative dispersion.",
+  "formula": "middle=SMA20(close); sigma=population standard deviation of the same 20 closes; upper=middle+2*sigma; lower=middle-2*sigma; %B=(close-lower)/(upper-lower); BandWidth%=100*(upper-lower)/middle.",
+  "inputs": [
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close crosses above upper band with structure confirmation"
+    ],
+    "bearish": [
+      "close crosses below lower band with structure confirmation"
+    ],
+    "neutral": [
+      "price inside bands; band touch alone is not a reversal"
+    ]
+  }
+}

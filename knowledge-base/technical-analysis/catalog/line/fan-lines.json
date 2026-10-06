@@ -1,0 +1,35 @@
+{
+  "id": "fan-lines",
+  "name_en": "Fan lines",
+  "name_th": "เส้นพัด",
+  "family": "line",
+  "definition": "A fan lines defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นพัดโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "Fan lines require discretionary anchor selection and angle convention."
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Fan lines require discretionary anchor selection and angle convention.",
+  "how_drawn_th": "ใช้ pivot ต้นทางและปลายทางเดียวกันสร้างรังสีหลายเส้นตามอัตราส่วนมุมที่ระบุ พร้อมระบุวิธีแปลงราคาและเวลาเป็นพิกัด.",
+  "professional_reading_th": "เส้นพัดเป็นชุดมุมอ้างอิงที่เปรียบเทียบความเร็วของราคาในหลายสัดส่วน.",
+  "common_mistakes_th": "มุมเปลี่ยนเมื่อเปลี่ยนสเกลหรือขนาดหน้าจอ; ไม่ควรตีความองศาบนภาพเป็นค่าคงที่ของตลาด.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

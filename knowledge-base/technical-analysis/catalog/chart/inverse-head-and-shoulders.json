@@ -1,0 +1,2939 @@
+{
+  "id": "inverse-head-and-shoulders",
+  "name_en": "Inverse head and shoulders",
+  "name_th": "ศีรษะและไหล่กลับหัว",
+  "family": "chart",
+  "definition": "Three confirmed swing lows: the middle head is below both shoulders by at least 0.5 ATR, shoulders differ by at most 0.5 ATR, and the neckline joins the two intervening peaks; confirmation is the first later close above its projected value.",
+  "definition_th": "ฐาน pivot ที่ยืนยันแล้วสามจุด โดยศีรษะต่ำกว่าไหล่ทั้งสองอย่างน้อย 0.5 ATR และไหล่ต่างกันไม่เกิน 0.5 ATR; ลาก neckline เชื่อมยอดคั่นกลางและยืนยันเมื่อราคาปิดภายหลังสูงกว่าเส้นที่ฉายไว้.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "pivotWidth": 3,
+    "minSeparation": 5,
+    "maxSeparation": 60,
+    "toleranceAtr": 0.5,
+    "headHeightAtr": 0.5,
+    "atrPeriod": 14
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "ใช้ฐาน pivot สามจุด โดยฐานกลางต่ำกว่าไหล่ตาม ATR และเชื่อมยอดคั่นกลางเป็น neckline.",
+  "professional_reading_th": "เป็นเรขาคณิตกลับด้านของ H&S; วันที่ปิดเหนือ neckline ใช้ยืนยันภายหลัง.",
+  "common_mistakes_th": "อย่าสับสนระหว่างฐานสามจุดกับการยืนยัน breakout และบันทึกวันยืนยันจริง.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": {
+    "id": "inverse_head_and_shoulders",
+    "truePositive": 90,
+    "falseNegative": 0,
+    "falsePositive": 111,
+    "injected": 90,
+    "predicted": 205,
+    "totalBars": 21600,
+    "noiseSensitivity": [
+      {
+        "noise": 0.01,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "noise": 0.03,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "noise": 0.05,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      }
+    ],
+    "scaleSensitivity": [
+      {
+        "scale": 1,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "scale": 0.75,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "scale": 1.25,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      }
+    ],
+    "timeWarpSensitivity": [
+      {
+        "timeWarp": 1,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "timeWarp": 0.75,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      },
+      {
+        "timeWarp": 1.25,
+        "injected": 30,
+        "detected": 30,
+        "recall": 1
+      }
+    ],
+    "parameterSensitivity": [
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.01,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.03,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1,
+        "timeWarp": 1,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 1.25,
+        "timeWarp": 0.75,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.25,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 0.5,
+        "headHeightAtr": 0.5,
+        "detected": true
+      },
+      {
+        "noise": 0.05,
+        "scale": 0.75,
+        "timeWarp": 1.25,
+        "pivotWidth": 3,
+        "toleranceAtr": 1,
+        "headHeightAtr": 0.5,
+        "detected": true
+      }
+    ],
+    "prefixObservations": 766,
+    "prefixChanged": 0,
+    "localizationError": {
+      "observations": 90,
+      "meanBars": 1.038888888888889,
+      "meanPriceErrorAtr": 0.3302175652566387
+    },
+    "precisionDenominatorZero": false,
+    "recall": 1,
+    "precision": 0.43902439024390244,
+    "falsePositivesPer1000Bars": 5.138888888888889,
+    "prefixRepaintRate": 0,
+    "realBarBackground": {
+      "id": "inverse_head_and_shoulders",
+      "truePositive": 60,
+      "falseNegative": 0,
+      "falsePositive": null,
+      "predicted": 125,
+      "injected": 60,
+      "totalBars": 14400,
+      "unlabeledBackgroundCandidates": 61,
+      "unlabeledInjectedCandidates": 0,
+      "prefixObservations": 108,
+      "prefixChanged": 0,
+      "parameterSensitivity": [
+        {
+          "symbol": "FNV",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "SNOW",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "BAC",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "WELL",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "BTG",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "IONQ",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "PLD",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "MS",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "PRU",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "HMY",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "BP",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "BMY",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "WBD",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "ADBE",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "DDOG",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "MARA",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "EW",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "TXN",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "GLD",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "LEU",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "MRNA",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "CCJ",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "ORCL",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "ABT",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "GOOG",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "AAPL",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "XLB",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "IWM",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "CVS",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "INTC",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "KBANK.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "CPN.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "TRUE.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "RATCH.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "OSP.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "KTB.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "SAWAD.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "CPF.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "SPALI.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "IRPC.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "WHA.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "CENTEL.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "ADVANC.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "GFPT.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "PTTEP.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "CCET.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "BANPU.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "RJH.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "BH.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "HANA.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "OR.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "SCC.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "BCH.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "TOP.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "TLI.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "CPAXT.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "EGCO.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        },
+        {
+          "symbol": "CRC.BK",
+          "scale": 1,
+          "timeWarp": 1,
+          "detected": true
+        },
+        {
+          "symbol": "TTB.BK",
+          "scale": 1.25,
+          "timeWarp": 0.75,
+          "detected": true
+        },
+        {
+          "symbol": "CPALL.BK",
+          "scale": 0.75,
+          "timeWarp": 1.25,
+          "detected": true
+        }
+      ],
+      "localizationError": {
+        "observations": 60,
+        "meanBars": 1.4083333333333334,
+        "meanPriceErrorAtr": 0.3354659792008316
+      },
+      "recall": 1,
+      "precision": null,
+      "precisionDenominatorZero": false,
+      "unlabeledCandidates": 61,
+      "unlabeledCandidatesPer1000Bars": 4.236111111111111,
+      "falsePositivesPer1000Bars": null,
+      "prefixRepaintRate": 0
+    }
+  },
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  },
+  "reliability_flag": "low_reliability"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "trendline-log",
+  "name_en": "Log-scale trendline",
+  "name_th": "เส้นแนวโน้มมาตราส่วนลอการิทึม",
+  "family": "line",
+  "definition": "A log-scale trendline defined by explicit anchors, scale and as-of date.",
+  "definition_th": "นิยามเส้นแนวโน้มมาตราส่วนลอการิทึมโดยระบุจุดยึด มาตราส่วน และวันคำนวณให้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "engine": "tradeLinesPrototype",
+    "pivotWidth": 5,
+    "lookback": 180,
+    "maxPivotCandidates": 10,
+    "minAnchorSpan": 8,
+    "touchAtr": 0.5,
+    "breakAtr": 0.5,
+    "maxSlopePerBar": 0.0045,
+    "scale": "log",
+    "anchorPrice": "confirmed daily high/low wick pivot"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Anchors are causal at each date but later confirmed pivots may change the latest displayed candidate.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "คำนวณเส้นตรงบน log(price) ระหว่าง pivot ที่ยืนยันแล้ว และแปลงค่ากลับเป็นราคาเมื่อแสดง.",
+  "professional_reading_th": "เหมาะกับกราฟที่การเปลี่ยนแปลงเป็นเปอร์เซ็นต์มีความหมายมากกว่าการเปลี่ยนแปลงจำนวนเงินคงที่.",
+  "common_mistakes_th": "อย่าเทียบความชันบนแกน log กับแกน linear โดยตรง; การจัดแนวแกนทำให้ภาพเส้นต่างกัน.",
+  "failure_modes_th": "เส้นขึ้นกับมาตราส่วนและกฎเลือกจุด; daily data ปิดบังลำดับการทดสอบในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

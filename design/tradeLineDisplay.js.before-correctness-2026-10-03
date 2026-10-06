@@ -1,0 +1,76 @@
+'use strict';
+
+// Presentation policy only. The frozen research detector and its historical statistics keep their original rules.
+const { findConfirmedPivots } = require('./patterns');
+const { atrSeries, constants } = require('./tradeLinesPrototype');
+const finite = (value) => value != null && Number.isFinite(Number(value));
+const round = (value) => finite(value) ? Number(Number(value).toFixed(4)) : null;
+
+function assessTradeLineDisplay(bars, layer, { startIndex = 0, pivotWidth = constants.PIVOT_WIDTH, touchAtr = 0.5, breakAtr = 0.5 } = {}) {
+    const n = bars.length - 1, atr = atrSeries(bars, 14);
+    const indices = new Map(bars.map((bar, index) => [bar.time, index]));
+    const pivots = findConfirmedPivots(bars, pivotWidth);
+    const selection = { mode: 'one_primary_structure', primaryId: null, secondaryIds: [], lineStyle: 'solid', maxDefaultLines: 2, maxExpandedLines: 4,
+        selectionRules: ['unbroken_before_broken', 'active_before_forming', 'latest_confirmed_touch', 'touch_count', 'touch_error_atr', 'distance_atr', 'anchor_span'],
+        verdict: 'descriptive_only', status_th: 'กฎเลือกเส้นเพื่อแสดงผล ยังไม่ได้วัดความแม่นยำของการจัดอันดับ' };
+    const rows = (layer.tradeLines || []).map((line) => {
+        const anchors = line.anchors || [], first = indices.get(anchors[0]?.time), second = indices.get(anchors[1]?.time);
+        const unavailable = { ...line, status: 'unavailable', displayRole: 'secondary', points: [], channel: null, brokenAt: null, returnedInside: false,
+            style: { lineStyle: 'solid', lineWidth: 1 }, channelMeta: { status: 'unavailable', touchCount: 0, anchors: [] } };
+        if (!['support', 'resistance'].includes(line.side) || first == null || second == null || first >= second || second + pivotWidth > n
+            || !finite(anchors[0]?.price) || !finite(anchors[1]?.price) || anchors.some((p) => p.price <= 0) || !finite(atr[n]) || atr[n] <= 0) return unavailable;
+        const slope = Math.log(anchors[1].price / anchors[0].price) / (second - first);
+        const at = (index) => anchors[0].price * Math.exp(slope * (index - first));
+        const isSupport = line.side === 'support', availableAt = second + pivotWidth;
+        let breakIndex = null;
+        // Only classify closes observed after the second anchor becomes known. Once broken, an old line is not reactivated.
+        for (let index = availableAt; index <= n; index++) {
+            if (!finite(atr[index]) || atr[index] <= 0) continue;
+            const beyond = isSupport ? at(index) - bars[index].close : bars[index].close - at(index);
+            if (beyond > breakAtr * atr[index]) { breakIndex = index; break; }
+        }
+        const end = breakIndex ?? n, from = Math.max(first, startIndex);
+        const mainPivots = pivots[isSupport ? 'low' : 'high'].filter((p) => p && p.index >= first && p.confirmedAt <= end);
+        const touches = mainPivots.filter((p) => finite(atr[p.index]) && atr[p.index] > 0 && Math.abs(p.price - at(p.index)) <= touchAtr * atr[p.index]);
+        const latestTouch = touches.slice().sort((a, b) => b.confirmedAt - a.confirmedAt)[0];
+        const latestConfirmedIndex = Math.max(availableAt, latestTouch?.confirmedAt ?? availableAt);
+        const point = (index, offset = 0) => ({ time: bars[index].time, price: round(at(index) * Math.exp(offset)) });
+        const points = from < end ? [point(from), point(end)] : [];
+        const opposite = pivots[isSupport ? 'high' : 'low'].filter((p) => p && p.index >= first && p.confirmedAt <= end);
+        const offsets = opposite.map((p) => Math.log(p.price / at(p.index)));
+        const offset = offsets.length ? (isSupport ? Math.max(...offsets) : Math.min(...offsets)) : null;
+        const offsetValid = offset != null && (isSupport ? offset > 0 : offset < 0);
+        const channelTouches = offsetValid ? opposite.filter((p) => finite(atr[p.index]) && atr[p.index] > 0
+            && Math.abs(p.price - at(p.index) * Math.exp(offset)) <= touchAtr * atr[p.index]) : [];
+        const channelValid = points.length === 2 && channelTouches.length >= 2;
+        const fitErrorAtr = touches.length ? touches.reduce((sum, p) => sum + Math.abs(p.price - at(p.index)) / atr[p.index], 0) / touches.length : null;
+        const status = breakIndex != null ? 'broken' : line.touches >= 3 ? 'active' : 'forming';
+        const lineNow = at(n);
+        return { ...line, status, points, channel: channelValid ? [point(from, offset), point(end, offset)] : null,
+            availableAt: bars[availableAt].time, brokenAt: breakIndex != null ? bars[breakIndex].time : null,
+            breakLevel: breakIndex != null ? round(at(breakIndex)) : null,
+            touchesBeforeBreak: breakIndex != null ? 2 + touches.filter((p) => p.index > second).length : null,
+            returnedInside: breakIndex != null && (isSupport ? bars[n].close >= lineNow : bars[n].close <= lineNow),
+            displayRole: status === 'broken' ? 'historical' : 'secondary', style: { lineStyle: 'solid', lineWidth: 1 },
+            priceNow: round(lineNow), latestTouchAt: latestTouch ? bars[latestTouch.index].time : anchors[1].time,
+            latestTouchConfirmedAt: bars[latestConfirmedIndex].time, fitErrorAtr: round(fitErrorAtr), distanceAtr: round(Math.abs(bars[n].close - lineNow) / atr[n]),
+            channelMeta: { status: channelValid ? 'confirmed' : opposite.length ? 'insufficient_touches' : 'unavailable', touchCount: channelTouches.length,
+                minTouches: 2, toleranceAtr: touchAtr, pivotWidth,
+                anchors: channelTouches.map((p) => ({ time: bars[p.index].time, price: round(p.price), confirmedAt: bars[p.confirmedAt].time })) },
+            note: 'เส้นทึบผ่านสวิงยืนยันสองจุด; แตะเพิ่มภายใน ±0.5 ATR; ปิดทะลุ 0.5 ATR หลังจุดยึดที่สองยืนยันถือว่าหลุด และบันทึกวันที่หลุดไว้',
+            _lastConfirmedIndex: latestConfirmedIndex, _anchorSpan: second - first };
+    });
+    const eligible = rows.filter((line) => ['active', 'forming'].includes(line.status) && line.points.length === 2);
+    eligible.sort((a, b) => Number(a.status === 'forming') - Number(b.status === 'forming') || b._lastConfirmedIndex - a._lastConfirmedIndex
+        || b.touches - a.touches || (a.fitErrorAtr ?? Infinity) - (b.fitErrorAtr ?? Infinity) || a.distanceAtr - b.distanceAtr
+        || b._anchorSpan - a._anchorSpan || a.id.localeCompare(b.id));
+    const primary = eligible[0] || null;
+    if (primary) { primary.displayRole = 'primary'; primary.style.lineWidth = 2; selection.primaryId = primary.id; }
+    selection.secondaryIds = rows.filter((line) => line.id !== selection.primaryId && line.points.length === 2 && line.status !== 'unavailable').map((line) => line.id);
+    const tradeLines = rows.map(({ _lastConfirmedIndex, _anchorSpan, ...line }) => line);
+    const plans = (layer.plans || []).filter((plan) => !plan.basisLineId || tradeLines.some((line) => line.id === plan.basisLineId
+        && ['active', 'forming'].includes(line.status) && line.points.length === 2));
+    return { ...layer, tradeLines, plans, tradeLineDisplay: selection };
+}
+
+module.exports = { assessTradeLineDisplay };

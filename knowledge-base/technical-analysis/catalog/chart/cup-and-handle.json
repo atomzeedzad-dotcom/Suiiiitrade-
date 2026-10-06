@@ -1,0 +1,47 @@
+{
+  "id": "cup-and-handle",
+  "name_en": "Cup and handle",
+  "name_th": "ถ้วยและหูถ้วย",
+  "family": "chart",
+  "definition": "The two rims occur 30–120 bars apart and differ by at most 5%; the cup depth is 10–35% of rim price with its low in the middle third, followed by a 3–20 bar handle retracing no more than half the cup depth; confirm above the rim.",
+  "definition_th": "ขอบถ้วยสองด้านห่างกัน 30–120 แท่งและต่างกันไม่เกิน 5%; ความลึกถ้วย 10–35% ของราคาขอบและจุดต่ำอยู่ช่วงหนึ่งในสามกลาง ตามด้วยด้าม 3–20 แท่งที่ย่อนไม่เกินครึ่งความลึก; ยืนยันเหนือขอบถ้วย.",
+  "anchor_rules": "Use only strict confirmed pivots and retain their actual confirmation bars.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Confirm on the first later daily close through the fixed or interpolated neckline.",
+  "parameters": {
+    "cupBars": [
+      30,
+      120
+    ],
+    "rimTolerancePct": 0.05,
+    "depthPct": [
+      0.1,
+      0.35
+    ],
+    "handleBars": [
+      3,
+      20
+    ],
+    "maxHandleRetracement": 0.5
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Candidate geometry is built from confirmed pivots and can change before breakout confirmation.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "The objective geometry and confirmation test are not implemented as a reproducible detector.",
+  "how_drawn_th": "วัดขอบถ้วยสองด้าน ความลึกและตำแหน่งก้นถ้วย จากนั้นตรวจด้ามที่ย่อตื้นกว่าความลึกถ้วย.",
+  "professional_reading_th": "คำอธิบายประกอบด้วยช่วงถ้วยและด้าม; การปิดเหนือขอบถ้วยเป็นเงื่อนไขยืนยันตาม convention.",
+  "common_mistakes_th": "ความโค้งของถ้วยไม่มีนิยามเดียว; อย่าฟิตเส้นหลังเห็นการทะลุหรือมองข้ามความยาวฐาน.",
+  "failure_modes_th": "เส้นแบ่งรูปแบบอาจไม่มีคำตอบเดียว; หลายชนิดต้องใช้ข้อมูล intraday หรือบริบทที่นิยามไม่ได้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

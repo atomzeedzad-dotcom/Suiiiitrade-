@@ -1,0 +1,67 @@
+{
+  "what_it_measures_th": "เปรียบเทียบปริมาณซื้อขายปัจจุบันกับค่าเฉลี่ยย้อนหลังและการเปลี่ยนแปลงราคา",
+  "interpretation_rules_th": {
+    "bullish": "ราคาขึ้นพร้อมปริมาณอย่างน้อย 1.5 เท่าของค่าเฉลี่ย 20 วัน",
+    "bearish": "ราคาลงพร้อมปริมาณอย่างน้อย 1.5 เท่าของค่าเฉลี่ย 20 วัน",
+    "neutral": "ปริมาณขาดหายหรืออยู่ในช่วงปกติ"
+  },
+  "default_parameters": {
+    "averagePeriod": 20,
+    "highVolumeRatio": 1.5,
+    "climaxRatio": 2,
+    "dryUpRatio": 0.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Compare volume with the same security and calendar frequency."
+  ],
+  "common_failure_modes": [
+    "ETF units, corporate actions, and market holidays can alter volume comparability.",
+    "High volume alone has no direction."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range"
+  ],
+  "timeframe_notes": "Daily volume cannot provide intraday volume profile.",
+  "parameters_to_test": [
+    "average period: 20, 50",
+    "climax: 1.5x, 2x, 3x",
+    "dry-up: 0.25x, 0.5x"
+  ],
+  "sources": [
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "volume-basics",
+  "tier": 1,
+  "name_en": "Volume, relative volume, climax, and dry-up",
+  "name_th": "ปริมาณซื้อขาย ปริมาณเทียบค่าเฉลี่ย และภาวะเร่ง/แห้ง",
+  "what_it_measures": "Compares traded volume with its trailing baseline and price direction.",
+  "formula": "volume_ratio20 = volume[t] / SMA(volume,20)[t]; climax_candidate = ratio >= 2.0; dry_up_candidate = ratio <= 0.5. These thresholds are research parameters, not universal definitions.",
+  "inputs": [
+    "volume[]",
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close[t] > close[t-1] AND volume_ratio20 >= 1.5"
+    ],
+    "bearish": [
+      "close[t] < close[t-1] AND volume_ratio20 >= 1.5"
+    ],
+    "neutral": [
+      "volume missing or ratio in [0.5,1.5)"
+    ]
+  }
+}

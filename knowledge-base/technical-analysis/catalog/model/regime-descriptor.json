@@ -1,0 +1,35 @@
+{
+  "id": "regime-descriptor",
+  "name_en": "Rule-based market regime descriptor",
+  "name_th": "ตัวบอกสภาวะตลาดแบบกำหนดกฎ",
+  "family": "model",
+  "definition": "Descriptive trend/range, volatility state, and available-market breadth proxy.",
+  "definition_th": "วัด Descriptive trend/range, volatility state, and available-market breadth proxy. โดยแยกจากเป้าหมายผลตอบแทน",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "trend": "SMA50/SMA200 and current close",
+    "volatility": "252-session ATR percentile bucket",
+    "breadth": "unavailable; no SET index and current survivors only"
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Frozen model/config only; do not update thresholds during the forward test.",
+  "sources": [
+    "lo-mamaysky-wang-2000",
+    "park-irwin-2007"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "กำหนด target, horizon, feature, baseline และ fold ไว้ก่อนคำนวณผล.",
+  "professional_reading_th": "แสดงความน่าจะเป็นเชิงพรรณนาพร้อม calibration, sample size และสถานะทดสอบ.",
+  "common_mistakes_th": "อย่าแปลความน่าจะเป็นเป็นคำแนะนำหรือเปลี่ยน label หลังเห็นผล.",
+  "failure_modes_th": "ผลย้อนหลังผ่านการดูหลายรอบและไม่แทน forward test; ยังไม่มีโมเดลที่อนุมัติให้ใช้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "no_positive_real_examples_found",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

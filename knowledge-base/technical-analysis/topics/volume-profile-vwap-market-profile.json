@@ -1,0 +1,64 @@
+{
+  "what_it_measures_th": "อธิบายการกระจายปริมาณตามราคาและ VWAP ซึ่งต้องใช้ข้อมูล intraday ที่ละเอียดกว่าแท่งวัน",
+  "interpretation_rules_th": {
+    "bullish": "ราคาปิดเหนือ Anchored VWAP ที่มีวันเริ่มต้นระบุชัด",
+    "bearish": "ราคาปิดต่ำกว่า Anchored VWAP ที่มีวันเริ่มต้นระบุชัด",
+    "neutral": "POC, Value Area และ VWAP รายวันจริงยังคำนวณไม่ได้จากข้อมูล OHLCV รายวัน"
+  },
+  "default_parameters": {
+    "intradayRequired": true
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Record exact anchor time and bin width.",
+    "Mark daily proxies as approximations."
+  ],
+  "common_failure_modes": [
+    "Assigning all daily volume to a synthetic price.",
+    "Using a daily proxy as intraday Market Profile."
+  ],
+  "best_market_regime": [
+    "range",
+    "trend"
+  ],
+  "timeframe_notes": "Session VWAP, Market Profile time brackets, and true Volume Profile require intraday data; unavailable here.",
+  "parameters_to_test": [
+    "anchor: confirmed swing or event date",
+    "price bin width and value-area fraction"
+  ],
+  "sources": [
+    {
+      "title": "Technical Indicators & Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Technical Overlays",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "volume-profile-vwap-market-profile",
+  "tier": 3,
+  "name_en": "Volume Profile, Value Area, POC, VWAP, and Market Profile",
+  "name_th": "Volume Profile, Value Area, POC, VWAP และ Market Profile",
+  "what_it_measures": "Describes traded volume by price and price-weighted session averages; some calculations require intraday/tick data absent from this dataset.",
+  "formula": "Intraday VWAP=sum(price_i*volume_i)/sum(volume_i), reset each session. Anchored VWAP starts at explicit anchor bar and accumulates typicalPrice=(H+L+C)/3 times daily volume; this is a daily-bar proxy only. POC=price bin with greatest volume; Value Area=contiguous bins around POC containing target fraction (commonly 70%) of volume. Daily OHLCV cannot identify volume allocation among prices within each bar.",
+  "inputs": [
+    "intraday trade/volume-at-price required for exact profile",
+    "daily OHLCV only for proxy"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "close above anchored VWAP after defined anchor"
+    ],
+    "bearish": [
+      "close below anchored VWAP after defined anchor"
+    ],
+    "neutral": [
+      "POC/value area and intraday VWAP are unavailable from daily OHLCV"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "what_it_measures_th": "แยก gap continuation ออกจาก gap fill ด้วยราคาเปิด ปิด และปริมาณ",
+  "interpretation_rules_th": {
+    "bullish": "เปิดกระโดดขึ้นและปิดยืนเหนือกรอบก่อนหน้าพร้อมปริมาณยืนยัน",
+    "bearish": "เปิดกระโดดลงและปิดยืนใต้กรอบก่อนหน้าพร้อมปริมาณยืนยัน",
+    "neutral": "ราคาเติมช่องว่างหรือขนาดช่องว่างต่ำกว่าเกณฑ์"
+  },
+  "default_parameters": {
+    "minimumGapPercent": 1,
+    "volumeRatio": 1.5,
+    "atrPeriod": 14,
+    "minimumRewardRisk": 1.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Use opening/close prices and distinguish overnight from intraday gaps."
+  ],
+  "common_failure_modes": [
+    "Corporate actions cause false gaps if unadjusted.",
+    "Daily bars cannot show the exact intraday fill sequence."
+  ],
+  "best_market_regime": [
+    "high-vol",
+    "trend"
+  ],
+  "timeframe_notes": "Gaps require session-based traded OHLC; do not use adjusted close for fills.",
+  "parameters_to_test": [
+    "gap threshold: .5%,1%,2%",
+    "volume: 1.2,1.5,2"
+  ],
+  "sources": [
+    {
+      "title": "What is the adjusted close?",
+      "publisher": "Yahoo Help",
+      "url": "https://in.help.yahoo.com/kb/adjusted-close-sln28256.html",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "John Murphy's Charting Made Easy eBook",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/overview/john-murphys-charting-made-easy-ebook",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "playbook-gap",
+  "tier": 4,
+  "name_en": "Setup playbook: gap fill and gap-and-go",
+  "name_th": "แผนเทรด: Gap Fill และ Gap-and-Go",
+  "what_it_measures": "Separates overnight gaps that revert into prior range from gaps that continue in the gap direction.",
+  "formula": "GapPct=(open[t]-close[t-1])/close[t-1]. Gap-fill candidate if abs(gapPct)>=1% and close returns through previous close; gap-and-go if abs(gapPct)>=1%, close remains beyond prior high/low, and volume_ratio20>=1.5. Stop=gap extreme ±0.5*ATR14; target=prior close for fill or entry+2R for go; minimum R:R=1.5.",
+  "inputs": [
+    "previous close",
+    "current open/high/low/close",
+    "volume",
+    "ATR14"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "gap_up AND gap_and_go confirmation"
+    ],
+    "bearish": [
+      "gap_down AND gap_and_go confirmation"
+    ],
+    "neutral": [
+      "gap fill or gap magnitude below 1%"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "what_it_measures_th": "ทดสอบการ breakout หลัง BandWidth อยู่ใน quantile ต่ำ",
+  "interpretation_rules_th": {
+    "bullish": "เกิด Squeeze ก่อนหน้าและราคาปิดทะลุกรอบบนก่อนหน้า",
+    "bearish": "เกิด Squeeze ก่อนหน้าและราคาปิดหลุดกรอบล่างก่อนหน้า",
+    "neutral": "เกิด Squeeze แต่ยังไม่มีทิศทางเบรก"
+  },
+  "default_parameters": {
+    "squeezeLookback": 120,
+    "squeezeQuantile": 0.2,
+    "volumeRatio": 1.5
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Breakout direction comes from price, not the squeeze condition."
+  ],
+  "common_failure_modes": [
+    "Lookback percentile changes with sample length.",
+    "False breakouts and transaction costs."
+  ],
+  "best_market_regime": [
+    "trend",
+    "high-vol"
+  ],
+  "timeframe_notes": "Daily, fully completed bars only.",
+  "parameters_to_test": [
+    "squeeze percentile: 10%,20%,30%",
+    "channel: 20,40 bars"
+  ],
+  "sources": [
+    {
+      "title": "Bollinger Band Squeeze",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/bollinger-band-squeeze",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "playbook-squeeze",
+  "tier": 4,
+  "name_en": "Setup playbook: squeeze breakout",
+  "name_th": "แผนเทรด: เบรกเอาต์หลัง Squeeze",
+  "what_it_measures": "Tests directional price breakout after volatility contraction without assuming squeeze predicts direction.",
+  "formula": "Squeeze=BandWidth20,2 at/below its trailing 20th percentile over 120 bars; trigger=close above prior20High or below prior20Low; entry next open; stop opposite channel boundary ±0.5*ATR14; target=2R; minimum R:R=1.5.",
+  "inputs": [
+    "OHLCV",
+    "Bollinger BandWidth",
+    "Donchian20",
+    "ATR14"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "squeeze was on at t-1 AND close > prior20High"
+    ],
+    "bearish": [
+      "squeeze was on at t-1 AND close < prior20Low"
+    ],
+    "neutral": [
+      "squeeze without boundary break"
+    ]
+  }
+}

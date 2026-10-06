@@ -1,0 +1,34 @@
+{
+  "id": "vsa-volume-spread",
+  "name_en": "Volume Spread Analysis",
+  "name_th": "วิเคราะห์ volume spread",
+  "family": "data_limit",
+  "definition": "A named price/volume method with an explicit daily-data availability rule.",
+  "definition_th": "แนวทางราคาหรือปริมาณที่ระบุข้อจำกัดของข้อมูลรายวันไว้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "No canonical parameter set is specified for this documented-only method."
+  },
+  "subjectivity": "subjective",
+  "data_needed": "intraday",
+  "repaint_behavior": "Unavailable or manual; no machine output is emitted from daily OHLCV.",
+  "sources": [
+    "edwards-magee-2012"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "No causal detector is implemented because daily OHLCV does not establish a unique, reproducible definition.",
+  "how_drawn_th": "ระบุข้อมูลที่ต้องใช้และเหตุผลที่ข้อมูลปัจจุบันสร้างผลลัพธ์ที่ซื่อสัตย์ไม่ได้.",
+  "professional_reading_th": "เป็นบันทึกขอบเขตข้อมูลสำหรับผู้ใช้.",
+  "common_mistakes_th": "อย่าประมาณข้อมูล intraday หรือ order flow จาก OHLCV รายวัน.",
+  "failure_modes_th": "ไม่มีข้อมูลความละเอียดที่จำเป็นใน corpus ปัจจุบัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

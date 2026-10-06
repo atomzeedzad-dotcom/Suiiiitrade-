@@ -1,0 +1,56 @@
+{
+  "what_it_measures_th": "วัดส่วนต่างของ EMA ระยะสั้นและยาว พร้อมเส้นสัญญาณและฮิสโตแกรม",
+  "interpretation_rules_th": {
+    "bullish": "เส้น MACD ตัดขึ้นเหนือเส้นสัญญาณ หรืออยู่เหนือศูนย์พร้อมฮิสโตแกรมเพิ่มขึ้น",
+    "bearish": "เส้น MACD ตัดลงใต้เส้นสัญญาณ หรืออยู่ใต้ศูนย์พร้อมฮิสโตแกรมลดลง",
+    "neutral": "ยังไม่มีจุดตัดหรือเส้นอยู่ใกล้กัน"
+  },
+  "default_parameters": {
+    "fast": 12,
+    "slow": 26,
+    "signal": 9
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Confirm with price structure; zero-line/crossover signals lag."
+  ],
+  "common_failure_modes": [
+    "Whipsaws in ranges.",
+    "MACD values are price-scale dependent across securities."
+  ],
+  "best_market_regime": [
+    "trend"
+  ],
+  "timeframe_notes": "Default 12/26/9 bars.",
+  "parameters_to_test": [
+    "fast/slow/signal: 8/21/5, 12/26/9, 19/39/9"
+  ],
+  "sources": [
+    {
+      "title": "MACD",
+      "publisher": "Fidelity Learning Center",
+      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/macd",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "macd",
+  "tier": 1,
+  "name_en": "MACD line, signal, and histogram",
+  "name_th": "เส้น MACD เส้นสัญญาณ และฮิสโตแกรม",
+  "what_it_measures": "Shows the spread between fast and slow exponential averages and its smoothed change.",
+  "formula": "MACD=EMA12(close)-EMA26(close); signal=EMA9(MACD); histogram=MACD-signal. Use the same EMA seed convention as services/swingTrade.js.",
+  "inputs": [
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "MACD crosses above signal OR MACD > 0 and histogram rises"
+    ],
+    "bearish": [
+      "MACD crosses below signal OR MACD < 0 and histogram falls"
+    ],
+    "neutral": [
+      "no crossing or lines overlap within numeric tolerance"
+    ]
+  }
+}

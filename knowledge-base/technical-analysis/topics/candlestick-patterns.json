@@ -1,0 +1,69 @@
+{
+  "what_it_measures_th": "จำแนกรูปร่างแท่งเทียนจากสัดส่วน body และไส้เทียนที่กำหนด",
+  "interpretation_rules_th": {
+    "bullish": "รูปทรงแท่งเข้าเงื่อนไข Hammer, Bullish Engulfing หรือ Morning Star",
+    "bearish": "รูปทรงแท่งเข้าเงื่อนไข Shooting Star, Hanging Man, Bearish Engulfing หรือ Evening Star",
+    "neutral": "Doji หรือแท่งด้านใน/นอกที่ยังไม่มีการเบรกยืนยัน"
+  },
+  "default_parameters": {
+    "dojiBodyRangeMax": 0.1,
+    "longShadowBodyMin": 2,
+    "flatRange": "unavailable",
+    "contextRequired": true
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Require location at a predefined level and a later close in the proposed direction."
+  ],
+  "common_failure_modes": [
+    "Pattern definitions vary; these ratios are this engine’s convention.",
+    "Single candles are noisy and do not provide a target."
+  ],
+  "best_market_regime": [
+    "range",
+    "trend"
+  ],
+  "timeframe_notes": "Daily OHLC cannot verify intraday sequence or exact auction gaps.",
+  "parameters_to_test": [
+    "body/range limits: .05, .10, .20",
+    "wick/body ratios: 1.5, 2, 3"
+  ],
+  "sources": [
+    {
+      "title": "Candlesticks and Traditional Chart Analysis",
+      "publisher": "StockCharts ChartSchool",
+      "url": "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/candlesticks-and-traditional-chart-analysis",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "How to Read Stock Charts and Trading Patterns",
+      "publisher": "Charles Schwab",
+      "url": "https://www.schwab.com/learn/story/how-to-read-stock-charts-and-trading-patterns",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "candlestick-patterns",
+  "tier": 2,
+  "name_en": "Objective candlestick pattern definitions",
+  "name_th": "นิยามรูปแบบแท่งเทียนที่ทดสอบได้",
+  "what_it_measures": "Encodes named candle shapes with fixed body/range ratios; labels do not imply guaranteed direction.",
+  "formula": "Let range=H-L, body=abs(C-O), upper=H-max(O,C), lower=min(O,C)-L. Doji: body/range<=0.1. Hammer: lower>=2*body AND upper<=body AND body/range<=0.35; shooting-star inverse. Bullish engulfing: previous down body, current up body, current open<=previous close AND current close>=previous open. Inside bar: H[t]<H[t-1] AND L[t]>L[t-1]; outside bar uses > and <. Morning/evening star: three bars, middle body/range<=0.35, third closes past midpoint of first body; gap requirement is disabled for markets where daily gaps are uncommon. Hanging man reuses hammer geometry after a prior uptrend.",
+  "inputs": [
+    "open[]",
+    "high[]",
+    "low[]",
+    "close[]",
+    "prior trend"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "hammer OR bullish_engulfing OR morning_star"
+    ],
+    "bearish": [
+      "shooting_star OR hanging_man OR bearish_engulfing OR evening_star"
+    ],
+    "neutral": [
+      "doji OR inside/outside bar without confirmed directional break"
+    ]
+  }
+}

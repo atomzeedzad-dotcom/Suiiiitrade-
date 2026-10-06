@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-repainting-validation",
+  "name_en": "Repainting, hindsight and multiple-testing controls",
+  "name_th": "การเปลี่ยนเส้นย้อนหลัง อคติ hindsight และการควบคุมการลองหลายแบบ",
+  "definition": "A line repaints when later data changes its historical anchor/shape/status or makes an earlier-unknown pivot appear available sooner. Validation must keep features causal and labels future-only.",
+  "anchoring_rules": ["Set feature availability to the latest bar used, and set pivot availability to confirmedAt.", "Re-run the detector on prefixes and compare anchor identity, slope and status at predeclared horizons.", "Keep repaint measurements in outcome/diagnostic fields, not as an input feature at the earlier date."],
+  "validity_rules": ["Use expanding chronological folds with a purge at least as long as the maximum label horizon.", "Freeze the parameter grid/code hash before the one-time final-window evaluation.", "Count every variant and apply Benjamini-Hochberg across the declared hypothesis family; use deterministic block bootstrap intervals."],
+  "invalidation_rules": ["Any future bar used in an earlier feature, pivot timestamp or split boundary invalidates the evaluation.", "Repeated test peeks, selected rules after seeing holdout or missing costs downgrade conclusions to exploratory/descriptive."],
+  "subjectivity_level": "low for timestamp and split enforcement; high for model family and parameter-grid selection.",
+  "parameters_to_test": ["prefix extension 5, 10, 20 bars", "maximum label horizon 20 bars with 20-session purge", "bootstrap resamples 1000 and block length 20", "BH q threshold 0.05", "all declared pivot, touch, stop and target variants"],
+  "sources": ["lo-mamaysky-wang-2000", "park-irwin-2007"]
+}

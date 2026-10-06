@@ -1,0 +1,34 @@
+{
+  "id": "false-break-probability",
+  "name_en": "False-break probability",
+  "name_th": "ความน่าจะเป็นของการทะลุหลอก",
+  "family": "model",
+  "definition": "Probability that a confirmed daily close beyond a line/zone returns inside the boundary within the declared window.",
+  "definition_th": "วัด Probability that a confirmed daily close beyond a line/zone returns inside the boundary within the declared window. โดยแยกจากเป้าหมายผลตอบแทน",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "forwardStatus": "ยังไม่ผ่านการทดสอบล่วงหน้า"
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Frozen model/config only; do not update thresholds during the forward test.",
+  "sources": [
+    "park-irwin-2007",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Predictive display remains gated: no model has passed the required baseline, calibration, and forward-test requirements.",
+  "how_drawn_th": "กำหนด target, horizon, feature, baseline และ fold ไว้ก่อนคำนวณผล.",
+  "professional_reading_th": "แสดงความน่าจะเป็นเชิงพรรณนาพร้อม calibration, sample size และสถานะทดสอบ.",
+  "common_mistakes_th": "อย่าแปลความน่าจะเป็นเป็นคำแนะนำหรือเปลี่ยน label หลังเห็นผล.",
+  "failure_modes_th": "ผลย้อนหลังผ่านการดูหลายรอบและไม่แทน forward test; ยังไม่มีโมเดลที่อนุมัติให้ใช้.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

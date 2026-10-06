@@ -1,0 +1,114 @@
+const crypto = require('crypto');
+const axios = require('axios');
+const { createClient } = require('@supabase/supabase-js');
+
+const CODE_LIFETIME_MS = 10 * 60 * 1000;
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const GRAPH_VERSION = 'v25.0';
+
+function database() {
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!key) throw new Error('Messenger storage is not configured');
+    return createClient(process.env.SUPABASE_URL || 'https://wnexqzztsrjyozvnxypz.supabase.co', key,
+        { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+function hashCode(code) {
+    return crypto.createHash('sha256').update(code).digest('hex');
+}
+
+function newCode() {
+    const bytes = crypto.randomBytes(12);
+    return Array.from(bytes, (value) => CODE_ALPHABET[value & 31]).join('');
+}
+
+async function createPairingCode(userId) {
+    const db = database();
+    const code = newCode();
+    const expiresAt = new Date(Date.now() + CODE_LIFETIME_MS).toISOString();
+    const { error: removeError } = await db.from('messenger_pairing_codes').delete().eq('user_id', userId);
+    if (removeError) throw removeError;
+    const { error } = await db.from('messenger_pairing_codes').insert({
+        code_hash: hashCode(code), user_id: userId, expires_at: expiresAt
+    });
+    if (error) throw error;
+    return { code, expiresAt };
+}
+
+async function getLink(userId) {
+    const { data, error } = await database().from('messenger_links')
+        .select('enabled, linked_at, last_inbound_at').eq('user_id', userId).maybeSingle();
+    if (error) throw error;
+    return data;
+}
+
+async function unlink(userId) {
+    const db = database();
+    const { error } = await db.from('messenger_links').delete().eq('user_id', userId);
+    if (error) throw error;
+    const { error: codeError } = await db.from('messenger_pairing_codes').delete().eq('user_id', userId);
+    if (codeError) throw codeError;
+}
+
+async function sendReply(psid, text) {
+    const token = process.env.META_PAGE_ACCESS_TOKEN;
+    if (!token) throw new Error('Messenger Page token is not configured');
+    await axios.post(`https://graph.facebook.com/${GRAPH_VERSION}/me/messages`, {
+        recipient: { id: psid }, messaging_type: 'RESPONSE', message: { text }
+    }, { headers: { Authorization: `Bearer ${token}` }, timeout: 8000 });
+}
+
+async function handleMessage(event, pageId) {
+    if (!event || !event.sender || !event.sender.id || !event.message || event.message.is_echo) return;
+    const psid = String(event.sender.id);
+    const text = String(event.message.text || '').trim();
+    if (!text) return;
+    const db = database();
+    const normalized = text.toUpperCase();
+    const now = new Date().toISOString();
+    if (/^(หยุด|STOP)$/i.test(text)) {
+        const { error } = await db.from('messenger_links').update({ enabled: false, last_inbound_at: now }).eq('psid', psid);
+        if (error) throw error;
+        await sendReply(psid, 'หยุดการแจ้งเตือนแล้ว คุณเปิดใหม่ได้ในหน้าโปรไฟล์ Portfolio Pro');
+        return;
+    }
+
+    const match = /^(?:เชื่อม|LINK)\s+([A-Z2-9]{12})$/.exec(normalized);
+    if (!match) return;
+    const { data: codes, error: lookupError } = await db.from('messenger_pairing_codes')
+        .select('user_id').eq('code_hash', hashCode(match[1])).is('used_at', null).gt('expires_at', now).limit(1);
+    if (lookupError) throw lookupError;
+    if (!codes || !codes.length) {
+        await sendReply(psid, 'รหัสเชื่อมต่อไม่ถูกต้องหรือหมดอายุ กรุณาสร้างรหัสใหม่ใน Portfolio Pro');
+        return;
+    }
+    // Conditional update consumes the code exactly once, including under concurrent webhook deliveries.
+    const { data: consumed, error: consumeError } = await db.from('messenger_pairing_codes')
+        .update({ used_at: now }).eq('code_hash', hashCode(match[1]))
+        .is('used_at', null).gt('expires_at', now).select('user_id');
+    if (consumeError) throw consumeError;
+    if (!consumed || consumed.length !== 1) return;
+    const userId = consumed[0].user_id;
+    const { error: linkError } = await db.from('messenger_links').upsert({
+        user_id: userId, psid, page_id: String(pageId || ''), enabled: true,
+        last_inbound_at: now, linked_at: now
+    }, { onConflict: 'user_id' });
+    if (linkError) {
+        console.error('[messenger] Could not link account:', linkError.code || 'database error');
+        await sendReply(psid, 'เชื่อมบัญชีไม่สำเร็จ กรุณาสร้างรหัสใหม่แล้วลองอีกครั้ง');
+        return;
+    }
+    await sendReply(psid, 'เชื่อม Messenger กับ Portfolio Pro สำเร็จแล้ว ขณะนี้ยังไม่มีการส่งแจ้งเตือนอัตโนมัติ การเปิดแจ้งเตือนระยะยาวจะแจ้งให้ทราบในแอป');
+}
+
+async function handleWebhook(body) {
+    if (!body || body.object !== 'page' || !Array.isArray(body.entry)) return;
+    for (const entry of body.entry) {
+        for (const event of (entry.messaging || [])) {
+            try { await handleMessage(event, entry.id); }
+            catch (error) { console.error('[messenger] Event handling failed:', error.code || error.message); }
+        }
+    }
+}
+
+module.exports = { createPairingCode, getLink, unlink, handleWebhook };

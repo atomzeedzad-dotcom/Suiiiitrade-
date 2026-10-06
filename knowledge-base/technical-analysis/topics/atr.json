@@ -1,0 +1,60 @@
+{
+  "what_it_measures_th": "วัดขนาดช่วงแกว่งที่รวม gap โดยไม่บอกทิศทางราคา",
+  "interpretation_rules_th": {
+    "bullish": "ATR ไม่ได้บอกทิศทาง; ใช้ประกอบความผันผวนเมื่อราคาขึ้น",
+    "bearish": "ATR ไม่ได้บอกทิศทาง; ใช้ประกอบความผันผวนเมื่อราคาลง",
+    "neutral": "อ่าน ATR เป็นความผันผวนเท่านั้น"
+  },
+  "default_parameters": {
+    "period": 14,
+    "method": "Wilder smoothing"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Pair with a separate directional rule."
+  ],
+  "common_failure_modes": [
+    "Comparing raw ATR across stocks with very different price scales.",
+    "Adjusted and raw close fields may disagree around distributions."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range",
+    "high-vol"
+  ],
+  "timeframe_notes": "Default 14 bars.",
+  "parameters_to_test": [
+    "period: 7, 14, 21",
+    "ATR% versus raw ATR"
+  ],
+  "sources": [
+    {
+      "title": "Average True Range (ATR)",
+      "publisher": "Fidelity Learning Center",
+      "url": "https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/atr",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "atr",
+  "tier": 1,
+  "name_en": "True range and Average True Range",
+  "name_th": "ช่วงราคาแท้จริงและ ATR",
+  "what_it_measures": "Measures price range volatility including previous-close gaps, without indicating direction.",
+  "formula": "TR[t]=max(high-low, abs(high-prevClose), abs(low-prevClose)); ATR14 first seed = mean of 14 valid TR values after a prior close; Wilder update=(previousATR*13+TR[t])/14. ATR%=ATR/close*100.",
+  "inputs": [
+    "high[]",
+    "low[]",
+    "close[]"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "ATR% falls while close rises: lower realized range, not directional confirmation"
+    ],
+    "bearish": [
+      "ATR% rises while close falls: higher realized range, not directional confirmation"
+    ],
+    "neutral": [
+      "ATR alone has no directional sign"
+    ]
+  }
+}

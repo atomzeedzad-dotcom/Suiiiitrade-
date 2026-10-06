@@ -1,0 +1,12 @@
+{
+  "id": "trade-line-trendlines",
+  "name_en": "Trendlines and confirmed swing anchors",
+  "name_th": "เส้นแนวโน้มและจุดสวิงที่ยืนยันแล้ว",
+  "definition": "A diagonal price boundary fitted through at least two confirmed swing highs or lows. This study reuses the running daily prototype: log-price slope, confirmed pivots, a bounded lookback and additional pivot touches. A pivot is usable only after its right-side confirmation bars have closed.",
+  "anchoring_rules": ["Use lows for support and highs for resistance.", "Store pivot index, pivot time, confirmation time and price separately; never backdate availability to the pivot bar.", "Report slope in ATR per bar; chart geometry may additionally use log-price coordinates."],
+  "validity_rules": ["Require at least two confirmed same-side pivots separated by a predeclared minimum span.", "Score additional confirmed touches using a fixed ATR tolerance.", "Do not treat two-anchor fit as a verified predictive edge."],
+  "invalidation_rules": ["A close beyond the extrapolated line by a predeclared ATR buffer marks a break.", "A later prefix that changes anchor identity or line slope is recorded as repaint/change risk."],
+  "subjectivity_level": "medium: once pivot width, log/linear scale, anchor side, lookback, steepness cap and tolerance are frozen, output is deterministic; those choices remain conventions.",
+  "parameters_to_test": ["pivot width 3 or 5", "wick high/low versus close anchors", "log versus arithmetic price", "minimum anchor separation 8 or 13 bars", "touch tolerance 0.25 or 0.5 ATR", "break buffer 0.25 or 0.5 ATR", "maximum absolute slope in ATR per bar"],
+  "sources": ["edwards-magee-2012", "lo-mamaysky-wang-2000", "wilder-1978", "nison-2001"]
+}

@@ -1,0 +1,27 @@
+{
+  "source": "docs/ta-training.md (development period 2006-10-02..2023-12, 267 symbols, round-trip costs applied); unconditional, not a signal",
+  "generatedFrom": "2026-10-01T16:03:26.060Z",
+  "rates": [
+    {
+      "id": "unconditional_forward_5",
+      "th": "ทุกวันซื้อขายในกลุ่มตัวอย่าง: ผลตอบแทน 5 วันเป็นบวก (หักค่าธรรมเนียมแล้ว)",
+      "horizon": "5 วันทำการ",
+      "sampleSize": 667409,
+      "positiveRate": 0.5035
+    },
+    {
+      "id": "unconditional_forward_10",
+      "th": "ทุกวันซื้อขายในกลุ่มตัวอย่าง: ผลตอบแทน 10 วันเป็นบวก (หักค่าธรรมเนียมแล้ว)",
+      "horizon": "10 วันทำการ",
+      "sampleSize": 667409,
+      "positiveRate": 0.5262
+    },
+    {
+      "id": "unconditional_forward_20",
+      "th": "ทุกวันซื้อขายในกลุ่มตัวอย่าง: ผลตอบแทน 20 วันเป็นบวก (หักค่าธรรมเนียมแล้ว)",
+      "horizon": "20 วันทำการ",
+      "sampleSize": 667029,
+      "positiveRate": 0.5487
+    }
+  ]
+}

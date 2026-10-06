@@ -1,0 +1,37 @@
+{
+  "id": "point-and-figure-close-only",
+  "name_en": "Close-only Point & Figure",
+  "name_th": "Point & Figure จากราคาปิดเท่านั้น",
+  "family": "transform",
+  "definition": "A named price/volume method with an explicit daily-data availability rule.",
+  "definition_th": "แนวทางราคาหรือปริมาณที่ระบุข้อจำกัดของข้อมูลรายวันไว้ชัดเจน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "function": "closeOnlyPointFigure",
+    "boxSize": "required input; gallery uses causal ATR(14)",
+    "reversalBoxes": 3,
+    "maxMaterializedBoxes": 100000,
+    "source": "daily close"
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Depends on the transformation and its explicit box size; daily intrabar ambiguity is flagged.",
+  "sources": [
+    "edwards-magee-2012"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "แปลงข้อมูลแท่งด้วยกฎและ box size ที่ระบุ แยกผลแปลงออกจาก OHLC จริง.",
+  "professional_reading_th": "ใช้ดูรูปแบบการเคลื่อนที่ที่ผ่านการกรอง แต่คงราคาตลาดเดิมไว้สำหรับการวัด.",
+  "common_mistakes_th": "อย่าใช้แท่งสังเคราะห์เป็นราคา fill หรืออ้างว่าทราบลำดับ high/low ภายในวัน.",
+  "failure_modes_th": "ข้อมูลรายวันไม่พอระบุเส้นทางในแท่งเมื่อชนหลาย box.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

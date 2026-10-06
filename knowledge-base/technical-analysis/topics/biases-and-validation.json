@@ -1,0 +1,84 @@
+{
+  "what_it_measures_th": "กำหนดวิธีควบคุม look-ahead, overfit, survivorship และการเลือกผลย้อนหลัง",
+  "interpretation_rules_th": {
+    "bullish": "ไม่มีสัญญาณซื้อขายจากหัวข้อนี้",
+    "bearish": "ถือว่าผลใช้ไม่ได้เมื่อกฎเห็นข้อมูลอนาคตหรือปรับด้วยชุดทดสอบ",
+    "neutral": "ระบุข้อจำกัดด้านสมาชิกดัชนีและช่วงข้อมูลให้ชัด"
+  },
+  "default_parameters": {
+    "chronologicalSplit": [
+      0.6,
+      0.2,
+      0.2
+    ],
+    "entry": "next bar open",
+    "overlapPerSymbol": false
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Run a no-look-ahead test and compare with buy-and-hold and seeded random entries."
+  ],
+  "common_failure_modes": [
+    "Survivorship bias from current constituents.",
+    "Data snooping across many thresholds.",
+    "Indicator multicollinearity."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range",
+    "high-vol"
+  ],
+  "timeframe_notes": "All splits are ordered by date and stored before parameter tuning.",
+  "parameters_to_test": [
+    "fixed 60/20/20 split; alternate periods are sensitivity checks, never replacements after seeing test"
+  ],
+  "sources": [
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Data-Snooping, Technical Trading Rule Performance, and the Bootstrap",
+      "publisher": "The Journal of Finance",
+      "url": "https://doi.org/10.1111/0022-1082.00163",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Simple Technical Trading Rules and the Stochastic Properties of Stock Returns",
+      "publisher": "The Journal of Finance",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1992.tb04681.x",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+      "publisher": "The Journal of Finance",
+      "url": "https://doi.org/10.1111/0022-1082.00265",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "biases-and-validation",
+  "tier": 4,
+  "name_en": "Backtest errors, biases, and rule redundancy",
+  "name_th": "อคติและข้อผิดพลาดในการทดสอบย้อนหลัง",
+  "what_it_measures": "Defines controls for look-ahead, overfitting, survivorship, transaction costs, and correlated features.",
+  "formula": "Chronological split: first 60% train, next 20% validation, final 20% test exactly once. Signal at t may use inputs <=t; entry at t+1 open. Include both-side costs and no overlap. Label a rule edge-disappeared when validation/train expectancy >0 and final-test expectancy <=0 (report magnitudes, no binary claim beyond this definition).",
+  "inputs": [
+    "timestamped bars",
+    "frozen rules",
+    "cost model",
+    "membership history if available"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "not applicable; this item is a research control"
+    ],
+    "bearish": [
+      "any rule uses future data or parameters fitted on final test"
+    ],
+    "neutral": [
+      "membership/coverage limitations are disclosed"
+    ]
+  }
+}

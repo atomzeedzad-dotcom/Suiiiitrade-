@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หน้าข่าว — Preview (nav เดิม, เนื้อหาใหม่)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  /* =====================================================================
+     ส่วนที่ 1: SIDEBAR — จำลองหน้าตา terminal-rail ของจริงในเว็บปัจจุบัน
+     (สีเข้ม, กระจกฝ้า, ไอคอนหด/ขยายตอน hover, active = ทับด้วยสีเขียวมะนาว)
+     ไม่ใช้ฟอนต์/โทนสีของหน้าข่าวใหม่เลย เพื่อให้ nav ดู "ต้นฉบับ" เหมือนเดิม
+     ===================================================================== */
+  :root {
+    --rail-bg: rgba(10,10,12,.92);
+    --rail-border: rgba(255,255,255,.08);
+    --rail-text: rgba(255,255,255,.72);
+    --rail-text-active: #a3e635;
+    --rail-active-bg: rgba(255,255,255,.08);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', sans-serif; }
+
+  .app { display: grid; grid-template-columns: 4.25rem 1fr; min-height: 100vh; }
+  .rail {
+    background: var(--rail-bg); border-right: 1px solid var(--rail-border);
+    display: flex; flex-direction: column; align-items: center; gap: 1.1rem;
+    padding: 1rem .7rem; height: 100vh; position: sticky; top: 0;
+    transition: width .3s ease, padding .3s ease, align-items .3s ease;
+    overflow: hidden; width: 4.25rem;
+  }
+  .rail:hover { width: 15rem; align-items: flex-start; padding: 1rem 1.1rem; }
+  .rail-logo { width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: #fff; color: #000; display: grid; place-items: center; font-weight: 900; flex-shrink: 0; margin-bottom: .5rem; }
+  .rail-brand { display: flex; align-items: center; gap: .7rem; width: 100%; }
+  .rail-brand-label { display: none; color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .rail:hover .rail-brand-label { display: block; }
+  .rail-nav { display: flex; flex-direction: column; gap: .3rem; width: 100%; flex: 1; }
+  .rail-item { width: 2.5rem; height: 2.5rem; border-radius: .6rem; display: flex; align-items: center; gap: .8rem; padding: 0; justify-content: center; color: var(--rail-text); text-decoration: none; white-space: nowrap; overflow: hidden; transition: all .2s ease; }
+  .rail:hover .rail-item { width: 100%; justify-content: flex-start; padding: 0 .7rem; }
+  .rail-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .rail-item.active { background: var(--rail-active-bg); color: var(--rail-text-active); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+  .rail-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .rail-item-label { display: none; font-size: 13.5px; font-weight: 500; }
+  .rail:hover .rail-item-label { display: inline; }
+  .rail-foot { width: 100%; border-top: 1px solid var(--rail-border); padding-top: .8rem; }
+
+  /* =====================================================================
+     ส่วนที่ 2: เนื้อหาหน้าข่าว — ดีไซน์ใหม่ (โทน Fastwork: ครีมเทา/กรมท่า,
+     Kanit+IBM Plex Sans Thai, การ์ดสี่เหลี่ยมมุมมน, ป้ายทรงเม็ดยา)
+     ===================================================================== */
+  .news-page {
+    --bg: #F5F5F3; --surface: #FFFFFF; --surface-2: #EFF2F5; --border: #E2E5EA;
+    --text: #14181F; --text-2: #454C57; --muted: #6B7280;
+    --up: #1B8A5A; --up-bg: #E3F5EC; --down: #C2483D; --down-bg: #FBEAE8;
+    --shadow: 0 1px 2px rgba(20,24,31,.05); --shadow-hover: 0 10px 28px rgba(20,24,31,.08);
+    background: var(--bg); color: var(--text); min-height: 100vh;
+    font-family: 'IBM Plex Sans Thai', sans-serif; font-size: 14px;
+  }
+  html[data-theme="dark"] .news-page {
+    --bg: #131922; --surface: #1B222C; --surface-2: #232B36; --border: rgba(255,255,255,.08);
+    --text: #F5F5F3; --text-2: #C7CCD3; --muted: #8B93A0;
+    --up: #4FCE94; --up-bg: rgba(79,206,148,.12); --down: #F17E72; --down-bg: rgba(241,126,114,.12);
+    --shadow: none; --shadow-hover: none;
+  }
+  .news-page .num { font-variant-numeric: tabular-nums; }
+  .news-page .display { font-family: 'Kanit', sans-serif; }
+  .news-page button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+
+  .np-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 28px 4px; }
+  .np-title-row { display: flex; align-items: center; gap: 12px; }
+  .np-icon { width: 42px; height: 42px; border-radius: 14px; background: var(--surface-2); display: grid; place-items: center; color: var(--text-2); }
+  .np-title { font-family: 'Kanit'; font-weight: 600; font-size: 21px; }
+  .np-sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .np-theme-toggle { width: 38px; height: 38px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); display: grid; place-items: center; color: var(--text-2); }
+
+  .np-content { padding: 18px 28px 48px; max-width: 1320px; }
+  .np-section { margin-bottom: 34px; }
+  .np-section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--text-2); font-weight: 600; font-size: 15px; }
+  .np-section-head svg { width: 16px; height: 16px; color: var(--up); }
+
+  /* ตลาดวันนี้ — grid การ์ดสี่เหลี่ยมมุมมน (แทนแถบเลื่อน marquee เดิม) */
+  .ticker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ticker-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); transition: box-shadow .15s, border-color .15s, transform .15s; cursor: pointer; }
+  .ticker-card:hover { box-shadow: var(--shadow-hover); border-color: var(--border); transform: translateY(-1px); }
+  .ticker-card-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ticker-logo { width: 30px; height: 30px; border-radius: 9px; background: var(--surface-2); display: grid; place-items: center; overflow: hidden; flex: none; }
+  .ticker-logo img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+  .ticker-name-area { min-width: 0; }
+  .ticker-symbol { font-family: 'Kanit'; font-weight: 600; font-size: 14px; }
+  .ticker-company { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ticker-data-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .ticker-price { font-family: 'Kanit'; font-weight: 600; font-size: 18px; }
+  .ticker-currency { color: var(--muted); font-size: 11px; margin-left: 4px; }
+  .pill { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .pill.up { color: var(--up); background: var(--up-bg); }
+  .pill.down { color: var(--down); background: var(--down-bg); }
+  .ticker-spark { height: 34px; }
+
+  @media (max-width: 980px) { .ticker-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .ticker-grid { grid-template-columns: 1fr; } }
+
+  /* ข่าวและบทวิเคราะห์ — masonry การ์ดสี่เหลี่ยมมุมมน */
+  .news-masonry { columns: 3; column-gap: 16px; }
+  @media (max-width: 1100px) { .news-masonry { columns: 2; } }
+  @media (max-width: 700px) { .news-masonry { columns: 1; } }
+  .news-card { break-inside: avoid; margin-bottom: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+  .news-card:hover { box-shadow: var(--shadow-hover); border-color: var(--border); }
+  .news-card.important { box-shadow: inset 3px 0 0 var(--up), var(--shadow); }
+  .news-pub-row { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .news-pub-logo { width: 26px; height: 26px; border-radius: 999px; display: grid; place-items: center; color: #fff; font-family: 'Kanit'; font-size: 11px; font-weight: 700; flex: none; }
+  .news-pub-name { font-size: 12.5px; font-weight: 600; color: var(--text-2); flex: 1; }
+  .follow-pill { font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); }
+  .follow-pill.following { background: var(--surface-2); }
+  .important-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--up-bg); color: var(--up); margin-bottom: 8px; }
+  .news-headline { font-family: 'Kanit'; font-weight: 600; font-size: 15.5px; line-height: 1.4; margin-bottom: 6px; }
+  .news-card.important .news-headline { font-size: 17px; }
+  .news-excerpt { color: var(--text-2); font-size: 13px; line-height: 1.6; margin-bottom: 12px; }
+  .news-meta { color: var(--muted); font-size: 11.5px; display: flex; gap: 6px; align-items: center; }
+  .news-meta span:nth-child(even) { opacity: .5; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR: คงไว้ตามต้นฉบับ ไม่เปลี่ยนดีไซน์ ============ -->
+  <aside class="rail" id="rail">
+    <div class="rail-brand">
+      <div class="rail-logo">P</div>
+      <div class="rail-brand-label">พอร์ตโฟลิโอ Pro</div>
+    </div>
+    <nav class="rail-nav">
+      <a href="#" class="rail-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="rail-item-label">หน้าแรก</span></a>
+      <a href="#" class="rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span class="rail-item-label">พอร์ต &amp; ภาพรวม</span></a>
+      <a href="#" class="rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/></svg><span class="rail-item-label">Portfolio Tracking</span></a>
+      <a href="#" class="rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="rail-item-label">ภาษีต่างประเทศ</span></a>
+      <a href="#" class="rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span class="rail-item-label">งบการเงิน</span></a>
+    </nav>
+    <div class="rail-foot">
+      <a href="#" class="rail-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8"/></svg><span class="rail-item-label">ตั้งค่า</span></a>
+    </div>
+  </aside>
+
+  <!-- ============ เนื้อหาหน้าข่าว: ดีไซน์ใหม่ ============ -->
+  <main class="news-page">
+    <div class="np-topbar">
+      <div class="np-title-row">
+        <div class="np-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+        <div><div class="np-title">หน้าหลักข่าวสารและดัชนี</div><div class="np-sub">ยินดีต้อนรับสู่แดชบอร์ดความรู้การเงินของพอร์ตโฟลิโอคุณ</div></div>
+      </div>
+      <button class="np-theme-toggle" id="themeToggle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+
+    <div class="np-content">
+      <section class="np-section">
+        <div class="np-section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg>ดัชนีและหุ้นเด่นตลาดสากลประจำวัน</div>
+        <div class="ticker-grid" id="tickerGrid"></div>
+      </section>
+
+      <section class="np-section">
+        <div class="np-section-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h5"/></svg>รายการข่าวสารและการวิเคราะห์ตลาด</div>
+        <div class="news-masonry" id="newsMasonry"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const walk = (n, start, vol) => { let v = start; return Array.from({ length: n }, () => (v += (Math.random() - .48) * vol)); };
+  const css = n => getComputedStyle(document.querySelector('.news-page')).getPropertyValue(n).trim();
+
+  const tickers = [
+    { s:'NASDAQ', n:'Nasdaq Composite Index', px:'17,850.40', cur:'PTS', chg:0.85, logo:'https://s3-symbol-logo.tradingview.com/country/US.svg' },
+    { s:'DOW JONES', n:'Dow Jones Industrial Average', px:'39,127.14', cur:'PTS', chg:-0.12, logo:'https://s3-symbol-logo.tradingview.com/country/US.svg' },
+    { s:'USD/THB', n:'USD to THB Exchange Rate', px:'36.72', cur:'THB', chg:0.15, logo:'https://s3-symbol-logo.tradingview.com/country/US.svg' },
+    { s:'NVDA', n:'NVIDIA Corporation', px:'124.50', cur:'USD', chg:2.30, logo:'https://s3-symbol-logo.tradingview.com/nvidia--big.svg' },
+    { s:'AAPL', n:'Apple Inc.', px:'214.29', cur:'USD', chg:1.05, logo:'https://s3-symbol-logo.tradingview.com/apple--big.svg' },
+    { s:'DIS', n:'The Walt Disney Company', px:'102.10', cur:'USD', chg:-1.05, logo:'https://s3-symbol-logo.tradingview.com/disney--big.svg' },
+  ];
+  const tGrid = document.getElementById('tickerGrid');
+  const sparkCharts = [];
+  tickers.forEach(t => {
+    const up = t.chg >= 0;
+    const card = el(`<div class="ticker-card">
+      <div class="ticker-card-head">
+        <div class="ticker-logo"><img src="${t.logo}" onerror="this.style.display='none'"></div>
+        <div class="ticker-name-area"><div class="ticker-symbol">${t.s}</div><div class="ticker-company">${t.n}</div></div>
+      </div>
+      <div class="ticker-data-row"><span class="ticker-price num">${t.px}<span class="ticker-currency">${t.cur}</span></span>
+        <span class="pill ${up?'up':'down'} num">${up?'▲':'▼'} ${Math.abs(t.chg).toFixed(2)}%</span></div>
+      <div class="ticker-spark"><canvas></canvas></div>
+    </div>`);
+    tGrid.appendChild(card);
+    sparkCharts.push({ canvas: card.querySelector('canvas'), data: walk(14, 100, 2.5), up });
+  });
+
+  const newsItems = [
+    { pub:'Bloomberg', important:true, title:'ธนาคารกลางสหรัฐฯ (Fed) ส่งสัญญาณคงดอกเบี้ยยาวนานขึ้นเพื่อสกัดเงินเฟ้อ', excerpt:'เจอโรม พาวเวล ประธานธนาคารกลางสหรัฐฯ (FOMC) ยืนยันว่าอัตราเงินเฟ้อยังคงส่งสัญญาณทรงตัวเหนือระดับเป้าหมาย', time:'2 ชม. ที่แล้ว', comments:47, following:true },
+    { pub:'Yahoo Finance', title:'ตลาดหุ้นเอเชียส่วนใหญ่ปรับตัวขึ้นรับแรงหนุนจากภาคเทคโนโลยี', excerpt:'ดัชนีนิกเกอิและฮั่งเส็งปิดบวก นำโดยหุ้นกลุ่มเซมิคอนดักเตอร์', time:'3 ชม. ที่แล้ว', comments:22, following:true },
+    { pub:'Financial Times', important:false, title:'นักลงทุนสถาบันเพิ่มสัดส่วนการถือครองทองคำท่ามกลางความไม่แน่นอนทางภูมิรัฐศาสตร์', excerpt:'ราคาทองคำแตะระดับสูงสุดในรอบ 3 เดือน', time:'5 ชม. ที่แล้ว', comments:31, following:false },
+    { pub:'CNBC', title:'NVIDIA เปิดตัวชิปรุ่นใหม่ คาดกระตุ้นรายได้กลุ่ม Data Center ต่อเนื่อง', excerpt:'นักวิเคราะห์ปรับเป้าราคาขึ้นหลังบริษัทเผยแผนผลิตภัณฑ์ใหม่', time:'6 ชม. ที่แล้ว', comments:58, following:true },
+    { pub:'Reuters', title:'ราคาน้ำมันดิบผันผวนหลังตัวเลขสต็อกน้ำมันสหรัฐฯ สูงกว่าคาด', excerpt:'นักวิเคราะห์จับตาการประชุม OPEC+ ในสัปดาห์หน้า', time:'8 ชม. ที่แล้ว', comments:14, following:false },
+    { pub:'ประชาชาติธุรกิจ', title:'ตลาดหุ้นไทยปิดบวกรับแรงซื้อกลุ่มพลังงานและธนาคาร', excerpt:'SET Index ปิดที่ 1,420 จุด เพิ่มขึ้น 8.5 จุด มูลค่าซื้อขายหนาแน่น', time:'10 ชม. ที่แล้ว', comments:9, following:false },
+  ];
+  const logoBg = p => ({ bloomberg:'#1e3a8a', reuters:'#ea580c', cnbc:'#2563eb', 'yahoo finance':'#7c3aed', 'financial times':'#b91c1c' }[p.toLowerCase()] || '#1B8A5A');
+  const nMasonry = document.getElementById('newsMasonry');
+  newsItems.forEach(n => nMasonry.appendChild(el(`<div class="news-card ${n.important?'important':''}">
+    <div class="news-pub-row">
+      <div class="news-pub-logo" style="background:${logoBg(n.pub)}">${n.pub[0]}</div>
+      <div class="news-pub-name">${n.pub}</div>
+      <button class="follow-pill ${n.following?'following':''}">${n.following?'Following':'Follow'}</button>
+    </div>
+    ${n.important ? '<span class="important-tag">สำคัญ</span>' : ''}
+    <h4 class="news-headline">${n.title}</h4>
+    <p class="news-excerpt">${n.excerpt}</p>
+    <div class="news-meta"><span>อ่านรายละเอียด</span><span>•</span><span>${n.time}</span><span>•</span><span>${n.comments} ความคิดเห็น</span></div>
+  </div>`)));
+
+  function buildSparklines() {
+    sparkCharts.forEach(c => {
+      if (c.chart) c.chart.destroy();
+      c.chart = new Chart(c.canvas, {
+        type: 'line',
+        data: { labels: c.data.map((_,i)=>i), datasets: [{ data: c.data, borderColor: c.up ? css('--up') : css('--down'), borderWidth: 1.6, pointRadius: 0, tension: .4 }] },
+        options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend:{display:false}, tooltip:{enabled:false} }, scales: { x:{display:false}, y:{display:false} } }
+      });
+    });
+  }
+  buildSparklines();
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    buildSparklines();
+  });
+  lucide.createIcons();
+</script>
+</body>
+</html>

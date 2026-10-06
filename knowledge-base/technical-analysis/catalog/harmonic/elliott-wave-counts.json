@@ -1,0 +1,34 @@
+{
+  "id": "elliott-wave-counts",
+  "name_en": "Elliott Wave counts",
+  "name_th": "การนับคลื่น Elliott",
+  "family": "harmonic",
+  "definition": "Manual wave counts with alternate counts and overlapping interpretations.",
+  "definition_th": "การนับคลื่นโดยผู้วิเคราะห์ซึ่งมีสมมติฐานทางเลือกและการตีความซ้อนกัน.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "status": "not_standardized",
+    "reason": "Counts are subjective and can be retrospectively relabeled."
+  },
+  "subjectivity": "subjective",
+  "data_needed": "daily",
+  "repaint_behavior": "Manual labeling can change as swing choices are revised.",
+  "sources": [
+    "carney-harmonic-origin"
+  ],
+  "implementation_status": "documented_only",
+  "implementation_reason": "Counts are subjective and can be retrospectively relabeled.",
+  "how_drawn_th": "บันทึกชื่อ รูปทรง และช่วง ratio ที่แหล่งอ้างอิงแต่ละสำนักใช้ โดยไม่รวมเป็น detector เดียว.",
+  "professional_reading_th": "แสดงข้อแตกต่างของ convention ก่อนพิจารณาตัวอย่าง.",
+  "common_mistakes_th": "อย่าปะปนชื่อและสูตรคนละสำนัก หรือเลือกชุด ratio ที่ให้ผลย้อนหลังดีที่สุด.",
+  "failure_modes_th": "ยังไม่มีนิยามหลักเดียวสำหรับชุดนี้ในเอกสารที่เปิดอ่าน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "not_applicable_documented_only",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 0
+  }
+}

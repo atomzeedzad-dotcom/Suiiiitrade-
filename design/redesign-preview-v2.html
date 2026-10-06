@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Pro — Redesign v2 (Fastwork-inspired)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #F5F5F3;
+    --surface: #FFFFFF;
+    --surface-2: #EFF2F5;
+    --border: #E2E5EA;
+    --text: #14181F;
+    --text-2: #454C57;
+    --muted: #6B7280;
+    --ink: #14181F;
+    --ink-text: #FFFFFF;
+    --up: #1B8A5A;   --up-bg: #E3F5EC;
+    --down: #C2483D; --down-bg: #FBEAE8;
+    --amber: #B4790A; --amber-bg: #FBF0DC;
+    --grad-a: #2B313B; --grad-b: #2483FF; --grad-c: #82BCFF;
+    --shadow: 0 1px 2px rgba(20,24,31,.05);
+    --shadow-hover: 0 8px 24px rgba(20,24,31,.08);
+    --noise-opacity: .025;
+  }
+  :root[data-theme="dark"] {
+    --bg: #131922;
+    --surface: #1B222C;
+    --surface-2: #232B36;
+    --border: rgba(255,255,255,.08);
+    --text: #F5F5F3;
+    --text-2: #C7CCD3;
+    --muted: #8B93A0;
+    --ink: #2483FF;
+    --ink-text: #FFFFFF;
+    --up: #4FCE94;   --up-bg: rgba(79,206,148,.12);
+    --down: #F17E72; --down-bg: rgba(241,126,114,.12);
+    --amber: #E4B555; --amber-bg: rgba(228,181,85,.12);
+    --grad-a: #E8ECF2; --grad-b: #5FA9FF; --grad-c: #B7D9FF;
+    --shadow: none; --shadow-hover: none;
+    --noise-opacity: .04;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  .display { font-family: 'Kanit', 'IBM Plex Sans Thai', sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  a { color: inherit; }
+
+  .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+  /* ============ Sidebar ============ */
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 20px 16px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 0; height: 100vh; }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--text); color: var(--bg); display: grid; place-items: center; font-weight: 700; font-family: 'Kanit'; font-size: 15px; }
+  .brand-name { font-family: 'Kanit'; font-weight: 600; font-size: 17px; }
+
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 999px; color: var(--text-2); text-decoration: none; font-weight: 500; font-size: 13.5px; }
+  .nav a:hover { background: var(--surface-2); color: var(--text); }
+  .nav a.active { background: var(--text); color: var(--bg); font-weight: 600; }
+  .nav svg { width: 17px; height: 17px; flex: none; }
+  .nav-badge { margin-left: auto; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); }
+  .nav a.active .nav-badge { background: rgba(255,255,255,.2); color: var(--bg); }
+
+  .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; }
+  .toggle-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 999px; color: var(--text-2); font-weight: 500; font-size: 13.5px; }
+  .toggle-row:hover { background: var(--surface-2); }
+  .switch { margin-left: auto; width: 34px; height: 19px; border-radius: 999px; background: var(--border); position: relative; transition: background .2s; }
+  .switch::after { content:''; position:absolute; top:2px; left:2px; width:15px; height:15px; border-radius:50%; background:#fff; transition: transform .2s; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  [data-theme="dark"] .switch { background: var(--ink); }
+  [data-theme="dark"] .switch::after { transform: translateX(15px); background:#0e131a; }
+
+  /* ============ Main ============ */
+  .topbar { display:flex; align-items:center; gap:16px; padding:16px 28px; background:var(--bg); position:sticky; top:0; z-index:5; }
+  .crumbs { color: var(--muted); font-size: 13px; }
+  .crumbs b { color: var(--text); font-weight: 600; }
+  .search { margin-left:auto; display:flex; align-items:center; gap:8px; width:300px; background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:9px 16px; color:var(--muted); }
+  .search input { border:0; outline:0; background:transparent; flex:1; font:inherit; color:var(--text); }
+  .icon-btn { width:38px; height:38px; border-radius:999px; display:grid; place-items:center; background:var(--surface); border:1px solid var(--border); position:relative; }
+  .icon-btn .dot { position:absolute; top:8px; right:9px; width:6px; height:6px; border-radius:50%; background:var(--down); }
+  .avatar { width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--ink-text); display:grid; place-items:center; font-weight:700; font-family:'Kanit'; }
+
+  .content { padding: 8px 28px 48px; display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:20px; }
+  .col { display:flex; flex-direction:column; gap:20px; min-width:0; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow); }
+  .card-pad { padding:22px 24px; }
+  .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+  .card-title { font-family:'Kanit'; font-weight:600; font-size:16px; }
+
+  /* Hero stat panel — the one bold gradient moment */
+  .hero { padding: 26px 26px 22px; position: relative; overflow: hidden; }
+  .hero::before {
+    content:''; position:absolute; inset:0; pointer-events:none; opacity: var(--noise-opacity); mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero-label { color: var(--muted); font-size: 13px; font-weight: 500; }
+  .hero-value {
+    font-family:'Kanit'; font-weight:700; font-size:44px; letter-spacing:-.01em; margin:6px 0 4px;
+    background: linear-gradient(90deg, var(--grad-a) 0%, var(--grad-a) 55%, var(--grad-c) 70%, var(--grad-b) 78%, var(--grad-c) 86%, var(--grad-a) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation: sweep 6s ease-in-out infinite;
+  }
+  @keyframes sweep { 0%,100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+  .hero-chg { display:inline-flex; align-items:center; gap:5px; font-size:13.5px; font-weight:600; }
+  .hero-stats { display:grid; grid-template-columns: repeat(4,1fr); gap:8px; margin-top:20px; padding-top:18px; border-top:1px solid var(--border); }
+  .hero-stat b { display:block; font-family:'Kanit'; font-size:19px; font-weight:600; }
+  .hero-stat span { color:var(--muted); font-size:12px; }
+
+  /* Segmented control + pill button */
+  .seg { display:inline-flex; background:var(--surface-2); border-radius:999px; padding:3px; }
+  .seg button { padding:7px 14px; border-radius:999px; color:var(--text-2); font-size:12.5px; font-weight:500; }
+  .seg button.active { background:var(--surface); color:var(--text); font-weight:600; box-shadow: var(--shadow); }
+  .btn { padding:10px 18px; border-radius:999px; font-weight:600; font-size:13.5px; display:inline-flex; align-items:center; gap:7px; }
+  .btn-ink { background:var(--ink); color:var(--ink-text); }
+  .btn-ghost { border:1px solid var(--border); background:var(--surface); }
+
+  .chart-wrap { position:relative; height:220px; margin-top:16px; }
+
+  /* Valuation models — fastwork "order list" pattern applied to DCF/PEG/EV-EBITDA */
+  .list { display:flex; flex-direction:column; }
+  .list-row { display:flex; align-items:center; gap:14px; padding:14px 2px; border-bottom:1px solid var(--border); }
+  .list-row:last-child { border-bottom:0; }
+  .list-icon { width:38px; height:38px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; flex:none; color:var(--text-2); }
+  .list-main { flex:1; min-width:0; }
+  .list-main b { display:block; font-size:14px; font-weight:600; }
+  .list-main span { color:var(--muted); font-size:12.5px; }
+  .list-end { text-align:right; }
+  .list-end b { display:block; font-family:'Kanit'; font-weight:600; font-size:15px; }
+  .pill { display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; margin-top:4px; }
+  .pill.up { color:var(--up); background:var(--up-bg); }
+  .pill.down { color:var(--down); background:var(--down-bg); }
+  .pill.amber { color:var(--amber); background:var(--amber-bg); }
+
+  .verdict-banner { display:flex; align-items:center; gap:16px; margin-top:16px; padding:16px 18px; border-radius:16px; background:var(--surface-2); }
+  .verdict-banner .big { font-family:'Kanit'; font-weight:700; font-size:20px; }
+  .verdict-banner .lab { font-size:11.5px; color:var(--muted); }
+
+  /* Holdings — same list pattern, ticker glyph instead of icon */
+  .tkr { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-family:'Kanit'; font-weight:700; font-size:11px; color:#fff; flex:none; }
+  .spark { width:74px; height:26px; }
+
+  /* Right rail */
+  .insight { display:flex; gap:12px; align-items:flex-start; }
+  .insight-ico { width:36px; height:36px; border-radius:12px; background:var(--surface-2); display:grid; place-items:center; flex:none; }
+  .insight p { color:var(--text-2); font-size:13px; margin-top:4px; line-height:1.55; }
+  .alloc-legend { display:grid; gap:9px; margin-top:14px; }
+  .alloc-legend div { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text-2); }
+  .alloc-legend i { width:9px; height:9px; border-radius:3px; }
+  .alloc-legend span { margin-left:auto; color:var(--text); font-weight:600; font-family:'Kanit'; }
+
+  @media (max-width: 1180px) { .content { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; } .sidebar { display:none; }
+    .hero-stats { grid-template-columns: repeat(2,1fr); }
+    .hero-value { font-size: 34px; }
+    .search { display:none; }
+    .content, .topbar { padding-left:16px; padding-right:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div class="brand-name">Portfolio Pro</div></div>
+    <nav class="nav">
+      <a href="#" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>วิเคราะห์หุ้น</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M12 3a9 9 0 0 1 9 9h-9z"/></svg>พอร์ตโฟลิโอ<span class="nav-badge">6</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>งบการเงิน</a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 15l8-6M9 9h.01M15 15h.01"/></svg>ภาษีต่างประเทศ</a>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="toggle-row" id="themeToggle">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        โหมดมืด <span class="switch"></span>
+      </button>
+      <a href="#" class="toggle-row" style="text-decoration:none"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8"/></svg>ตั้งค่า</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="crumbs">ตลาด / อเมริกา / เทคโนโลยี / <b>NVDA</b></div>
+      <label class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input placeholder="ค้นหาหุ้น เช่น PTT.BK"></label>
+      <button class="icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/></svg><span class="dot"></span></button>
+      <div class="avatar">B</div>
+    </header>
+
+    <div class="content">
+      <div class="col">
+
+        <!-- Hero: portfolio value, the one bold gradient element -->
+        <section class="card hero">
+          <div class="hero-label">มูลค่าพอร์ตรวม</div>
+          <div class="hero-value num">฿1,682,940</div>
+          <span class="hero-chg pill up num">▲ +14.3% ($48,392.80)</span>
+          <div class="hero-stats">
+            <div class="hero-stat"><b class="num">6</b><span>หลักทรัพย์</span></div>
+            <div class="hero-stat"><b class="num">+18.9%</b><span>ผลตอบแทนปีนี้</span></div>
+            <div class="hero-stat"><b class="num">1.34</b><span>Beta พอร์ต</span></div>
+            <div class="hero-stat"><b class="num">+3.1%</b><span>Alpha เหนือตลาด</span></div>
+          </div>
+        </section>
+
+        <!-- Price chart -->
+        <section class="card card-pad">
+          <div class="card-head">
+            <div>
+              <div class="card-title">NVDA · NVIDIA Corp</div>
+              <span class="pill up num" style="margin-top:8px">▲ $176.42 +2.10%</span>
+            </div>
+            <div class="seg" id="rangeSeg"><button>1D</button><button>5D</button><button class="active">1M</button><button>1Y</button></div>
+          </div>
+          <div class="chart-wrap"><canvas id="priceChart"></canvas></div>
+        </section>
+
+        <!-- Valuation — order-list pattern -->
+        <section class="card card-pad">
+          <div class="card-head"><div class="card-title">โมเดลประเมินมูลค่า</div><span class="pill amber">Conviction: Medium</span></div>
+          <div class="list">
+            <div class="list-row">
+              <div class="list-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+              <div class="list-main"><b>DCF Valuation</b><span>กระแสเงินสด 3 ปี · WACC 10.2%</span></div>
+              <div class="list-end"><b class="num">$168.20</b><span class="pill up">น้ำหนัก 40%</span></div>
+            </div>
+            <div class="list-row">
+              <div class="list-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+              <div class="list-main"><b>PEG Ratio</b><span>Target PEG 1.08 · Growth 42%</span></div>
+              <div class="list-end"><b class="num">$201.75</b><span class="pill up">น้ำหนัก 40%</span></div>
+            </div>
+            <div class="list-row">
+              <div class="list-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 16h5"/></svg></div>
+              <div class="list-main"><b>EV / EBITDA</b><span>ไม่มีข้อมูล EBITDA</span></div>
+              <div class="list-end"><b class="num" style="color:var(--muted)">N/A</b><span class="pill amber">น้ำหนัก 20%</span></div>
+            </div>
+          </div>
+          <div class="verdict-banner">
+            <div><div class="lab">มูลค่าที่แท้จริง (ถ่วงน้ำหนัก)</div><div class="big num">$179.84</div></div>
+            <div style="margin-left:auto; text-align:right"><div class="lab">Margin of Safety</div><div class="big num" style="color:var(--up)">1.9%</div></div>
+          </div>
+        </section>
+
+        <!-- Holdings — same list pattern -->
+        <section class="card card-pad">
+          <div class="card-head"><div class="card-title">รายการถือครอง</div><div class="seg"><button class="active">USD</button><button>THB</button></div></div>
+          <div class="list" id="holdings"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card card-pad">
+          <div class="insight">
+            <div class="insight-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M10 21h4"/></svg></div>
+            <div><b style="font-family:'Kanit'">AI Analyst Insight</b>
+              <p>พอร์ตของคุณชนะ S&amp;P 500 อยู่ +3.1% ในรอบ 1 ปี โดยมี NVDA เป็นตัวขับเคลื่อนหลัก น้ำหนักกลุ่มเทคโนโลยีสูงถึง 62% ควรพิจารณากระจายความเสี่ยงเพิ่ม</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <div class="card-head"><div class="card-title">สัดส่วนการลงทุน</div></div>
+          <div style="height:160px"><canvas id="allocChart"></canvas></div>
+          <div class="alloc-legend" id="allocLegend"></div>
+        </section>
+
+        <section class="card card-pad">
+          <div class="card-head"><div class="card-title">รายการภาษี (ล่าสุด)</div></div>
+          <div class="list" id="taxList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+  const walk = (n, start, vol) => { let v = start; return Array.from({ length: n }, () => (v += (Math.random() - .45) * vol)); };
+  const fmt = (v, cur='$') => cur + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const holdings = [
+    { s:'NVDA', c:'#76b900', n:'NVIDIA', q:120, avg:98.4, px:176.42 },
+    { s:'AAPL', c:'#333333', n:'Apple Inc.', q:40, avg:182.1, px:231.6 },
+    { s:'MSFT', c:'#00a4ef', n:'Microsoft', q:18, avg:402.5, px:438.2 },
+    { s:'PTT.BK', c:'#1e4fa3', n:'PTT PCL', q:2000, avg:36.5, px:33.75, cur:'฿' },
+  ];
+  const hEl = document.getElementById('holdings');
+  holdings.forEach(h => {
+    const pl = (h.px - h.avg) * h.q, pct = (h.px / h.avg - 1) * 100, up = pl >= 0;
+    const row = el(`<div class="list-row">
+      <div class="tkr" style="background:${h.c}">${h.s.slice(0,2)}</div>
+      <div class="list-main"><b>${h.s}</b><span>${h.n} · ${h.q.toLocaleString()} หุ้น</span></div>
+      <div class="list-end"><b class="num">${fmt(h.px, h.cur)}</b><span class="pill ${up?'up':'down'} num">${up?'▲':'▼'} ${Math.abs(pct).toFixed(1)}%</span></div>
+    </div>`);
+    hEl.appendChild(row);
+  });
+
+  const taxRows = [
+    { s:'NVDA', d:'21 ก.ย. 2569', v:'฿182,400', st:'ยังไม่โอนกลับ', kind:'amber' },
+    { s:'AAPL', d:'15 ส.ค. 2569', v:'฿94,150', st:'โอนกลับแล้ว', kind:'up' },
+    { s:'MSFT', d:'2 ก.ค. 2569', v:'฿61,200', st:'รอคำนวณภาษี', kind:'amber' },
+  ];
+  const tEl = document.getElementById('taxList');
+  taxRows.forEach(t => tEl.appendChild(el(`<div class="list-row">
+    <div class="list-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/></svg></div>
+    <div class="list-main"><b>${t.s}</b><span>${t.d}</span></div>
+    <div class="list-end"><b class="num">${t.v}</b><span class="pill ${t.kind}">${t.st}</span></div>
+  </div>`)));
+
+  const alloc = [{k:'เทคโนโลยี',v:62},{k:'พลังงาน',v:14},{k:'การเงิน',v:12},{k:'อื่นๆ',v:12}];
+  const allocColors = () => [css('--text'), css('--grad-b'), css('--up'), css('--border')];
+  let charts = [];
+  function buildCharts() {
+    charts.forEach(c=>c.destroy()); charts=[];
+    const up = css('--up'), grid = css('--border'), muted = css('--muted'), surface = css('--surface'), text = css('--text');
+    const priceData = walk(40, 160, 2.4);
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const g = ctx.createLinearGradient(0,0,0,220); g.addColorStop(0, up+'35'); g.addColorStop(1, up+'00');
+    charts.push(new Chart(ctx, { type:'line', data:{ labels:priceData.map((_,i)=>i), datasets:[{ data:priceData, borderColor:up, backgroundColor:g, fill:true, borderWidth:2.2, tension:.35, pointRadius:0 }]},
+      options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{backgroundColor:up, displayColors:false, callbacks:{label:c=>fmt(c.raw)}}},
+        scales:{ x:{display:false}, y:{position:'right', grid:{color:grid, borderDash:[4,4]}, border:{display:false}, ticks:{color:muted, font:{size:10.5}}} } } }));
+    charts.push(new Chart(document.getElementById('allocChart'), { type:'doughnut',
+      data:{ labels:alloc.map(a=>a.k), datasets:[{data:alloc.map(a=>a.v), backgroundColor:allocColors(), borderColor:surface, borderWidth:3, hoverOffset:4}]},
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{legend:{display:false}} } }));
+    const lg=document.getElementById('allocLegend'); lg.innerHTML=''; const cols=allocColors();
+    alloc.forEach((a,i)=>lg.appendChild(el(`<div><i style="background:${cols[i]}"></i>${a.k}<span class="num">${a.v}%</span></div>`)));
+  }
+
+  document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click', e=>{ if(e.target.tagName!=='BUTTON') return; [...g.children].forEach(b=>b.classList.toggle('active', b===e.target)); }));
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme_v2_preview', root.dataset.theme); } catch(_) {}
+    buildCharts();
+  });
+  buildCharts();
+</script>
+</body>
+</html>

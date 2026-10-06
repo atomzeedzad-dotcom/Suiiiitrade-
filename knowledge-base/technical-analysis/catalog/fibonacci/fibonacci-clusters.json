@@ -1,0 +1,42 @@
+{
+  "id": "fibonacci-clusters",
+  "name_en": "Fibonacci confluence clusters",
+  "name_th": "กลุ่มระดับ Fibonacci ทับซ้อน",
+  "family": "fibonacci",
+  "definition": "Calculate 0.382, 0.5, and 0.618 retracements on adjacent confirmed swing legs and group price levels within 0.25 ATR.",
+  "definition_th": "คำนวณระดับ retracement 0.382, 0.5 และ 0.618 บนช่วง swing ที่ยืนยันแล้วซึ่งติดกัน แล้วจัดกลุ่มระดับที่ห่างไม่เกิน 0.25 ATR.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "pivotWidth": 3,
+    "retracementRatios": [
+      0.382,
+      0.5,
+      0.618
+    ],
+    "toleranceAtr": 0.25,
+    "minConfluence": 2,
+    "lookback": 252
+  },
+  "subjectivity": "objective",
+  "data_needed": "daily",
+  "repaint_behavior": "Past prefix outputs do not change; selected latest pivots and projected levels update when later pivots confirm.",
+  "sources": [
+    "edwards-magee-2012",
+    "lo-mamaysky-wang-2000"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "คำนวณระดับตามอัตราส่วนที่ประกาศจากสวิงที่ยืนยันแล้ว พร้อมแสดงจุดอ้างอิง.",
+  "professional_reading_th": "ใช้แสดงการแบ่งสัดส่วนระยะทางระหว่างจุดสองจุด.",
+  "common_mistakes_th": "อย่าเลือกสวิงหลังเห็นผลราคา และอย่าอ้างว่าระดับเป็นแรงพยากรณ์.",
+  "failure_modes_th": "การเลือก swing และชุด ratio เป็น convention; ผลไม่เป็นความน่าจะเป็นที่สอบเทียบแล้ว.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}

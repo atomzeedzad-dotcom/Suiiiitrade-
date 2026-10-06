@@ -1,0 +1,63 @@
+{
+  "what_it_measures_th": "สรุปกรอบคลื่นและอัตราส่วน harmonic ซึ่งมีความกำกวมสูงและไม่เหมาะกับ auto-trade",
+  "interpretation_rules_th": {
+    "bullish": "แสดงเป็นสมมติฐานเพื่อการเรียนรู้เท่านั้น ไม่สร้างสัญญาณซื้ออัตโนมัติ",
+    "bearish": "แสดงเป็นสมมติฐานเพื่อการเรียนรู้เท่านั้น ไม่สร้างสัญญาณขายอัตโนมัติ",
+    "neutral": "สถานะเริ่มต้นคือความเป็นปรนัยต่ำและห้ามใช้เทรดอัตโนมัติ"
+  },
+  "default_parameters": {
+    "autoTrade": false,
+    "status": "low-objectivity"
+  },
+  "source_scope": "อ้างอิงแหล่งข้อมูลตามหัวข้อ Sources; ค่าตัดสินเชิงตัวเลขที่ระบุเป็น convention ของระบบและยังเป็นสมมติฐานจนกว่าจะผ่านการทดสอบ walk-forward",
+  "confirmations_needed": [
+    "Independent analyst review and fully timestamped labels before any empirical study."
+  ],
+  "common_failure_modes": [
+    "Retrospective relabeling, alternate counts, and flexible ratios create high researcher degrees of freedom."
+  ],
+  "best_market_regime": [
+    "trend",
+    "range"
+  ],
+  "timeframe_notes": "Not automatically tested by this daily OHLCV engine.",
+  "parameters_to_test": [
+    "none until objective labels and a frozen rulebook exist"
+  ],
+  "sources": [
+    {
+      "title": "What Do We Know About the Profitability of Technical Analysis?",
+      "publisher": "Journal of Economic Surveys",
+      "url": "https://doi.org/10.1111/j.1467-6419.2007.00519.x",
+      "accessed_date": "2026-10-01"
+    },
+    {
+      "title": "Foundations of Technical Analysis: Computational Algorithms, Statistical Inference, and Empirical Implementation",
+      "publisher": "The Journal of Finance",
+      "url": "https://doi.org/10.1111/0022-1082.00265",
+      "accessed_date": "2026-10-01"
+    }
+  ],
+  "id": "elliott-harmonic",
+  "tier": 3,
+  "name_en": "Elliott Wave and harmonic patterns",
+  "name_th": "Elliott Wave และ Harmonic Patterns",
+  "what_it_measures": "Documents discretionary wave and ratio-pattern frameworks while preventing them from being treated as validated automatic signals.",
+  "formula": "No single objective label is imposed. Any experimental harmonic candidate must specify pivot width, ratio bands, pattern identity, invalidation, and confirmation time before testing. Elliott counts must record alternate counts and cannot be silently chosen by later price outcome.",
+  "inputs": [
+    "confirmed pivots",
+    "predeclared ratio bands",
+    "invalidation level"
+  ],
+  "interpretation_rules": {
+    "bullish": [
+      "manual or research candidate only; no automatic bullish signal"
+    ],
+    "bearish": [
+      "manual or research candidate only; no automatic bearish signal"
+    ],
+    "neutral": [
+      "default state: low-objectivity / not auto-tradable"
+    ]
+  }
+}

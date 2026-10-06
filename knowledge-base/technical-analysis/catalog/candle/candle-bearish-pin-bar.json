@@ -1,0 +1,35 @@
+{
+  "id": "candle-bearish-pin-bar",
+  "name_en": "Bearish Pin Bar",
+  "name_th": "พินบาร์ขาลง",
+  "family": "candle",
+  "definition": "Boolean daily candle-shape rule returned by detectCandles() under its fixed OHLC ratios; reversal context is explicitly limited to the prior three closes.",
+  "definition_th": "ใช้กฎรูปร่างแท่งจาก detectCandles() ตามสัดส่วน OHLC ที่คงที่; บริบทก่อนหน้าใช้ราคาปิดย้อนหลังสามแท่งเท่านั้น.",
+  "anchor_rules": "Use only the named observations available at the as-of daily bar; store date/index for every anchor.",
+  "validity_rules": "Apply the declared parameter values without hindsight changes.",
+  "invalidation_rules": "The candidate expires when its explicit geometric boundary is crossed or its rolling window ends.",
+  "confirmation_rules": "Record the first daily bar on which every required input is observable; do not backdate confirmation.",
+  "parameters": {
+    "upperShadowMinRange": 0.6,
+    "closeInBottomFraction": 0.35
+  },
+  "subjectivity": "semi",
+  "data_needed": "daily",
+  "repaint_behavior": "Stable once the last required daily bar closes; trend context uses only prior closes.",
+  "sources": [
+    "nison-2001",
+    "stockcharts-candlestick-dictionary"
+  ],
+  "implementation_status": "implemented",
+  "how_drawn_th": "upper shadow ≥60% ของช่วง และ close อยู่ใน 35% ด้านล่างของช่วงแท่ง.",
+  "professional_reading_th": "ราคาปิดใกล้ด้านล่างหลังมี high สูงระหว่างวันตามขอบเขต OHLC.",
+  "common_mistakes_th": "อย่าอ่านเป็นแรงขายที่ยืนยันแล้ว; ตัวตรวจไม่ใช้ปริมาณหรือกรอบเวลาย่อย.",
+  "failure_modes_th": "นิยามดิจิทัลเป็นเกณฑ์ของระบบ รูปแบบสั้นมีสัญญาณรบกวนสูง และ daily bar ไม่เปิดเผยลำดับราคาในวัน.",
+  "benchmark": null,
+  "worked_example": {
+    "status": "available",
+    "path": "data/ta/catalog-gallery.json",
+    "count": 5,
+    "selection": "fixed-seed reservoir"
+  }
+}
