@@ -1,0 +1,42 @@
+{
+    "version":  "0.0.1",
+    "configurations":  [
+                           {
+                               "name":  "static-preview",
+                               "runtimeExecutable":  "python",
+                               "runtimeArgs":  [
+                                                   "-m",
+                                                   "http.server",
+                                                   "5510"
+                                               ],
+                               "port":  5510
+                           },
+                           {
+                               "name":  "tech-preview",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "design/timeframe-preview.js"
+                                               ],
+                               "port":  3909
+                           },
+                           {
+                               "name":  "api",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "server.js"
+                                               ],
+                               "env":  {
+                                           "PORT":  "3902"
+                                       },
+                               "port":  3902
+                           },
+                           {
+                               "name":  "indicators-preview",
+                               "runtimeExecutable":  "node",
+                               "runtimeArgs":  [
+                                                   "design/indicators-preview.js"
+                                               ],
+                               "port":  3910
+                           }
+                       ]
+}

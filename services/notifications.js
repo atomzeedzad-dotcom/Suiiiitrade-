@@ -17,6 +17,7 @@ const DEFAULTS = Object.freeze({
 const MAX_WATCHLIST = 100;
 const MAX_RULES = 50;
 const NEWS_LOOKBACK_MS = 12 * 3600e3;
+const STOCK_NEWS_LOOKBACK_MS = 30 * 3600e3; // the daily cron must cover the prior day if the frequent scheduler is unavailable
 const MAX_SENDS_PER_USER_RUN = 10;
 const MAX_ATTEMPTS = 4;
 const DIGEST_ITEMS = 10;
@@ -111,6 +112,14 @@ const validationError = (message) => Object.assign(new Error(message), { status:
 function normSymbol(v) {
     const s = String(v || '').trim().toUpperCase();
     return SYMBOL_RE.test(s) ? s : null;
+}
+
+function headlineNamesStock(title, symbol, companyName) {
+    const text = String(title || '').toLowerCase();
+    const ticker = String(symbol || '').split(/[.=-]/)[0].toLowerCase();
+    const name = String(companyName || '').trim().split(/[\s,._-]+/)[0].toLowerCase();
+    const mentions = (token) => token.length >= 3 && new RegExp(`(^|[^a-z0-9])${token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^a-z0-9])`, 'i').test(text);
+    return mentions(ticker) || mentions(name);
 }
 
 function validTimezone(tz) {
@@ -350,7 +359,12 @@ async function history(userId, limit = 40) {
         .eq('user_id', userId).neq('status', 'digested')
         .order('created_at', { ascending: false }).limit(Math.min(100, limit));
     if (error) throw error;
-    return (data || []).map((r) => ({ ...r, category_label: r.dedupe_key?.startsWith('event:') ? 'งบและปันผล' : (CATEGORY_LABEL[r.category] || r.category) }));
+    const rows = data || [];
+    const deliveries = rows.length ? await db().from('notification_deliveries')
+        .select('outbox_id, channel, status, sent_at, last_error').eq('user_id', userId).in('outbox_id', rows.map(r => r.id)) : { data: [] };
+    if (deliveries.error) throw deliveries.error;
+    return rows.map((r) => ({ ...r, deliveries: (deliveries.data || []).filter(d => d.outbox_id === r.id),
+        category_label: r.dedupe_key?.startsWith('event:') ? 'งบและปันผล' : (CATEGORY_LABEL[r.category] || r.category) }));
 }
 
 // ---------- sources ----------
@@ -542,7 +556,7 @@ async function collectNews(users, deadline, stats) {
     stats.symbols = list.length;
     const yf = deps.createYahooClient();
     const stories = new Map(); // title fingerprint -> story with the app symbols it is about
-    const since = Date.now() - NEWS_LOOKBACK_MS;
+    const since = Date.now() - STOCK_NEWS_LOOKBACK_MS;
     await mapLimit(list, 4, async (sym) => {
         if (Date.now() > deadline) return;
         const ySym = deps.toYahooSymbol(sym);
@@ -553,6 +567,7 @@ async function collectNews(users, deadline, stats) {
             const t = Date.parse(n.time || '');
             if (!Number.isFinite(t) || t < since) continue;
             if (!n.relatedTickers.includes(ySym)) continue; // matched by Yahoo metadata only
+            if (assessStockNews(n).kind === 'operational_result' && !headlineNamesStock(n.title, ySym, n.companyName)) continue;
             const key = sha1(normTitle(n.title));
             if (!stories.has(key)) stories.set(key, { ...n, key, time: n.time, symbols: [] });
             const st = stories.get(key);
@@ -574,6 +589,7 @@ async function collectNews(users, deadline, stats) {
         if (Date.now() > deadline) return;
         try { st.summary = await deps.marketNews.articleDetail(st.link, { minChars: 300, maxChars: 900, factor: 1.8 }); } catch (_) { st.summary = null; }
     });
+    stats.news_material = [...stories.values()].filter((st) => assessStockNews({ title: st.title, summary: st.summary }).important).length;
 
     const rows = [];
     for (const u of wantNews) {
@@ -597,6 +613,7 @@ async function collectNews(users, deadline, stats) {
             });
         }
     }
+    stats.news_rows = rows.length;
     return rows;
 }
 
@@ -918,17 +935,84 @@ async function deliverLineRows(rows, u, stats) {
     if (!u.lineLink) return;
     const day = localParts(u.settings.timezone).day;
     const { data: recentlySent, error } = await db().from('notification_deliveries')
-        .select('sent_at').eq('user_id', u.settings.user_id).eq('channel', 'line').eq('status', 'sent')
+        .select('sent_at, attempts').eq('user_id', u.settings.user_id).eq('channel', 'line').eq('status', 'sent')
         .gte('sent_at', new Date(Date.now() - 36 * 3600e3).toISOString());
     if (error) throw error;
-    let sentToday = (recentlySent || []).filter((r) => r.sent_at && localParts(u.settings.timezone, new Date(r.sent_at)).day === day).length;
-    for (const row of rows.filter((r) => r.status !== 'digest').slice(0, MAX_SENDS_PER_USER_RUN)) {
+    // attempts=0 marks a component delivered inside a digest, not an additional push.
+    let sentToday = (recentlySent || []).filter((r) => r.attempts > 0 && r.sent_at && localParts(u.settings.timezone, new Date(r.sent_at)).day === day).length;
+    // A Messenger success must not hide a LINE retry. Channel state is authoritative here.
+    const { data: retries, error: retryError } = await db().from('notification_deliveries')
+        .select('outbox_id').eq('user_id', u.settings.user_id).eq('channel', 'line').in('status', ['queued', 'retry']).limit(200);
+    if (retryError) throw retryError;
+    let retryRows = [];
+    if (retries?.length) {
+        const result = await db().from('notification_outbox').select('*').eq('user_id', u.settings.user_id)
+            .in('id', retries.map(r => r.outbox_id)).in('status', ['sent', 'digested'])
+            .gte('expires_at', new Date().toISOString());
+        if (result.error) throw result.error;
+        const found = result.data || [];
+        retryRows = await dropStaleSymbolRows(db(), u.settings.user_id, found, new Date().toISOString(), false);
+        const retained = new Set(retryRows.map(r => r.id));
+        const removed = found.filter(r => !retained.has(r.id));
+        if (removed.length) {
+            const stopped = await db().from('notification_deliveries').update({ status: 'failed', last_error: 'symbol_removed', updated_at: new Date().toISOString() })
+                .eq('user_id', u.settings.user_id).eq('channel', 'line').in('outbox_id', removed.map(r => r.id));
+            if (stopped.error) throw stopped.error;
+        }
+    }
+    const all = [...new Map([...rows, ...retryRows].map(r => [r.id, r])).values()];
+    const candidates = [...rankAlertRows(all.filter(r => r.category !== 'digest')), ...all.filter(r => r.category === 'digest')];
+    const states = candidates.length ? await db().from('notification_deliveries').select('outbox_id, status')
+        .eq('user_id', u.settings.user_id).eq('channel', 'line').in('outbox_id', candidates.map(r => r.id)) : { data: [] };
+    if (states.error) throw states.error;
+    const completed = new Set((states.data || []).filter(r => ['sent', 'failed', 'sending'].includes(r.status)).map(r => r.outbox_id));
+    const delivered = new Set((states.data || []).filter(r => r.status === 'sent').map(r => r.outbox_id));
+    let attempts = 0;
+    for (const row of candidates.filter((r) => r.status !== 'digest' && !completed.has(r.id))) {
+        if (attempts >= MAX_SENDS_PER_USER_RUN) break;
         if (sentToday >= u.settings.daily_max) {
             stats.lineSuppressed = (stats.lineSuppressed || 0) + 1;
             break;
         }
-        if (await deliverLineOne(row, u, stats) === 'sent') sentToday += 1;
+        const result = await deliverLineOne(row, u, stats);
+        if (result !== 'skip') attempts += 1;
+        if (result === 'sent') { sentToday += 1; delivered.add(row.id); }
     }
+    return delivered;
+}
+
+async function prepareDailyDigest(rows, u, day, minutes, channel = 'messenger') {
+    let items = rows.filter(r => r.status === 'digest' && !isStockNews(r))
+        .sort((a, b) => CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category]).slice(0, 50);
+    if (!items.length || minutes < u.settings.digest_hour * 60) return null;
+    if (channel === 'line') {
+        const sent = await db().from('notification_deliveries').select('outbox_id').eq('user_id', u.settings.user_id)
+            .eq('channel', 'line').eq('status', 'sent').in('outbox_id', items.map(r => r.id));
+        if (sent.error) throw sent.error;
+        const sentIds = new Set((sent.data || []).map(r => r.outbox_id));
+        items = items.filter(r => !sentIds.has(r.id));
+        if (!items.length) return null;
+    }
+    const shown = items.slice(0, DIGEST_ITEMS);
+    const lines = shown.map((r, i) => `${i + 1}. [${CATEGORY_LABEL[r.category]}] ${r.title}`);
+    const more = items.length > shown.length ? `\nและอีก ${items.length - shown.length} รายการ ดูในเว็บ Portfolio Pro` : '';
+    const body = `[สรุปรวมประจำวัน ${day}] ${items.length} รายการ\n${lines.join('\n')}${more}`.slice(0, 2000);
+    const key = channel === 'line' ? `digest:line:${day}` : `digest:${day}`, client = db();
+    const { data, error } = await client.from('notification_outbox').upsert({
+        user_id: u.settings.user_id, category: 'digest', dedupe_key: key, title: `สรุปรวม ${items.length} รายการ`, body,
+        status: 'queued', expires_at: new Date(Date.now() + 12 * 3600e3).toISOString()
+    }, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id, attempts, body, category, status, title');
+    if (error) throw error;
+    let digest = data?.[0];
+    if (!digest) {
+        const result = await client.from('notification_outbox').select('id, attempts, body, category, status, title')
+            .eq('user_id', u.settings.user_id).eq('dedupe_key', key).maybeSingle();
+        if (result.error) throw result.error;
+        digest = result.data;
+    }
+    // An existing daily digest has a frozen body. Only those displayed items were delivered.
+    const included = new Set(String(digest?.body || '').split('\n').map(line => line.replace(/^\d+\. /, '')));
+    return digest ? { row: digest, items: channel === 'line' ? items.filter(r => included.has(`[${CATEGORY_LABEL[r.category]}] ${r.title}`)) : items } : null;
 }
 
 async function deliverOne(row, u, localDay, stats) {
@@ -967,7 +1051,7 @@ async function deliverOne(row, u, localDay, stats) {
 
 // A queued/held alert is written when the job runs but may be sent hours later. If the stock has been
 // unwatched, its price rule deleted, or the position sold since, the alert is dropped instead of sent.
-async function dropStaleSymbolRows(client, userId, rows, nowIso) {
+async function dropStaleSymbolRows(client, userId, rows, nowIso, persist = true) {
     if (!rows.some((r) => r.symbols?.length && ['price', 'watch_news', 'holding_news', 'system'].includes(r.category))) return rows;
     const [{ data: wl, error: wlError }, { data: rules, error: ruleError }, held] = await Promise.all([
         client.from('notification_watchlist').select('symbol').eq('user_id', userId),
@@ -988,7 +1072,7 @@ async function dropStaleSymbolRows(client, userId, rows, nowIso) {
     };
     const dead = rows.filter(stale);
     if (!dead.length) return rows;
-    await client.from('notification_outbox').update({ status: 'suppressed', reason: 'symbol_removed', updated_at: nowIso })
+    if (persist) await client.from('notification_outbox').update({ status: 'suppressed', reason: 'symbol_removed', updated_at: nowIso })
         .in('id', dead.map((r) => r.id)).eq('user_id', userId);
     const gone = new Set(dead.map((r) => r.id));
     return rows.filter((r) => !gone.has(r.id));
@@ -1014,7 +1098,7 @@ async function deliverForUser(u, stats) {
             .order('created_at', { ascending: false }).limit(200),
         client.from('notification_outbox').select('title, body, symbols, sent_at')
             .eq('user_id', s.user_id).eq('status', 'sent').in('category', ['watch_news', 'holding_news'])
-            .gte('sent_at', new Date(Date.now() - Math.max(NEWS_LOOKBACK_MS, s.news_cooldown_min * 60e3)).toISOString())
+            .gte('sent_at', new Date(Date.now() - Math.max(STOCK_NEWS_LOOKBACK_MS, s.news_cooldown_min * 60e3)).toISOString())
             .order('sent_at', { ascending: false }).limit(200)
     ]);
     if (error) throw error;
@@ -1029,7 +1113,7 @@ async function deliverForUser(u, stats) {
         const removed = new Set(routine.map((row) => row.id));
         rows = rows.filter((row) => !removed.has(row.id));
     }
-    const recentlySentNews = (sentNews || []).filter((row) => Date.parse(row.sent_at) >= Date.now() - NEWS_LOOKBACK_MS);
+    const recentlySentNews = (sentNews || []).filter((row) => Date.parse(row.sent_at) >= Date.now() - STOCK_NEWS_LOOKBACK_MS);
     const deduped = dedupeStockAlertRows(rankAlertRows(rows), recentlySentNews);
     if (deduped.duplicates.length) {
         const { error: duplicateError } = await client.from('notification_outbox')
@@ -1049,7 +1133,16 @@ async function deliverForUser(u, stats) {
 
     // LINE has no Messenger 24-hour conversation window. It receives the same
     // immediate candidates, while its own delivery state stays separate.
-    await deliverLineRows(rows, u, stats);
+    const digest = u.link ? await prepareDailyDigest(rows, u, day, minutes) : null;
+    const lineDigest = u.lineLink ? await prepareDailyDigest(rows, u, day, minutes, 'line') : null;
+    const lineDelivered = await deliverLineRows([...rows.filter(r => r.category !== 'digest'), ...(lineDigest ? [lineDigest.row] : [])], u, stats);
+    if (lineDigest && lineDelivered?.has(lineDigest.row.id) && lineDigest.items.length) {
+        const marked = await client.from('notification_deliveries').upsert(lineDigest.items.map(r => ({
+            outbox_id: r.id, user_id: s.user_id, channel: 'line', status: 'sent', attempts: 0,
+            sent_at: new Date().toISOString(), updated_at: new Date().toISOString(), last_error: null
+        })), { onConflict: 'outbox_id,channel' });
+        if (marked.error) throw marked.error;
+    }
     if (u.link && !deps.windowOpen(u.link.last_inbound_at)) {
         const ids = rows.filter((r) => r.status === 'queued').map((r) => r.id);
         if (ids.length) await client.from('notification_outbox').update({ status: 'held', reason: 'window_closed', updated_at: nowIso }).in('id', ids).eq('user_id', s.user_id);
@@ -1064,7 +1157,7 @@ async function deliverForUser(u, stats) {
         ? (sentNews || []).filter((r) => r.sent_at >= since).flatMap((r) => r.symbols || []) : []);
 
     let sends = 0;
-    const instant = rows.filter((r) => r.status !== 'digest' || isStockNews(r));
+    const instant = rows.filter((r) => r.category !== 'digest' && (r.status !== 'digest' || isStockNews(r)));
     for (const r of instant) {
         if (sends >= MAX_SENDS_PER_USER_RUN) break;
         const isNews = r.category === 'watch_news' || r.category === 'holding_news';
@@ -1078,35 +1171,16 @@ async function deliverForUser(u, stats) {
     }
 
     // digest: one message per local day at or after the chosen hour
-    const digestRows = rows.filter((r) => r.status === 'digest' && !isStockNews(r));
-    if (digestRows.length && minutes >= s.digest_hour * 60) {
-        const items = digestRows.sort((a, b) => CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category]).slice(0, 50);
-        const shown = items.slice(0, DIGEST_ITEMS);
-        const lines = shown.map((r, i) => `${i + 1}. [${CATEGORY_LABEL[r.category]}] ${r.title}`);
-        const more = items.length > shown.length ? `\nและอีก ${items.length - shown.length} รายการ ดูในเว็บ Portfolio Pro` : '';
-        const body = `[สรุปรวมประจำวัน ${day}] ${items.length} รายการ\n${lines.join('\n')}${more}`.slice(0, 2000);
-        const key = `digest:${day}`;
-        const { data: ins, error: insError } = await client.from('notification_outbox').upsert({
-            user_id: s.user_id, category: 'digest', dedupe_key: key, title: `สรุปรวม ${items.length} รายการ`, body,
-            status: 'queued', expires_at: new Date(Date.now() + 12 * 3600e3).toISOString()
-        }, { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id, attempts, body, category');
-        if (insError) throw insError;
-        let digest = ins && ins[0];
-        if (!digest) {
-            const { data: existing } = await client.from('notification_outbox').select('id, attempts, body, category, status')
-                .eq('user_id', s.user_id).eq('dedupe_key', key).maybeSingle();
-            digest = existing && ['queued', 'held'].includes(existing.status) ? existing : null;
-        }
-        if (digest) {
-            const out = await deliverOne(digest, u, day, stats);
+    if (digest && ['queued', 'held'].includes(digest.row.status)) {
+            const items = digest.items;
+            const out = await deliverOne(digest.row, u, day, stats);
             if (out === 'sent') {
-                await client.from('notification_outbox').update({ status: 'digested', digest_id: digest.id, updated_at: new Date().toISOString() })
+                await client.from('notification_outbox').update({ status: 'digested', digest_id: digest.row.id, updated_at: new Date().toISOString() })
                     .in('id', items.map((r) => r.id)).eq('user_id', s.user_id);
             } else if (out === 'limit') {
                 await client.from('notification_outbox').update({ status: 'suppressed', reason: 'daily_limit', updated_at: new Date().toISOString() })
                     .in('id', items.map((r) => r.id)).eq('user_id', s.user_id);
             }
-        }
     }
 
     // One reminder before the 24h window closes (sent inside the window, so it is allowed).

@@ -303,19 +303,21 @@ const tickerNewsCache = new Map();
 async function tickerNews(yf, symbol) {
     const hit = tickerNewsCache.get(symbol);
     if (hit && Date.now() - hit.t < FEED_TTL) return hit.v;
-    const r = await yf.search(symbol, { newsCount: 12, quotesCount: 1 });
+    const r = await yf.search(symbol, { newsCount: 50, quotesCount: 1 });
     const expected = String(symbol).toUpperCase();
+    const quote = (r && r.quotes ? r.quotes : []).find((item) => String(item.symbol).toUpperCase() === expected);
+    const companyName = String(quote?.longname || quote?.shortname || '').trim();
     const matched = (r && r.news ? r.news : []).filter((n) =>
         Array.isArray(n.relatedTickers) && n.relatedTickers.some((ticker) => String(ticker).toUpperCase() === expected));
     let sourceNews = matched;
-    if (!sourceNews.length) {
-        const quote = (r && r.quotes ? r.quotes : []).find((item) => String(item.symbol).toUpperCase() === expected);
-        const companyName = String(quote?.longname || quote?.shortname || '').trim();
+    if (matched.length < 3 || !matched.some((n) => Date.parse(n.providerPublishTime || '') >= Date.now() - 30 * 3600e3)) {
         if (companyName && companyName.toUpperCase() !== expected) {
             try {
-                const fallback = await yf.search(companyName, { newsCount: 12, quotesCount: 0 });
-                sourceNews = (fallback && fallback.news ? fallback.news : []).filter((n) =>
+                const fallback = await yf.search(companyName, { newsCount: 50, quotesCount: 0 });
+                const additional = (fallback && fallback.news ? fallback.news : []).filter((n) =>
                     Array.isArray(n.relatedTickers) && n.relatedTickers.some((ticker) => String(ticker).toUpperCase() === expected));
+                const seen = new Set(matched.map((n) => n.uuid || n.link));
+                sourceNews = [...matched, ...additional.filter((n) => !seen.has(n.uuid || n.link))];
             } catch (_) { /* keep the empty symbol result */ }
         }
     }
@@ -326,6 +328,7 @@ async function tickerNews(yf, symbol) {
             title: String(n.title).trim(),
             link: n.link,
             publisher: n.publisher || 'Yahoo Finance',
+            companyName,
             time: n.providerPublishTime ? new Date(n.providerPublishTime).toISOString() : null,
             relatedTickers: Array.isArray(n.relatedTickers) ? n.relatedTickers.map((t) => String(t).toUpperCase()) : []
         }));

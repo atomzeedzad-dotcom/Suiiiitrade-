@@ -1,0 +1,330 @@
+[
+  {
+    "id": "T1",
+    "title": "Make the first git commit (worktrees + real diffs need history)",
+    "owner": "claude",
+    "area": "",
+    "status": "todo",
+    "created": "2026-09-24T16:19:46.272Z"
+  },
+  {
+    "id": "T2",
+    "title": "Unit tests for services/keyPool.js and services/statements.js (tests/)",
+    "owner": "codex",
+    "area": "",
+    "status": "todo",
+    "created": "2026-09-24T16:19:46.387Z"
+  },
+  {
+    "id": "T3",
+    "title": "Persist watchlist + price alerts in Supabase, send email via Cron",
+    "owner": "claude",
+    "area": "backend",
+    "status": "todo",
+    "created": "2026-09-24T16:19:46.502Z"
+  },
+  {
+    "id": "T4",
+    "title": "Frontend for saved alerts (bell list in the side rail)",
+    "owner": "codex",
+    "area": "dashboard.html#home",
+    "status": "todo",
+    "created": "2026-09-24T16:19:46.616Z"
+  },
+  {
+    "id": "T5",
+    "title": "Revoke leaked keys (Groq/OpenRouter/Finnhub old) - user action",
+    "owner": "",
+    "area": "",
+    "status": "todo",
+    "created": "2026-09-24T16:19:46.730Z"
+  },
+  {
+    "id": "T6",
+    "title": "Foreign tax page removed (UI + /api/tax); old code in design/removed-tax/",
+    "owner": "",
+    "area": "",
+    "status": "todo",
+    "created": "2026-09-25T06:52:08.884Z"
+  },
+  {
+    "id": "T7",
+    "title": "Extend historical quarterly and annual statements accuracy and coverage",
+    "owner": "codex",
+    "area": "",
+    "status": "done",
+    "created": "2026-09-28T13:08:39.907Z",
+    "note": "Official TSM statements through FY2025; parent-attributable earnings; verified quarter/year reconciliations",
+    "finished": "2026-09-28T14:34:26.690Z"
+  },
+  {
+    "id": "T8",
+    "title": "Improve trade-line lifecycle, primary chart selection and solid rendering",
+    "owner": "codex",
+    "area": "technical",
+    "status": "done",
+    "created": "2026-10-02T12:54:54.113Z",
+    "note": "Completed solid trade-line rendering, one primary structure, optional gray history, persistent breaches, confirmed channels and log price axis. Tests 263/263; cached daily/weekly sweep 540/540. No deploy.",
+    "finished": "2026-10-02T13:24:32.168Z"
+  },
+  {
+    "id": "T9",
+    "title": "Detailed timeframe controls and real-bar custom intervals",
+    "owner": "codex",
+    "area": "technical",
+    "status": "done",
+    "created": "2026-10-02T13:49:12.406Z",
+    "note": "Completed locally: fine/custom intervals from real Yahoo bars, explicit interval/history, zoom retention and controls, exchange-session fix, independent review sign-off, syntax/UI checks, freeze-v7 verified, graph updated. ResizeObserver expansion warning documented. No deploy.",
+    "finished": "2026-10-02T14:06:52.489Z"
+  },
+  {
+    "id": "T10",
+    "title": "Calendar timeframe extension and deploy",
+    "owner": "codex",
+    "area": "technical",
+    "status": "done",
+    "created": "2026-10-02T14:11:06.821Z",
+    "note": "Calendar preset/custom units done and deployed. Independent review approved; real Yahoo OHLCV, syntax/browser/mobile verified. Production READY dpl_fFKSoToMVQqeW8Lhrr3GNMLqxgow; dashboard byte-equal and calendar/intraday APIs HTTP200 available. freeze-v8 verified, graph refreshed.",
+    "finished": "2026-10-02T14:18:42.810Z"
+  },
+  {
+    "id": "T11",
+    "title": "Dynamic chart purpose modes and deploy",
+    "owner": "codex",
+    "area": "technical",
+    "status": "done",
+    "created": "2026-10-02T14:54:35.094Z",
+    "note": "Three dynamic purpose modes deployed READY dpl_HGVRcpZ2fPSmjWeGBpA7EtVMT73N. Real-data UI switches/manual override/reload/symbol/mobile/dark/zoom verified; independent review approved. Production dashboard byte-equal and all three preset APIs HTTP200 available; freeze-v8 unchanged verified, graph refreshed.",
+    "finished": "2026-10-02T15:05:05.342Z"
+  },
+  {
+    "id": "T12",
+    "title": "Technical trendline correctness audit and fixes",
+    "owner": "codex",
+    "area": "technical",
+    "status": "done",
+    "created": "2026-10-03T05:48:05.365Z",
+    "note": "Trendline construction corrected: evaluate all confirmed pivot pairs before selection; actual touch recount and tentative2point/confirmed3point status; direction/pivot/construction validation incl ATR warmup; closed-bar lifecycle and plans; UI explanation. 34 tests pass, live Yahoo4cases and UI verified. Independent review approved after P2 ATR fix. Freeze-v9 verified, original models/formulas unchanged. Graph updated. No deploy in this scope.",
+    "finished": "2026-10-03T06:08:09.687Z"
+  },
+  {
+    "id": "T13",
+    "title": "Evaluate SPY regime feature on existing US daily development folds",
+    "owner": "codex",
+    "area": "ta-data",
+    "status": "done",
+    "created": "2026-10-04T06:37:56.521Z",
+    "note": "Completed SPY regime experiment; it did not improve the candidate sufficiently and remains exploratory.",
+    "finished": "2026-10-04T07:07:19.451Z"
+  },
+  {
+    "id": "T14",
+    "title": "Evaluate three-state volatility-scaled daily direction target on pre-2024 US development folds",
+    "owner": "codex",
+    "area": "ta-model",
+    "status": "done",
+    "created": "2026-10-04T07:07:19.549Z",
+    "note": "Completed and reran unweighted and class-weighted three-state diagnostics; no horizon met the forecast-support gate.",
+    "finished": "2026-10-04T07:40:30.269Z"
+  },
+  {
+    "id": "T15",
+    "title": "Connect a rights-cleared free US daily data source after a user-owned account key is available",
+    "owner": "codex",
+    "area": "ta-data",
+    "status": "todo",
+    "created": "2026-10-04T07:40:30.363Z"
+  },
+  {
+    "id": "T16",
+    "title": "Build short-term US equity technical forecast pipeline with data/rights gates",
+    "owner": "codex",
+    "area": "ta-forecast",
+    "status": "doing",
+    "created": "2026-10-04T10:12:25.348Z"
+  },
+  {
+    "id": "T17",
+    "title": "STF01 Freeze protocol, trial ledger and complete source hashes",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.059Z",
+    "note": "Frozen protocol v1 and trial ledger; hashed 126 source files/4,247,410,518 bytes; all 86 supplied manifest hashes matched; recorded previously evaluated May12-Oct2 holdout. node --check and 4 focused tests pass.",
+    "finished": "2026-10-05T04:52:47.396Z"
+  },
+  {
+    "id": "T18",
+    "title": "STF02 Audit intraday bars, sessions, split scale and causal timestamps",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.142Z",
+    "note": "STF02 complete: 70-equity/13.67M-bar QC and cutoff audit; actual per-symbol coverage plus 11-year and prior-SPY-regime coverage; 200 raw quote-to-adjusted-bar comparisons; explicit Yahoo-runtime/Alpaca-research mismatch blocks shadow. dataset-audit-v3.json, 7 focused tests pass, node --check and collab check pass. Quote prices remain unjoined and model stays disabled.",
+    "finished": "2026-10-05T05:30:28.477Z"
+  },
+  {
+    "id": "T19",
+    "title": "STF03 Build nested chronological folds and purge boundaries",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.221Z",
+    "note": "STF03 split schedule complete: six prior-review outer windows hash-checked; shared exchange-session boundaries; chronological 60/20/10/10 session blocks; strict label-end, feature-time, same-session and contiguous-bar eligibility helper; 3 focused tests, node --check, graphify update, audit invariants and collab check passed. Actual event rows await STF06.",
+    "finished": "2026-10-05T05:39:17.161Z"
+  },
+  {
+    "id": "T20",
+    "title": "STF04 Define execution costs and quote coverage limitations",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.300Z",
+    "note": "STF04 complete: 0/5/10 bps all-in scenarios with once-only netR arithmetic; no-fill zero outcome; costRiskRatio; aggregate-only 100-event/200-quote sample, with unknown spread/fee/slippage components and short execution disabled. Quote hashes/output invariants, 4 tests, graphify and collab checks pass.",
+    "finished": "2026-10-05T05:46:39.893Z"
+  },
+  {
+    "id": "T21",
+    "title": "STF05 Implement causal breakout-retest, pullback and rejection contracts",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.380Z",
+    "note": "T21 complete: frozen causal setup contracts; 24 tests and review pass; hashes verified; graph updated; no train/deploy",
+    "finished": "2026-10-05T06:55:56.635Z"
+  },
+  {
+    "id": "T22",
+    "title": "STF06 Build cost-aware setup outcomes and reproducible event dataset",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.459Z",
+    "finished": "2026-10-05T08:30:37.829Z"
+  },
+  {
+    "id": "T23",
+    "title": "STF07 Add confirmed pattern lifecycle and technical feature packs",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.538Z",
+    "finished": "2026-10-05T09:17:38.294Z"
+  },
+  {
+    "id": "T24",
+    "title": "STF08 Unify offline/runtime feature builder and export causal audit",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.617Z",
+    "note": "T24 complete: shared feature builder, causal guards, bounded 3-symbol/384-value parity audit with zero mismatches; focused tests 33/33; graph refreshed. T22 shards unchanged, no model training or app forecast.",
+    "finished": "2026-10-05T10:14:40.099Z"
+  },
+  {
+    "id": "T25",
+    "title": "STF09 Audit learner regularization, convergence and memory budget",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T04:26:23.707Z",
+    "note": "T25 complete: fit-only logistic objective and convergence diagnostics, no-class-weight stump baseline with tune early stop, verified chronological 200k/20k benchmark, throughput/RSS/explicit F3 projection; no weights retained. T26 gate added because current T22 event rows lack F0-F3.",
+    "finished": "2026-10-05T10:53:33.998Z"
+  },
+  {
+    "id": "T26",
+    "title": "STF10 Run bounded 12-configuration training with OOS prediction logs",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "doing",
+    "created": "2026-10-05T04:26:23.782Z"
+  },
+  {
+    "id": "T27",
+    "title": "STF11 Fit chronological calibration and select net-EV trade policy",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "todo",
+    "created": "2026-10-05T04:26:23.859Z"
+  },
+  {
+    "id": "T28",
+    "title": "STF12 Evaluate paired uncertainty, regimes, costs and promotion gates",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "todo",
+    "created": "2026-10-05T04:26:23.936Z"
+  },
+  {
+    "id": "T29",
+    "title": "STF13 Export frozen research artifact and verified server loader",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "todo",
+    "created": "2026-10-05T04:26:24.013Z"
+  },
+  {
+    "id": "T30",
+    "title": "STF14 Record prospective shadow decisions and mature outcomes",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "todo",
+    "created": "2026-10-05T04:26:24.090Z"
+  },
+  {
+    "id": "T31",
+    "title": "STF15 Connect short-term forecast status and conditional chart levels",
+    "owner": "claude",
+    "area": "short-term-model",
+    "status": "todo",
+    "created": "2026-10-05T04:26:24.172Z"
+  },
+  {
+    "id": "T32",
+    "title": "STF16 Review release gates, monitor drift and define retraining triggers",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "doing",
+    "created": "2026-10-05T04:26:24.253Z"
+  },
+  {
+    "id": "T33",
+    "title": "STF01-R1 Reconcile all prior forecast experiment reports into the append-only trial ledger",
+    "owner": "codex",
+    "area": "model",
+    "status": "done",
+    "created": "2026-10-05T05:05:50.341Z",
+    "note": "Reconciled all 21 prior forecast report files into the ledger: 16 report entries appended with SHA-256, five legacy entries protected with append-only integrity hashes. Dry run verified zero missing entries and rerun idempotency; no training results changed.",
+    "finished": "2026-10-05T05:24:58.559Z"
+  },
+  {
+    "id": "T34",
+    "title": "STF01-R2 Add immutable per-run output directory helper",
+    "owner": "codex",
+    "area": "model",
+    "status": "done",
+    "created": "2026-10-05T05:24:58.768Z",
+    "note": "Added immutable run-artifact helpers tied to protocol SHA-256. Tests confirm unique run IDs, path traversal rejection, and write-once artifacts; downstream STF10 must use this helper for checkpoints and OOS logs.",
+    "finished": "2026-10-05T05:28:19.728Z"
+  },
+  {
+    "id": "T35",
+    "title": "STF08-R1 Materialize immutable causal F0-F3 feature sidecar and full event join audit",
+    "owner": "codex",
+    "area": "short-term-model",
+    "status": "done",
+    "created": "2026-10-05T11:23:59.035Z",
+    "note": "Feature sidecar complete: 4,623,568 rows, 176,316 shards; parity exact, 40 technical + 128 features, no raw bars/outcomes/weights.",
+    "finished": "2026-10-05T14:45:22.629Z"
+  },
+  {
+    "id": "T36",
+    "title": "T36 STF08-R2 freeze learner preprocessing and refit contracts",
+    "owner": "codex",
+    "area": "model-improvement",
+    "status": "done",
+    "created": "2026-10-05T11:48:11.599Z",
+    "note": "protocol-v2 and learner contracts implemented; 12/12 focused and 17/17 existing tests pass; no data build or training",
+    "finished": "2026-10-05T12:09:22.340Z"
+  }
+]

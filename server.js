@@ -1498,6 +1498,95 @@ app.get('/api/article', readerLimiter, async (req, res) => {
     }
 });
 
+// --- Institutional / superinvestor holdings (SEC 13F + Yahoo ownership) ---
+const institutional = require('./services/institutional');
+institutional.configure({
+    cacheGet: async (key) => {
+        const { data, error } = await supabase.from('yahoo_cache').select('data, updated_at').eq('symbol', key).maybeSingle();
+        if (error) throw error;
+        return data;
+    },
+    cacheGetMany: async (keys) => {
+        const { data, error } = await supabase.from('yahoo_cache').select('symbol, data, updated_at').in('symbol', keys);
+        if (error) throw error;
+        return data || [];
+    },
+    cacheSet: async (key, data) => {
+        const { error } = await supabase.from('yahoo_cache').upsert({ symbol: key, data, updated_at: new Date().toISOString() });
+        if (error) console.error('[Institutions Cache] Write Error:', error.message);
+    },
+    createYahooClient,
+    toYahooSymbol
+});
+function institutionsError(res, e, what) {
+    if (!e.status) console.error(`Institutions ${what} error:`, e.message);
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(e.status && e.status < 500 ? e.status : 502).json({ error: e.status && e.status < 500 ? e.message : 'ดึงข้อมูลผู้ถือหุ้นสถาบันไม่สำเร็จ ลองใหม่อีกครั้ง' });
+}
+// Public 13F/ownership data: the CDN keeps it 15 minutes and may serve a stale copy for a day while it refreshes,
+// so almost every visit is answered from the edge. The header is set only on success so errors are never cached.
+const INSTITUTIONS_CACHE = 'public, max-age=300, s-maxage=900, stale-while-revalidate=86400';
+app.get('/api/institutions', async (req, res) => {
+    try {
+        const o = await institutional.getOverview();
+        // Cards still loading on a cold cache: let the browser ask again instead of caching a partial page.
+        res.setHeader('Cache-Control', o.pending ? 'no-store' : INSTITUTIONS_CACHE);
+        res.json(o);
+    }
+    catch (e) { institutionsError(res, e, 'overview'); }
+});
+app.get('/api/institutions/stock', requireSymbol(), async (req, res) => {
+    try { const s = await institutional.getStockOwnership(req.query.symbol); res.setHeader('Cache-Control', INSTITUTIONS_CACHE); res.json(s); }
+    catch (e) { institutionsError(res, e, 'stock'); }
+});
+app.get('/api/institutions/investor/:id', async (req, res) => {
+    if (!/^[a-z0-9]{2,20}$/.test(req.params.id)) return res.status(400).json({ error: 'Invalid investor' });
+    try { const d = await institutional.getInvestor(req.params.id); res.setHeader('Cache-Control', INSTITUTIONS_CACHE); res.json(d); }
+    catch (e) { institutionsError(res, e, 'investor'); }
+});
+// Investor portraits/logos (free Commons files from the manifest), served from our domain so the page never hits
+// Wikimedia's hotlink rate limit; the file for an id never changes between manifest builds, so the CDN keeps it long.
+app.get('/api/institutions/image/:id/:kind', async (req, res) => {
+    if (!/^[a-z0-9]{2,20}$/.test(req.params.id) || !/^(photo|logo|place)$/.test(req.params.kind)) return res.status(400).end();
+    try {
+        const img = await institutional.getImage(req.params.id, req.params.kind);
+        res.setHeader('Content-Type', img.type);
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.send(img.body);
+    } catch (e) {
+        if (!e.status) console.error('Institutions image error:', e.message);
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(e.status || 502).end();
+    }
+});
+
+// --- Key market indicators page (quotes, macro data, release calendar) ---
+const marketIndicators = require('./services/marketIndicators');
+marketIndicators.configure({
+    fred: (path, params) => keyPools.fred.run(async (api_key) => {
+        const r = await axios.get(`https://api.stlouisfed.org/fred/${path}`, {
+            params: { ...params, file_type: 'json', api_key }, timeout: 8000, validateStatus: () => true
+        });
+        if (r.status === 429 || r.status === 401 || r.status === 403) throw keyHttpError(r.status, 'fred ' + r.status);
+        if (r.status === 400 && /api_key/i.test(JSON.stringify(r.data))) throw keyHttpError(403, 'fred key rejected');
+        if (r.status >= 400) throw keyHttpError(r.status, 'fred ' + r.status);
+        return r.data;
+    }, { attempts: 3 })
+});
+app.get('/api/indicators', async (req, res) => {
+    try {
+        const d = await marketIndicators.getIndicators();
+        // A page with a failed source is not cached, so the next visit asks again.
+        res.setHeader('Cache-Control', d.partial ? 'no-store' : 'public, max-age=30, s-maxage=60, stale-while-revalidate=300');
+        res.json(d);
+    } catch (e) {
+        console.error('Indicators API Error:', e.message);
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(502).json({ error: 'ดึงข้อมูลดัชนีไม่สำเร็จ ลองใหม่อีกครั้ง' });
+    }
+});
+
 app.get('/api/peers', requireSymbol(), async (req, res) => {
     const key = `PEERS2_${req.query.symbol.toUpperCase()}`;
     const mem = peersMemoryCache.get(key);

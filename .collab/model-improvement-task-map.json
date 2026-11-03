@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "short-term-model-improvement-task-map-v1",
+  "createdAt": "2026-10-05T04:26:24.27Z",
+  "parentTask": "T16",
+  "planPath": "docs/superpowers/plans/2026-10-05-short-term-model-improvement.md",
+  "executionStarted": true,
+  "tasks": [
+    {
+      "key": "STF01",
+      "boardId": "T17",
+      "title": "Freeze protocol, trial ledger and complete source hashes",
+      "owner": "codex",
+      "dependsOn": [],
+      "status": "done"
+    },
+    {
+      "key": "STF02",
+      "boardId": "T18",
+      "title": "Audit intraday bars, sessions, split scale and causal timestamps",
+      "owner": "codex",
+      "dependsOn": [
+        "STF01"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF03",
+      "boardId": "T19",
+      "title": "Build nested chronological folds and purge boundaries",
+      "owner": "codex",
+      "dependsOn": [
+        "STF01",
+        "STF02"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF04",
+      "boardId": "T20",
+      "title": "Define execution costs and quote coverage limitations",
+      "owner": "codex",
+      "dependsOn": [
+        "STF02"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF05",
+      "boardId": "T21",
+      "title": "Implement causal breakout-retest, pullback and rejection contracts",
+      "owner": "codex",
+      "dependsOn": [
+        "STF01",
+        "STF02"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF06",
+      "boardId": "T22",
+      "title": "Build cost-aware setup outcomes and reproducible event dataset",
+      "owner": "codex",
+      "dependsOn": [
+        "STF03",
+        "STF04",
+        "STF05"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF07",
+      "boardId": "T23",
+      "title": "Add confirmed pattern lifecycle and technical feature packs",
+      "owner": "codex",
+      "dependsOn": [
+        "STF05"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF08",
+      "boardId": "T24",
+      "title": "Unify offline/runtime feature builder and export causal audit",
+      "owner": "codex",
+      "dependsOn": [
+        "STF06",
+        "STF07"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF09",
+      "boardId": "T25",
+      "title": "Audit learner regularization, convergence and memory budget",
+      "owner": "codex",
+      "dependsOn": [
+        "STF03",
+        "STF06"
+      ],
+      "status": "done"
+    },
+    {
+      "key": "STF10",
+      "boardId": "T26",
+      "title": "Run bounded 12-configuration training with OOS prediction logs",
+      "owner": "codex",
+      "dependsOn": [
+        "STF08",
+        "STF09",
+        "STF08R1",
+        "STF08R2"
+      ],
+      "status": "paused",
+      "note": "Run stf10-2026-10-06-r1 launched with --train after the single-matrix refit memory refactor; current full join/split/memory gate is pending, with no current-run fit result yet. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF11",
+      "boardId": "T27",
+      "title": "Fit chronological calibration and select net-EV trade policy",
+      "owner": "codex",
+      "dependsOn": [
+        "STF10"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF10"
+      ],
+      "note": "Calibration/policy harness and 12/12 synthetic contract tests are ready; real run awaits complete T26 OOS outputs. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF12",
+      "boardId": "T28",
+      "title": "Evaluate paired uncertainty, regimes, costs and promotion gates",
+      "owner": "codex",
+      "dependsOn": [
+        "STF11"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF11"
+      ],
+      "note": "Evaluator contract and synthetic tests pass 21/21; delayed-source verifier now follows T22’s pinned development/expanded source selection. No real OOS evaluation; rule-only comparator action/entry is undefined in frozen protocol and blocks promotion. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF13",
+      "boardId": "T29",
+      "title": "Export frozen research artifact and verified server loader",
+      "owner": "codex",
+      "dependsOn": [
+        "STF12"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF12",
+        "rights: modelWeightsRetained=false"
+      ],
+      "note": "Offline evaluation and weight-retention rights do not permit an app artifact yet. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF14",
+      "boardId": "T30",
+      "title": "Record prospective shadow decisions and mature outcomes",
+      "owner": "codex",
+      "dependsOn": [
+        "STF13"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF13",
+        "prospective shadow authorization and live matured data"
+      ],
+      "note": "No frozen eligible artifact or prospective shadow evidence. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF15",
+      "boardId": "T31",
+      "title": "Connect short-term forecast status and conditional chart levels",
+      "owner": "claude",
+      "dependsOn": [
+        "STF13",
+        "STF14"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF13",
+        "STF14"
+      ],
+      "note": "Claude-owned UI/API integration is gated on approved shadow readiness. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF16",
+      "boardId": "T32",
+      "title": "Review release gates, monitor drift and define retraining triggers",
+      "owner": "codex",
+      "dependsOn": [
+        "STF12",
+        "STF14",
+        "STF15"
+      ],
+      "status": "paused",
+      "blockedBy": [
+        "STF12",
+        "STF14",
+        "STF15"
+      ],
+      "note": "NO-GO and monitoring/retraining/rollback policy documented; release acceptance remains blocked by T28/T30/T31 evidence. See docs/reviews/2026-10-06-model-release.md. Paused by user on 2026-10-06; training process stopped. Requested dataset/artifact deletion was blocked before any files were removed.",
+      "pausedByUser": true
+    },
+    {
+      "key": "STF08R1",
+      "boardId": "T35",
+      "title": "Materialize causal F0-F3 sidecar and full event join audit",
+      "owner": "codex",
+      "dependsOn": [
+        "STF08",
+        "STF09"
+      ],
+      "status": "done",
+      "evidence": "data/ta/model-improvement/features-v1/manifest.json"
+    },
+    {
+      "key": "STF08R2",
+      "boardId": "T36",
+      "title": "Freeze learner preprocessing and refit contracts",
+      "owner": "codex",
+      "dependsOn": [
+        "STF09",
+        "STF08R1"
+      ],
+      "status": "done",
+      "evidence": "data/ta/model-improvement/protocol-v2.json"
+    }
+  ],
+  "updatedAt": "2026-10-05T18:07:04.664Z"
+}

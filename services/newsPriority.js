@@ -11,6 +11,7 @@ const MATERIAL_EVENTS = [
     { kind: 'capital', pattern: /\b(?:wins?|secures?|loses?|signs?|lands?)\b.{0,50}\b(?:major contract|multiyear contract|government contract|billion.dollar contract|supply deal)\b|\b(?:share buyback|stock buyback|repurchase program|secondary offering|share offering|dividend cut|dividend increase)\b/i, score: 6 },
     { kind: 'analyst', pattern: /\b(?:upgrad(?:es|ed)|downgrad(?:es|ed))\b.{0,55}\b(?:stock|shares|rating|to buy|to sell|to hold)\b|\b(?:analyst|brokerage|bank)\b.{0,50}\b(?:upgrad(?:es|ed)|downgrad(?:es|ed))\b/i, score: 5 }
 ];
+const OPERATIONAL_RESULT = { kind: 'operational_result', pattern: /\b(?:delivered|shipped|produced)\s+\d[\d,]*(?:\.\d+)?\s+(?:vehicles|units|cars|chips|barrels|tons)\b|\b(?:reports?|posted|announces?)\b.{0,45}\b\d[\d,]*(?:\.\d+)?\s+(?:deliveries|shipments|vehicles|units)\b|\b\d[\d,]*(?:\.\d+)?\s+(?:deliveries|shipments|vehicles|units)\b.{0,35}\b(?:beat(?:s)?|miss(?:es|ed)?|rose|fell|surge(?:s|d)?|drop(?:s|ped)?|reset(?:s)?|record|rebound(?:s|ed)?|jump(?:s|ed)?|declin(?:es|ed))\b/i, score: 6 };
 
 const THAI_EVENTS = [
     { kind: 'distress', pattern: /ล้มละลาย|ผิดนัดชำระหนี้|เพิกถอนจากตลาด/, score: 9 },
@@ -25,7 +26,8 @@ const THAI_EVENTS = [
 const EARNINGS_REPORT = /\b(?:reports?|posts?|announces?)\b.{0,35}\b(?:quarterly|annual|full.year|Q[1-4])?\s*(?:earnings|results)\b/i;
 const THAI_EARNINGS_REPORT = /(?:รายงาน|ประกาศ)(?:ผลประกอบการ|งบการเงิน)/;
 const OUTCOME = /\b(?:beat(?:s|en)?|miss(?:es|ed)?|rais(?:es|ed)|lift(?:s|ed)|cut(?:s)?|lower(?:s|ed)|surge(?:s|d)?|plung(?:es|ed)|jump(?:s|ed)?|drop(?:s|ped)?|fall(?:s|en)?|fell|declin(?:es|ed)|grow(?:s|n)?|rose|rise(?:s|n)?|profit warning)\b|สูงกว่าคาด|ต่ำกว่าคาด|เพิ่มขึ้น|ลดลง|พลิกขาดทุน/i;
-const SPECULATIVE = /\?|\b(?:could|may|might|possible|possibly|potential(?:ly)?|rumou?rs?|reportedly)\b|\bin talks\b|\bconsidering\b|อาจ|คาดว่า|มีข่าวลือ|ลือว่า|อยู่ระหว่างเจรจา/i;
+const SPECULATIVE = /\?|\b(?:could|may|might|possible|possibly|potential(?:ly)?|rumou?rs?|reportedly)\b|\bin talks\b|\bconsidering\b|\bfuture\b.{0,30}\b(?:merger|acquisition)\b|อาจ|คาดว่า|มีข่าวลือ|ลือว่า|อยู่ระหว่างเจรจา/i;
+const OPERATIONAL_SPECULATION = /\b(?:expect(?:s|ed)?|predict(?:s|ed)?|project(?:s|ed)?|forecast(?:s|ed)?|targets?|plans?|aims?|outlook)\b|\bto\s+(?:beat|miss|surpass)\b/i;
 const POSITIVE = /\b(?:rais(?:es|ed)|lift(?:s|ed)|hik(?:es|ed))\b.{0,35}\b(?:guidance|outlook|forecast)\b|\bbeat(?:s|en)?\b.{0,35}\b(?:estimates|expectations|earnings|revenue)\b|\b(?:FDA approval|FDA approves|wins? approval|wins? .{0,40}contract|share buyback)\b|ปรับเพิ่มคาดการณ์|สูงกว่าคาด|ชนะประมูล|ซื้อหุ้นคืน/i;
 const NEGATIVE = /\b(?:cut(?:s)?|lower(?:s|ed)|slash(?:es|ed)|withdraw(?:s|n))\b.{0,35}\b(?:guidance|outlook|forecast)\b|\bmiss(?:es|ed)?\b.{0,35}\b(?:estimates|expectations|earnings|revenue)\b|\b(?:bankrupt(?:cy)?|insolven(?:t|cy)|default|lawsuit|investigation|recall|FDA rejects)\b|ปรับลดคาดการณ์|ต่ำกว่าคาด|ล้มละลาย|ขาดทุน|ถูกสอบสวน|ถูกฟ้องร้อง/i;
 const FINANCIAL_RESULT = [MATERIAL_EVENTS[3].pattern, MATERIAL_EVENTS[4].pattern, THAI_EVENTS[2].pattern, THAI_EVENTS[3].pattern];
@@ -37,6 +39,12 @@ function assessStockNews({ title, summary = '' } = {}) {
     let score = 0, kind = null;
     for (const event of [...MATERIAL_EVENTS, ...THAI_EVENTS]) {
         if (event.pattern.test(headline) && event.score > score) { score = event.score; kind = event.kind; }
+    }
+    const confirmedOperation = headline.split(/,\s+|;|\b(?:but|and)\b/i)
+        .some((clause) => OPERATIONAL_RESULT.pattern.test(clause) && !OPERATIONAL_SPECULATION.test(clause));
+    if (confirmedOperation && OPERATIONAL_RESULT.score > score) { score = OPERATIONAL_RESULT.score; kind = OPERATIONAL_RESULT.kind; }
+    if (kind === 'earnings' && /\bto\s+(?:beat|miss|surpass)\b/i.test(headline) && !confirmedOperation) {
+        return { score: 0, important: false, candidate: false, direction: 'unknown', kind: null };
     }
     const earningsReport = EARNINGS_REPORT.test(headline) || THAI_EARNINGS_REPORT.test(headline);
     if (score === 0 && earningsReport && FINANCIAL_RESULT.some((pattern) => pattern.test(detail))) {

@@ -1,0 +1,11 @@
+{
+  "claude": {
+    "focus": "frontend UX/UI, interface design and implementation, and frontend calculation logic",
+    "owns": ["dashboard.html", "index.html"]
+  },
+  "codex": {
+    "focus": "backend, news system, platform stability, valuation logic, related UI fixes, data accuracy, API keys, security review, tests, refactors, docs, deploy (when asked)",
+    "owns": ["server.js", "services/", "middleware/", "routes/", "controllers/", "models/", "config/", "api/", "tests/"]
+  },
+  "shared_ask_first": ["package.json", "vercel.json", ".env.example", "AGENTS.md", "CLAUDE.md"]
+}

@@ -1,0 +1,410 @@
+// Institutional and superinvestor holdings.
+//
+// Sources (all real, nothing estimated):
+//  - SEC EDGAR Form 13F-HR: quarterly long US-listed positions of managers with > $100M. Filed up to 45 days
+//    after quarter end, so it is always a lagged snapshot. Confidential positions and shorts are not included.
+//  - OpenFIGI mapping API: CUSIP -> exchange ticker (13F only carries CUSIP and issuer name).
+//  - Yahoo Finance quoteSummary: per-stock ownership breakdown, top institutions/funds and insider trades.
+const axios = require('axios');
+
+const SEC_HEADERS = {
+    'User-Agent': process.env.SEC_USER_AGENT || 'portfolio-app-dev user@example.com',
+    Accept: 'application/json, text/xml, */*'
+};
+
+// Curated managers. CIKs verified against data.sec.gov submissions. Very large index/quant filers
+// (Vanguard, BlackRock, Citadel, Renaissance) are left out: their 13F tables have tens of thousands of rows.
+const INVESTORS = [
+    { id: 'berkshire', cik: '0001067983', manager: 'Berkshire Hathaway', person: 'Warren Buffett', style: 'หุ้นคุณค่า ถือยาว' },
+    { id: 'pershing', cik: '0001336528', manager: 'Pershing Square', person: 'Bill Ackman', style: 'พอร์ตกระจุก นักเคลื่อนไหว' },
+    { id: 'duquesne', cik: '0001536411', manager: 'Duquesne Family Office', person: 'Stanley Druckenmiller', style: 'มหภาค ยืดหยุ่นสูง' },
+    { id: 'appaloosa', cik: '0001656456', manager: 'Appaloosa', person: 'David Tepper', style: 'จังหวะตลาด หุ้นฟื้นตัว' },
+    { id: 'baupost', cik: '0001061768', manager: 'Baupost Group', person: 'Seth Klarman', style: 'หุ้นคุณค่า เน้นส่วนเผื่อความปลอดภัย' },
+    { id: 'himalaya', cik: '0001709323', manager: 'Himalaya Capital', person: 'Li Lu', style: 'หุ้นคุณค่า พอร์ตกระจุก' },
+    { id: 'scion', cik: '0001649339', manager: 'Scion Asset Management', person: 'Michael Burry', style: 'สวนกระแส' },
+    { id: 'thirdpoint', cik: '0001040273', manager: 'Third Point', person: 'Dan Loeb', style: 'นักเคลื่อนไหว เหตุการณ์พิเศษ' },
+    { id: 'icahn', cik: '0000921669', manager: 'Icahn Capital', person: 'Carl Icahn', style: 'นักเคลื่อนไหว' },
+    { id: 'soros', cik: '0001029160', manager: 'Soros Fund Management', person: 'George Soros', style: 'มหภาค' },
+    { id: 'bridgewater', cik: '0001350694', manager: 'Bridgewater Associates', person: 'ก่อตั้งโดย Ray Dalio', style: 'มหภาค กระจายกว้าง' },
+    { id: 'ark', cik: '0001697748', manager: 'ARK Investment Management', person: 'Cathie Wood', style: 'นวัตกรรม เติบโตสูง' },
+    { id: 'tiger', cik: '0001167483', manager: 'Tiger Global Management', person: 'Chase Coleman', style: 'เทคโนโลยี เติบโต' },
+    { id: 'coatue', cik: '0001135730', manager: 'Coatue Management', person: 'Philippe Laffont', style: 'เทคโนโลยี เติบโต' },
+    { id: 'lonepine', cik: '0001061165', manager: 'Lone Pine Capital', person: 'Stephen Mandel', style: 'หุ้นเติบโต' },
+    { id: 'viking', cik: '0001103804', manager: 'Viking Global Investors', person: 'Andreas Halvorsen', style: 'Long/short พื้นฐาน' },
+    { id: 'akre', cik: '0001112520', manager: 'Akre Capital Management', person: 'Chuck Akre', style: 'ธุรกิจคุณภาพ ถือยาว' },
+    { id: 'fundsmith', cik: '0001569205', manager: 'Fundsmith', person: 'Terry Smith', style: 'ธุรกิจคุณภาพ ถือยาว' },
+    { id: 'gates', cik: '0001166559', manager: 'Gates Foundation Trust', person: 'มูลนิธิ Bill & Melinda Gates', style: 'มูลนิธิ ถือยาว' }
+];
+const BY_ID = new Map(INVESTORS.map((i) => [i.id, i]));
+
+const LIST_TTL = 6 * 3600e3;        // filing list: new 13Fs arrive a few times a quarter
+const FIGI_TTL = 30 * 86400e3;      // CUSIP -> ticker rarely changes
+const STOCK_TTL = 6 * 3600e3;       // Yahoo ownership modules
+const mem = new Map();              // key -> { at, data }
+
+// deps are injected by server.js so the cache table and Yahoo client are shared (and tests can stub them)
+let deps = {
+    cacheGet: async () => null,      // (key) -> { data, updated_at } | null
+    cacheSet: async () => {},        // (key, data) -> void
+    createYahooClient: null,
+    toYahooSymbol: (s) => s,
+    http: axios
+};
+function configure(next) { deps = { ...deps, ...next }; }
+
+async function cached(key, ttl, build) {
+    const hit = mem.get(key);
+    if (hit && (ttl == null || Date.now() - hit.at < ttl)) return hit.data;
+    try {
+        const row = await deps.cacheGet(key);
+        if (row && row.data && (ttl == null || Date.now() - Date.parse(row.updated_at) < ttl)) {
+            mem.set(key, { at: ttl == null ? Date.now() : Date.parse(row.updated_at), data: row.data });
+            return row.data;
+        }
+    } catch (_) { /* cache read failure: rebuild */ }
+    const data = await build();
+    if (mem.size > 500) mem.clear();
+    mem.set(key, { at: Date.now(), data });
+    Promise.resolve(deps.cacheSet(key, data)).catch(() => {});
+    return data;
+}
+
+const inflight = new Map();
+function once(key, fn) {
+    if (inflight.has(key)) return inflight.get(key);
+    const p = Promise.resolve().then(fn).finally(() => inflight.delete(key));
+    inflight.set(key, p);
+    return p;
+}
+
+async function mapLimit(items, limit, fn) {
+    const out = new Array(items.length);
+    let i = 0;
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (i < items.length) { const n = i++; out[n] = await fn(items[n], n); }
+    }));
+    return out;
+}
+
+function httpError(status, message) { return Object.assign(new Error(message), { status }); }
+
+async function secGet(url, responseType = 'json') {
+    const res = await deps.http.get(url, { headers: SEC_HEADERS, timeout: 20000, responseType, transformResponse: responseType === 'text' ? [(d) => d] : undefined });
+    return res.data;
+}
+
+// ---------- 13F parsing ----------
+const tag = (block, name) => {
+    const m = block.match(new RegExp(`<(?:\\w+:)?${name}>([\\s\\S]*?)</(?:\\w+:)?${name}>`, 'i'));
+    return m ? m[1].trim() : '';
+};
+const decodeXml = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;|&#39;/g, "'");
+
+// Rows that share a CUSIP (and put/call flag) are one position split across sub-managers; they are summed.
+function parseInfoTable(xml, { valueInThousands = false } = {}) {
+    const rows = new Map();
+    const re = /<(?:\w+:)?infoTable>([\s\S]*?)<\/(?:\w+:)?infoTable>/gi;
+    let m;
+    while ((m = re.exec(xml))) {
+        const b = m[1];
+        const cusip = tag(b, 'cusip').toUpperCase();
+        if (!cusip) continue;
+        const putCall = tag(b, 'putCall').toUpperCase() || null;
+        const value = Number(tag(b, 'value')) * (valueInThousands ? 1000 : 1);
+        const shares = Number(tag(b, 'sshPrnamt'));
+        const unit = tag(b, 'sshPrnamtType').toUpperCase() || 'SH';
+        const key = cusip + (putCall ? ':' + putCall : '');
+        const row = rows.get(key) || { cusip, issuer: decodeXml(tag(b, 'nameOfIssuer')), cls: decodeXml(tag(b, 'titleOfClass')), putCall, unit, value: 0, shares: 0 };
+        if (Number.isFinite(value)) row.value += value;
+        if (Number.isFinite(shares)) row.shares += shares;
+        rows.set(key, row);
+    }
+    return [...rows.values()];
+}
+
+// Latest original 13F-HR per report period (amendments can be partial "new holdings" filings, so they are skipped).
+async function filingList(inv) {
+    return cached(`F13LIST_${inv.cik}`, LIST_TTL, async () => {
+        const j = await secGet(`https://data.sec.gov/submissions/CIK${inv.cik}.json`);
+        const f = j.filings && j.filings.recent;
+        if (!f) return [];
+        const byPeriod = new Map();
+        f.form.forEach((form, i) => {
+            if (form !== '13F-HR') return;
+            const period = f.reportDate[i];
+            const cur = byPeriod.get(period);
+            if (!cur || f.filingDate[i] > cur.filedAt) byPeriod.set(period, { accession: f.accessionNumber[i], period, filedAt: f.filingDate[i] });
+        });
+        return [...byPeriod.values()].sort((a, b) => b.period.localeCompare(a.period)).slice(0, 4);
+    });
+}
+
+// A filed 13F never changes, so its parsed table is cached without expiry.
+async function filingHoldings(inv, filing) {
+    return cached(`F13v2_${filing.accession}`, null, () => once(`f13:${filing.accession}`, async () => {
+        const cikInt = String(Number(inv.cik));
+        const dir = `https://www.sec.gov/Archives/edgar/data/${cikInt}/${filing.accession.replace(/-/g, '')}`;
+        const idx = await secGet(`${dir}/index.json`);
+        const items = (idx.directory && idx.directory.item) || [];
+        const xmlFiles = items.map((x) => x.name).filter((n) => /\.xml$/i.test(n) && !/primary_doc/i.test(n));
+        if (!xmlFiles.length) throw httpError(502, 'ไม่พบตารางข้อมูลใน 13F');
+        // Since 2023-01-03 the value column is in dollars; earlier filings reported thousands.
+        const valueInThousands = filing.filedAt < '2023-01-03';
+        let rows = [];
+        for (const name of xmlFiles) {
+            const xml = await secGet(`${dir}/${name}`, 'text');
+            rows = parseInfoTable(String(xml), { valueInThousands });
+            if (rows.length) break;
+        }
+        // Some filers still report thousands after 2023. Value per share then sits near $0.0x instead of a real
+        // share price, so a median implied price under $1 means the column is in thousands.
+        const implied = rows.filter((r) => r.unit === 'SH' && !r.putCall && r.shares > 0).map((r) => r.value / r.shares).sort((a, b) => a - b);
+        if (!valueInThousands && implied.length && implied[Math.floor(implied.length / 2)] < 1) {
+            rows.forEach((r) => { r.value *= 1000; });
+        }
+        return { accession: filing.accession, period: filing.period, filedAt: filing.filedAt, url: `${dir}/`, rows };
+    }));
+}
+
+// ---------- CUSIP -> ticker ----------
+async function figiTickers(cusips) {
+    const out = {};
+    const todo = [];
+    for (const c of [...new Set(cusips)]) {
+        const hit = mem.get('FIGI_' + c);
+        if (hit && Date.now() - hit.at < FIGI_TTL) { if (hit.data.ticker) out[c] = hit.data.ticker; }
+        else todo.push(c);
+    }
+    // Persistent cache first (one read per CUSIP is cheap compared with the OpenFIGI rate limit).
+    const still = [];
+    await mapLimit(todo, 8, async (c) => {
+        try {
+            const row = await deps.cacheGet('FIGI_' + c);
+            if (row && row.data && Date.now() - Date.parse(row.updated_at) < FIGI_TTL) {
+                mem.set('FIGI_' + c, { at: Date.parse(row.updated_at), data: row.data });
+                if (row.data.ticker) out[c] = row.data.ticker;
+                return;
+            }
+        } catch (_) { /* fall through */ }
+        still.push(c);
+    });
+    // Unauthenticated OpenFIGI: 10 jobs per request, 25 requests per minute.
+    for (let i = 0; i < still.length && i < 100; i += 10) {
+        const chunk = still.slice(i, i + 10);
+        let res;
+        try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (process.env.OPENFIGI_API_KEY) headers['X-OPENFIGI-APIKEY'] = process.env.OPENFIGI_API_KEY;
+            res = await deps.http.post('https://api.openfigi.com/v3/mapping',
+                chunk.map((c) => ({ idType: 'ID_CUSIP', idValue: c, exchCode: 'US' })), { headers, timeout: 15000 });
+        } catch (e) { break; } // rate limited or down: leave the rest unmapped, show issuer names
+        (res.data || []).forEach((r, k) => {
+            const c = chunk[k];
+            const hit = r && Array.isArray(r.data) ? (r.data.find((d) => d.marketSector === 'Equity') || r.data[0]) : null;
+            const data = { ticker: hit && hit.ticker ? String(hit.ticker).replace(/\//g, '.') : null };
+            mem.set('FIGI_' + c, { at: Date.now(), data });
+            Promise.resolve(deps.cacheSet('FIGI_' + c, data)).catch(() => {});
+            if (data.ticker) out[c] = data.ticker;
+        });
+    }
+    return out;
+}
+
+// ---------- investor snapshot ----------
+const isEquity = (r) => !r.putCall && r.unit === 'SH';
+
+function compare(cur, prev) {
+    const prevBy = new Map((prev ? prev.rows : []).filter(isEquity).map((r) => [r.cusip, r]));
+    const curEq = cur.rows.filter(isEquity);
+    const total = curEq.reduce((s, r) => s + r.value, 0);
+    const prevTotal = [...prevBy.values()].reduce((s, r) => s + r.value, 0);
+    const holdings = curEq.map((r) => {
+        const p = prevBy.get(r.cusip);
+        let change = 'new', pct = null;
+        if (!prev) change = null;
+        else if (p) {
+            pct = p.shares > 0 ? (r.shares - p.shares) / p.shares : null;
+            change = pct == null ? 'same' : pct > 0.005 ? 'add' : pct < -0.005 ? 'reduce' : 'same';
+        }
+        return { cusip: r.cusip, issuer: r.issuer, cls: r.cls, shares: r.shares, value: r.value,
+            weight: total > 0 ? r.value / total : 0, prevShares: p ? p.shares : 0, change, changePct: pct };
+    }).sort((a, b) => b.value - a.value);
+    const curSet = new Set(curEq.map((r) => r.cusip));
+    const exits = prev ? [...prevBy.values()].filter((r) => !curSet.has(r.cusip))
+        .map((r) => ({ cusip: r.cusip, issuer: r.issuer, cls: r.cls, prevShares: r.shares, prevValue: r.value, prevWeight: prevTotal > 0 ? r.value / prevTotal : 0 }))
+        .sort((a, b) => b.prevValue - a.prevValue) : [];
+    const options = cur.rows.filter((r) => r.putCall).map((r) => ({ cusip: r.cusip, issuer: r.issuer, putCall: r.putCall, value: r.value, shares: r.shares }))
+        .sort((a, b) => b.value - a.value);
+    return { total, prevTotal, holdings, exits, options };
+}
+
+async function loadInvestor(inv) {
+    const list = await filingList(inv);
+    if (!list.length) throw httpError(404, 'ไม่พบรายงาน 13F ของผู้จัดการรายนี้');
+    const [cur, prev] = await Promise.all([filingHoldings(inv, list[0]), list[1] ? filingHoldings(inv, list[1]) : null]);
+    return { cur, prev, ...compare(cur, prev) };
+}
+
+function quarterLabel(period) {
+    const [y, m] = period.split('-').map(Number);
+    return `Q${Math.ceil(m / 3)} ${y}`;
+}
+// A manager whose latest report is more than ~2 quarters old has probably stopped filing.
+function isStale(period) { return Date.now() - Date.parse(period) > 200 * 86400e3; }
+
+async function getInvestor(id, { top = 60 } = {}) {
+    const inv = BY_ID.get(id);
+    if (!inv) throw httpError(404, 'ไม่พบนักลงทุนรายนี้');
+    const d = await loadInvestor(inv);
+    const shown = d.holdings.slice(0, top);
+    const exits = d.exits.slice(0, 20);
+    const tickers = await figiTickers([...shown, ...exits].map((h) => h.cusip));
+    const t = (h) => ({ ...h, ticker: tickers[h.cusip] || null });
+    const counts = { new: 0, add: 0, reduce: 0, same: 0 };
+    d.holdings.forEach((h) => { if (counts[h.change] != null) counts[h.change] += 1; });
+    return {
+        investor: { id: inv.id, manager: inv.manager, person: inv.person, style: inv.style, cik: inv.cik },
+        period: d.cur.period, quarter: quarterLabel(d.cur.period), filedAt: d.cur.filedAt, stale: isStale(d.cur.period),
+        prevPeriod: d.prev ? d.prev.period : null, prevQuarter: d.prev ? quarterLabel(d.prev.period) : null,
+        totalValue: d.total, prevTotalValue: d.prev ? d.prevTotal : null, positions: d.holdings.length,
+        top10Weight: d.holdings.slice(0, 10).reduce((s, h) => s + h.weight, 0),
+        counts: { ...counts, exit: d.exits.length },
+        holdings: shown.map(t), exits: exits.map(t),
+        options: d.options.slice(0, 10),
+        filingUrl: d.cur.url,
+        source: 'SEC EDGAR Form 13F-HR'
+    };
+}
+
+async function getOverview() {
+    return cached('INSTOVERVIEW_v1', LIST_TTL, () => once('inst:overview', async () => {
+        const loaded = await mapLimit(INVESTORS, 4, async (inv) => {
+            try { return { inv, d: await loadInvestor(inv) }; }
+            catch (e) { return { inv, error: e.message }; }
+        });
+        const investors = loaded.map(({ inv, d, error }) => error ? { id: inv.id, manager: inv.manager, person: inv.person, style: inv.style, error: 'โหลดรายงาน 13F ไม่สำเร็จ' } : {
+            id: inv.id, manager: inv.manager, person: inv.person, style: inv.style,
+            period: d.cur.period, quarter: quarterLabel(d.cur.period), filedAt: d.cur.filedAt, stale: isStale(d.cur.period),
+            totalValue: d.total, positions: d.holdings.length,
+            top: d.holdings.slice(0, 3).map((h) => ({ cusip: h.cusip, issuer: h.issuer, weight: h.weight })),
+            buys: d.holdings.filter((h) => h.change === 'new' || h.change === 'add').length,
+            sells: d.holdings.filter((h) => h.change === 'reduce').length + d.exits.length
+        });
+
+        // Consensus across managers whose latest report is current (stale filers would skew it).
+        const agg = new Map();
+        const bump = (h, f) => {
+            const a = agg.get(h.cusip) || { cusip: h.cusip, issuer: h.issuer, holders: 0, value: 0, buyers: [], sellers: [], newBuyers: [], exiters: [] };
+            f(a); agg.set(h.cusip, a);
+        };
+        let latest = '';
+        loaded.forEach(({ d }) => { if (d && d.cur.period > latest) latest = d.cur.period; });
+        loaded.forEach(({ inv, d }) => {
+            if (!d || d.cur.period !== latest) return;
+            d.holdings.forEach((h) => bump(h, (a) => {
+                a.holders += 1; a.value += h.value;
+                if (h.change === 'new') { a.buyers.push(inv.id); a.newBuyers.push(inv.id); }
+                else if (h.change === 'add') a.buyers.push(inv.id);
+                else if (h.change === 'reduce') a.sellers.push(inv.id);
+            }));
+            d.exits.forEach((h) => bump(h, (a) => { a.sellers.push(inv.id); a.exiters.push(inv.id); }));
+        });
+        const all = [...agg.values()];
+        const pick = (arr) => arr.slice(0, 12);
+        const mostOwned = pick(all.filter((a) => a.holders >= 2).sort((a, b) => b.holders - a.holders || b.value - a.value));
+        const mostBought = pick(all.filter((a) => a.buyers.length >= 2).sort((a, b) => b.buyers.length - a.buyers.length || b.value - a.value));
+        const mostSold = pick(all.filter((a) => a.sellers.length >= 2).sort((a, b) => b.sellers.length - a.sellers.length || b.value - a.value));
+        const tickers = await figiTickers([...mostOwned, ...mostBought, ...mostSold].map((a) => a.cusip));
+        const t = (a) => ({ ...a, ticker: tickers[a.cusip] || null });
+        return {
+            investors, period: latest, quarter: latest ? quarterLabel(latest) : null,
+            consensus: { mostOwned: mostOwned.map(t), mostBought: mostBought.map(t), mostSold: mostSold.map(t) },
+            source: 'SEC EDGAR Form 13F-HR · OpenFIGI', builtAt: new Date().toISOString()
+        };
+    }));
+}
+
+// ---------- per stock ----------
+const STOP = new Set(['INC', 'CORP', 'CORPORATION', 'CO', 'COMPANY', 'LTD', 'LIMITED', 'PLC', 'HLDGS', 'HOLDINGS', 'HOLDING', 'GROUP', 'GRP',
+    'THE', 'NEW', 'DEL', 'CL', 'CLASS', 'COM', 'SA', 'NV', 'AG', 'SE', 'LP', 'LLC', 'ADR', 'SPONSORED', 'SPON', 'ADS', 'ORD', 'SHS', 'N', 'V', 'A', 'B', 'C']);
+function nameKey(name) {
+    return String(name || '').toUpperCase().replace(/&/g, ' AND ').replace(/[^A-Z0-9 ]+/g, ' ').split(/\s+/)
+        .filter((w) => w && !STOP.has(w)).slice(0, 1).join(' '); // first meaningful word: a loose filter, OpenFIGI confirms
+}
+
+// Which tracked managers hold this stock. 13F has no ticker, so candidate CUSIPs are found by issuer name
+// and then confirmed with OpenFIGI; an unconfirmed name match is never shown.
+async function superinvestorHolders(symbol, companyName) {
+    const key = nameKey(companyName);
+    if (!key) return [];
+    const loaded = await mapLimit(INVESTORS, 4, async (inv) => {
+        try { return { inv, d: await loadInvestor(inv) }; } catch (_) { return { inv }; }
+    });
+    const cand = new Set();
+    loaded.forEach(({ d }) => d && [...d.holdings, ...d.exits].forEach((h) => { if (nameKey(h.issuer) === key) cand.add(h.cusip); }));
+    if (!cand.size) return [];
+    const tickers = await figiTickers([...cand]);
+    const want = symbol.toUpperCase().replace(/-/g, '.');
+    const ok = new Set([...cand].filter((c) => tickers[c] && tickers[c].toUpperCase() === want));
+    const out = [];
+    loaded.forEach(({ inv, d }) => {
+        if (!d) return;
+        d.holdings.filter((h) => ok.has(h.cusip)).forEach((h) => out.push({
+            id: inv.id, manager: inv.manager, person: inv.person, quarter: quarterLabel(d.cur.period), stale: isStale(d.cur.period),
+            shares: h.shares, value: h.value, weight: h.weight, change: h.change, changePct: h.changePct,
+            rank: d.holdings.indexOf(h) + 1
+        }));
+        d.exits.filter((h) => ok.has(h.cusip)).forEach((h) => out.push({
+            id: inv.id, manager: inv.manager, person: inv.person, quarter: quarterLabel(d.cur.period), stale: isStale(d.cur.period),
+            shares: 0, value: 0, weight: 0, change: 'exit', changePct: -1, prevShares: h.prevShares
+        }));
+    });
+    return out.sort((a, b) => b.value - a.value);
+}
+
+const num = (v) => (v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+const iso = (v) => { const t = v instanceof Date ? v.getTime() : Date.parse(v || ''); return Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : null; };
+
+async function getStockOwnership(symbol) {
+    const sym = symbol.toUpperCase();
+    return cached(`INSTSTOCK_v1_${sym}`, STOCK_TTL, () => once('inst:stock:' + sym, async () => {
+        const yf = deps.createYahooClient();
+        const ySym = deps.toYahooSymbol(sym);
+        const r = await yf.quoteSummary(ySym, { modules: ['price', 'majorHoldersBreakdown', 'institutionOwnership', 'fundOwnership', 'insiderTransactions', 'netSharePurchaseActivity'] });
+        const owners = (list) => ((list && list.ownershipList) || []).map((o) => ({
+            name: o.organization, pctHeld: num(o.pctHeld), shares: num(o.position), value: num(o.value), pctChange: num(o.pctChange), reportDate: iso(o.reportDate)
+        })).filter((o) => o.name).slice(0, 10);
+        const b = r.majorHoldersBreakdown || {};
+        const net = r.netSharePurchaseActivity || {};
+        const insiders = ((r.insiderTransactions && r.insiderTransactions.transactions) || []).slice(0, 15).map((t) => ({
+            name: t.filerName, relation: t.filerRelation, text: t.transactionText || '', shares: num(t.shares), value: num(t.value), date: iso(t.startDate)
+        }));
+        const name = (r.price && (r.price.longName || r.price.shortName)) || sym;
+        let superinvestors = [];
+        if (!/\.[A-Z]{1,3}$/.test(sym) || /\.[ABC]$/.test(sym)) { // 13F covers US-listed securities only
+            try { superinvestors = await superinvestorHolders(sym, name); } catch (_) { superinvestors = []; }
+        }
+        return {
+            symbol: sym, name, currency: (r.price && r.price.currency) || null,
+            breakdown: {
+                insiders: num(b.insidersPercentHeld), institutions: num(b.institutionsPercentHeld),
+                institutionsFloat: num(b.institutionsFloatPercentHeld), institutionsCount: num(b.institutionsCount)
+            },
+            institutions: owners(r.institutionOwnership),
+            funds: owners(r.fundOwnership),
+            insiders,
+            insiderNet: {
+                period: net.period || null, buyCount: num(net.buyInfoCount), buyShares: num(net.buyInfoShares),
+                sellCount: num(net.sellInfoCount), sellShares: num(net.sellInfoShares), netShares: num(net.netInfoShares)
+            },
+            superinvestors,
+            sources: { ownership: 'Yahoo Finance', superinvestors: 'SEC EDGAR Form 13F-HR · OpenFIGI' }
+        };
+    }));
+}
+
+module.exports = {
+    configure, INVESTORS, getOverview, getInvestor, getStockOwnership,
+    // exported for tests
+    parseInfoTable, compare, nameKey, quarterLabel
+};

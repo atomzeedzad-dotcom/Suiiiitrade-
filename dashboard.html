@@ -4991,6 +4991,10 @@ html[data-theme="dark"] #tab-portfolio {
 @keyframes pfIn { from { opacity: 0; transform: translateY(-6px); } }
 #tab-portfolio .pf-add form { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr auto; gap: 10px; align-items: end; }
 #tab-portfolio .pf-field label { display: block; font-size: 12.5px; color: var(--pf-muted); margin: 0 0 4px 4px; }
+#tab-portfolio .pf-field select {
+  width: 100%; height: 42px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--pf-pill-line) !important; background: var(--pf-frame) !important;
+  color: var(--pf-ink) !important; font: inherit; font-size: 14px; outline: none; box-shadow: none !important;
+}
 #tab-portfolio .pf-field input {
   width: 100%; height: 42px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--pf-pill-line) !important; background: var(--pf-frame) !important;
   color: var(--pf-ink) !important; font: inherit; font-size: 14px; outline: none; box-shadow: none !important;
@@ -5606,10 +5610,347 @@ html[data-theme="dark"] #tab-technical {
 }
 @media (max-width: 767.98px) {
   html[data-theme] #tab-technical .tf-frame { border: 0 !important; border-radius: 0 !important; padding: 4px 0 0 !important; background: transparent !important; box-shadow: none !important; }
-  html[data-theme] nav.mnav { grid-template-columns: repeat(6, 1fr); }
-  html[data-theme] nav.mnav .mobile-nav-btn .mnav-ico { width: 44px; }
-  html[data-theme] nav.mnav .mobile-nav-btn { font-size: 11px; }
+  html[data-theme] nav.mnav { grid-template-columns: repeat(8, minmax(0, 1fr)); padding-left: 2px; padding-right: 2px; }
+  html[data-theme] nav.mnav .mobile-nav-btn .mnav-ico { width: 36px; }
+  html[data-theme] nav.mnav .mobile-nav-btn { font-size: 10px; justify-content: flex-start; }
 }
+
+/* ===== Institutional / superinvestor holdings page (in-*) ===== */
+#tab-institutions {
+  --in-ring: #E6E8EB; --in-frame: #F8F9FA; --in-block: #FFFFFF; --in-block-line: #D3D7DC;
+  --in-line: #E8EAED; --in-pill-line: #DADCE0; --in-soft: #F3F4F6;
+  --in-ink: #202124; --in-ink2: #3C4043; --in-muted: #5F6368; --in-faint: #80868B; --in-blue: #1A73E8; --in-bar: #C6D4E8;
+  --in-up: #188038; --in-up-bg: #E6F4EA; --in-down: #D93025; --in-down-bg: #FCE8E6; --in-amber: #B06000; --in-amber-bg: #FEF7E0;
+}
+html[data-theme="dark"] #tab-institutions {
+  --in-ring: #1B1E24; --in-frame: #111418; --in-block: #181C22; --in-block-line: #2C323B;
+  --in-line: #2A2F37; --in-pill-line: #3A404A; --in-soft: #20252C;
+  --in-ink: #E8EAED; --in-ink2: #C9CDD2; --in-muted: #9AA0A6; --in-faint: #80868B; --in-blue: #8AB4F8; --in-bar: #3A4658;
+  --in-up: #81C995; --in-up-bg: rgba(129,201,149,.14); --in-down: #F28B82; --in-down-bg: rgba(242,139,130,.14); --in-amber: #FDD663; --in-amber-bg: rgba(253,214,99,.14);
+}
+#tab-institutions .in-root { font-family: 'Google Sans', 'Anuphan', system-ui, sans-serif; color: var(--in-ink); font-size: 15px; line-height: 1.5; }
+#tab-institutions .in-num { font-variant-numeric: tabular-nums; }
+#tab-institutions .in-frame { max-width: 1240px; margin: 0 auto; background: var(--in-frame); border: 3px solid var(--in-ring); border-radius: 32px; padding: 24px 28px 32px; box-shadow: inset 0 0 0 1px var(--in-block-line); }
+#tab-institutions .in-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+#tab-institutions .in-eyebrow { color: var(--in-muted); font-size: 13px; }
+#tab-institutions .in-title { font-size: 26px; font-weight: 500; line-height: 1.2; }
+#tab-institutions .in-sub { color: var(--in-muted); font-size: 13.5px; margin-top: 4px; max-width: 640px; }
+#tab-institutions .in-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#tab-institutions .in-search { position: relative; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--in-pill-line); background: var(--in-block); color: var(--in-muted); min-width: 280px; }
+#tab-institutions .in-search:focus-within { border-color: var(--in-ink); }
+#tab-institutions .in-search input { flex: 1; min-width: 0; border: 0 !important; background: transparent !important; outline: none; box-shadow: none !important; padding: 0 !important; font: inherit; font-size: 14px; color: var(--in-ink) !important; }
+#tab-institutions .in-search .ac-dropdown { position: absolute; top: calc(100% + 6px); left: 0; width: max(100%, 380px); max-width: 92vw; max-height: 340px; overflow-y: auto; z-index: 60; margin: 0; }
+#tab-institutions .in-seg { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--in-pill-line); background: var(--in-block); }
+#tab-institutions .in-seg button { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 13px; color: var(--in-muted); white-space: nowrap; }
+#tab-institutions .in-seg button.on { background: var(--in-ink); color: var(--in-block); }
+#tab-institutions .in-seg button:disabled { opacity: .45; cursor: default; }
+#tab-institutions .in-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--in-pill-line); background: var(--in-block); color: var(--in-ink2); font-size: 13px; text-decoration: none; }
+#tab-institutions .in-pill:hover { border-color: var(--in-ink); color: var(--in-ink); }
+#tab-institutions .in-banner { display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 14px; background: var(--in-soft); color: var(--in-ink2); font-size: 13px; margin-bottom: 14px; }
+#tab-institutions .in-banner b { font-weight: 500; color: var(--in-ink); }
+#tab-institutions .in-error { padding: 12px 16px; border-radius: 14px; background: var(--in-down-bg); color: var(--in-down); margin-bottom: 14px; font-size: 14px; }
+
+#tab-institutions .in-card { border: 1px solid var(--in-block-line); border-radius: 22px; padding: 18px 20px; background: var(--in-block); margin-bottom: 14px; min-width: 0; }
+#tab-institutions .in-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 10px; margin-bottom: 10px; }
+#tab-institutions .in-card-head h2 { font-size: 16px; font-weight: 500; }
+#tab-institutions .in-note { font-size: 12.5px; color: var(--in-muted); }
+#tab-institutions .in-grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+#tab-institutions .in-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+#tab-institutions .in-grid3 > .in-card, #tab-institutions .in-grid2 > .in-card { margin-bottom: 0; }
+#tab-institutions .in-section { margin: 22px 0 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#tab-institutions .in-section h2 { font-size: 18px; font-weight: 500; }
+
+/* logo + ticker cell */
+#tab-institutions .in-logo { width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid var(--in-line); display: grid; place-items: center; overflow: hidden; flex: none; }
+#tab-institutions .in-logo img { width: 70%; height: 70%; object-fit: contain; display: none; }
+#tab-institutions .in-logo span { font-size: 11px; font-weight: 600; color: #3C4043; }
+#tab-institutions .in-stock { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#tab-institutions .in-stock-copy { min-width: 0; display: flex; flex-direction: column; }
+#tab-institutions .in-stock-copy b { font-weight: 500; font-size: 14px; }
+#tab-institutions .in-stock-copy small { font-size: 12px; color: var(--in-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+#tab-institutions button.in-link { color: inherit; text-align: left; padding: 0; background: none; border: 0; cursor: pointer; }
+#tab-institutions button.in-link:hover b { text-decoration: underline; }
+
+/* group filter */
+#tab-institutions .in-groups { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+#tab-institutions .in-groups button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--in-pill-line); background: var(--in-block); font-size: 13px; color: var(--in-ink2); }
+#tab-institutions .in-groups button small { font-size: 11.5px; color: var(--in-muted); }
+#tab-institutions .in-groups button.on { background: var(--in-ink); border-color: var(--in-ink); color: var(--in-block); }
+#tab-institutions .in-groups button.on small { color: inherit; opacity: .75; }
+
+/* investor cards (news-card layout: media on top, copy below) */
+#tab-institutions .in-investors { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+#tab-institutions .in-inv { text-align: left; border: 1px solid var(--in-block-line); border-radius: 22px; padding: 0; background: var(--in-block); display: flex; flex-direction: column; cursor: pointer; overflow: hidden; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+#tab-institutions .in-inv:hover { border-color: var(--in-ink); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(32,33,36,.08); }
+#tab-institutions .in-inv:focus-visible { outline: 2px solid var(--in-blue); outline-offset: 2px; }
+#tab-institutions .in-inv[aria-disabled="true"] { cursor: default; }
+#tab-institutions .in-inv[aria-disabled="true"]:hover { transform: none; box-shadow: none; border-color: var(--in-block-line); }
+#tab-institutions .in-media { position: relative; aspect-ratio: 16 / 9; background: var(--in-soft); overflow: hidden; display: grid; place-items: center; }
+#tab-institutions .in-media > img.in-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+#tab-institutions .in-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,12,18,.28) 0%, rgba(10,12,18,0) 38%); pointer-events: none; }
+#tab-institutions .in-media.brand { background: linear-gradient(135deg, color-mix(in srgb, var(--in-tint, #4285F4) 18%, var(--in-block)), var(--in-frame)); }
+#tab-institutions .in-media.brand::after { display: none; }
+#tab-institutions .in-media > img.in-photo.place { object-position: center; }
+#tab-institutions .in-avatar.place img { object-position: center; }
+#tab-institutions .in-media-logo { width: 76px; height: 76px; border-radius: 20px; background: #fff; border: 1px solid var(--in-line); display: grid; place-items: center; overflow: hidden; box-shadow: 0 6px 18px rgba(32,33,36,.08); }
+#tab-institutions .in-media-logo img { width: 62%; height: 62%; object-fit: contain; display: none; }
+#tab-institutions .in-media-logo span { font-size: 24px; font-weight: 600; color: #3C4043; letter-spacing: .02em; }
+#tab-institutions .in-media-mark { width: 72%; height: 68px; border-radius: 16px; background: #fff; border: 1px solid var(--in-line); display: grid; place-items: center; padding: 12px 18px; box-shadow: 0 6px 18px rgba(32,33,36,.08); }
+#tab-institutions .in-media-mark img { max-width: 100%; max-height: 100%; object-fit: contain; display: none; }
+#tab-institutions .in-media-mark span { font-size: 15px; font-weight: 600; color: #3C4043; text-align: center; }
+#tab-institutions .in-media-tag { position: absolute; top: 10px; left: 10px; z-index: 1; display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; background: rgba(255,255,255,.92); color: #202124; font-size: 11.5px; font-weight: 500; }
+#tab-institutions .in-media-q { position: absolute; top: 10px; right: 10px; z-index: 1; display: inline-flex; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(32,33,36,.72); color: #fff; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+#tab-institutions .in-media-q.amber { background: #B06000; }
+#tab-institutions .in-media-badge { position: absolute; left: 10px; bottom: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 9px; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+#tab-institutions .in-media-badge img { width: 70%; height: 70%; object-fit: contain; }
+#tab-institutions .in-inv-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+#tab-institutions .in-inv-head { display: flex; gap: 12px; align-items: center; }
+#tab-institutions .in-avatar { position: relative; width: 40px; height: 40px; border-radius: 50%; background: var(--in-soft); color: var(--in-ink2); display: grid; place-items: center; font-weight: 600; font-size: 14px; flex: none; overflow: hidden; }
+#tab-institutions .in-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: none; }
+#tab-institutions .in-avatar.logo { background: #fff; border: 1px solid var(--in-line); }
+#tab-institutions .in-avatar.logo img { inset: 18%; width: 64%; height: 64%; object-fit: contain; }
+#tab-institutions .in-avatar.logo span { color: #3C4043; }
+#tab-institutions .in-avatar.mark { width: 88px; border-radius: 12px; background: #fff; border: 1px solid var(--in-line); }
+#tab-institutions .in-avatar.mark img { inset: 6px 8px; width: calc(100% - 16px); height: calc(100% - 12px); object-fit: contain; }
+#tab-institutions .in-avatar.mark span { color: #3C4043; }
+#tab-institutions .in-hero .in-avatar.mark { width: 128px; }
+#tab-institutions .in-inv-name { font-size: 16px; font-weight: 500; line-height: 1.25; }
+#tab-institutions .in-inv-mgr { font-size: 12.5px; color: var(--in-muted); }
+#tab-institutions .in-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; background: var(--in-soft); color: var(--in-ink2); white-space: nowrap; }
+#tab-institutions .in-chip.up { background: var(--in-up-bg); color: var(--in-up); }
+#tab-institutions .in-chip.down { background: var(--in-down-bg); color: var(--in-down); }
+#tab-institutions .in-chip.amber { background: var(--in-amber-bg); color: var(--in-amber); }
+#tab-institutions .in-inv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 12px; color: var(--in-muted); padding-top: 10px; border-top: 1px solid var(--in-line); }
+#tab-institutions .in-inv-stats b { display: block; font-size: 15px; font-weight: 500; color: var(--in-ink); white-space: nowrap; }
+#tab-institutions .in-toplogos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+#tab-institutions .in-toplogo { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px 0 3px; border-radius: 999px; background: var(--in-soft); font-size: 12px; color: var(--in-ink2); max-width: 100%; }
+#tab-institutions .in-toplogo .in-logo { width: 22px; height: 22px; }
+#tab-institutions .in-toplogo .in-logo span { font-size: 9px; }
+#tab-institutions .in-toplogo b { font-weight: 500; color: var(--in-ink); }
+#tab-institutions .in-inv-wait { font-size: 12.5px; color: var(--in-muted); display: flex; align-items: center; gap: 8px; }
+#tab-institutions .in-inv-wait i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--in-line); border-top-color: var(--in-ink2); animation: in-spin .8s linear infinite; }
+@keyframes in-spin { to { transform: rotate(360deg); } }
+#tab-institutions .in-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+/* detail */
+#tab-institutions .in-back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--in-muted); margin-bottom: 12px; }
+#tab-institutions .in-back:hover { color: var(--in-ink); }
+#tab-institutions .in-hero { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+#tab-institutions .in-hero .in-avatar { width: 56px; height: 56px; font-size: 18px; }
+#tab-institutions .in-hero-name { font-size: 22px; font-weight: 500; line-height: 1.2; }
+#tab-institutions .in-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+#tab-institutions .in-kpi { border: 1px solid var(--in-line); border-radius: 16px; padding: 10px 14px; background: var(--in-frame); }
+#tab-institutions .in-kpi small { display: block; font-size: 12px; color: var(--in-muted); }
+#tab-institutions .in-kpi b { font-size: 18px; font-weight: 500; }
+#tab-institutions .in-kpi span { display: block; font-size: 12px; color: var(--in-muted); }
+#tab-institutions .in-donut-wrap { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 18px 28px; align-items: center; }
+#tab-institutions .in-donut { width: 100%; height: auto; display: block; overflow: visible; }
+#tab-institutions .in-donut path.in-slice { stroke: var(--in-block); stroke-width: 2; cursor: pointer; transition: opacity .15s ease; }
+#tab-institutions .in-donut.hovering path.in-slice:not(.on) { opacity: .35; }
+#tab-institutions .in-donut .in-lead { fill: none; stroke: var(--in-faint); stroke-width: 1; }
+#tab-institutions .in-donut text { font-family: inherit; fill: var(--in-ink); }
+#tab-institutions .in-donut .in-lbl-t { font-size: 12.5px; font-weight: 600; }
+#tab-institutions .in-donut .in-lbl-p { font-size: 12px; fill: var(--in-blue); font-variant-numeric: tabular-nums; }
+#tab-institutions .in-donut .in-c-big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#tab-institutions .in-donut .in-c-small { font-size: 11.5px; fill: var(--in-muted); }
+#tab-institutions .in-donut .in-slice-logo circle { fill: #fff; }
+#tab-institutions .in-alloc-list { display: grid; gap: 2px; }
+#tab-institutions .in-alloc-row { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 12px; }
+#tab-institutions .in-alloc-row > i { width: 6px; height: 28px; border-radius: 3px; }
+#tab-institutions .in-alloc-row.on, #tab-institutions .in-alloc-row:hover { background: var(--in-soft); }
+#tab-institutions .in-alloc-row > .in-num { font-weight: 500; color: var(--in-blue); font-size: 14px; }
+#tab-institutions .in-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--in-ink2); }
+
+#tab-institutions .in-table-wrap { overflow-x: auto; margin: 0 -4px; }
+#tab-institutions table.in-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+#tab-institutions .in-table th { text-align: right; font-weight: 500; font-size: 12px; color: var(--in-muted); padding: 8px 10px; border-bottom: 1px solid var(--in-line); white-space: nowrap; }
+#tab-institutions .in-table th:first-child, #tab-institutions .in-table td:first-child { text-align: left; }
+#tab-institutions .in-table td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--in-line); white-space: nowrap; vertical-align: middle; }
+#tab-institutions .in-table tr:last-child td { border-bottom: 0; }
+#tab-institutions .in-table td.in-n { color: var(--in-faint); width: 28px; text-align: left; }
+#tab-institutions .in-wbar { display: inline-flex; align-items: center; gap: 8px; justify-content: flex-end; }
+#tab-institutions .in-wbar i { display: block; width: 70px; height: 6px; border-radius: 999px; background: var(--in-soft); overflow: hidden; }
+#tab-institutions .in-wbar i::after { content: ''; display: block; height: 100%; width: var(--w, 0%); background: var(--in-ink2); }
+#tab-institutions .in-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+#tab-institutions .in-filters button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--in-pill-line); background: var(--in-block); font-size: 12.5px; color: var(--in-muted); }
+#tab-institutions .in-filters button.on { background: var(--in-ink); border-color: var(--in-ink); color: var(--in-block); }
+#tab-institutions .in-up { color: var(--in-up); } #tab-institutions .in-down { color: var(--in-down); }
+
+/* stock ownership */
+#tab-institutions .in-own-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--in-soft); margin: 8px 0 10px; }
+#tab-institutions .in-own-bar span { height: 100%; }
+#tab-institutions .in-holders { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+#tab-institutions .in-holder { border: 1px solid var(--in-line); border-radius: 16px; padding: 12px 14px; background: var(--in-frame); display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer; }
+#tab-institutions .in-holder:hover { border-color: var(--in-ink); }
+#tab-institutions .in-holder-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--in-muted); }
+#tab-institutions .in-holder-row b { color: var(--in-ink); font-weight: 500; }
+#tab-institutions .in-tx { display: grid; gap: 0; }
+#tab-institutions .in-tx-row { display: grid; grid-template-columns: 86px minmax(0, 1fr) auto; gap: 10px; padding: 8px 0; border-top: 1px solid var(--in-line); font-size: 13px; align-items: center; }
+#tab-institutions .in-tx-row:first-child { border-top: 0; }
+#tab-institutions .in-tx-row small { display: block; color: var(--in-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tab-institutions .in-empty { padding: 18px; text-align: center; color: var(--in-muted); font-size: 13.5px; }
+#tab-institutions .in-holders .in-empty { grid-column: 1 / -1; }
+#tab-institutions .in-skel { border-radius: 22px; background: linear-gradient(90deg, var(--in-soft), var(--in-block), var(--in-soft)); background-size: 200% 100%; animation: in-shimmer 1.2s linear infinite; }
+@keyframes in-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { #tab-institutions .in-skel { animation: none; } }
+
+@media (max-width: 1000px) {
+  #tab-institutions .in-grid2 { grid-template-columns: 1fr; }
+  #tab-institutions .in-donut-wrap { grid-template-columns: 1fr; justify-items: center; }
+  #tab-institutions .in-alloc-list { width: 100%; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  #tab-institutions .in-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  #tab-institutions .in-frame { padding: 16px 12px 20px; border-radius: 24px; }
+  #tab-institutions .in-card { padding: 14px; }
+  #tab-institutions .in-search { min-width: 0; flex: 1 1 100%; }
+  #tab-institutions .in-tools { flex: 1 1 100%; }
+  #tab-institutions .in-seg { width: 100%; }
+  #tab-institutions .in-seg button { flex: 1; height: 36px; }
+  #tab-institutions .in-title { font-size: 22px; }
+  #tab-institutions .in-stock-copy small { max-width: 150px; }
+  #tab-institutions .in-filters button { height: 36px; }
+  #tab-institutions .in-donut .in-lbl-t { font-size: 15px; }
+  #tab-institutions .in-donut .in-lbl-p { font-size: 14px; }
+  #tab-institutions .in-donut .in-c-big { font-size: 26px; }
+  #tab-institutions .in-donut .in-c-small { font-size: 14px; }
+}
+@media (max-width: 767.98px) {
+  html[data-theme] #tab-institutions .in-frame { border: 0 !important; border-radius: 0 !important; padding: 4px 0 0 !important; background: transparent !important; box-shadow: none !important; }
+}
+
+/* ===== Key market indicators page (mi-*) ===== */
+#tab-indicators .mi-root { font-family: 'Google Sans', 'Anuphan', system-ui, sans-serif; color: var(--mn-ink); font-size: 15px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+#tab-indicators .mi-frame { max-width: 1240px; margin: 0 auto; }
+@media (min-width: 768px) {
+  html[data-theme] body #tab-indicators .mi-frame { background: var(--mn-frame); border: 3px solid var(--mn-ring); border-radius: 28px; box-shadow: inset 0 0 0 1px var(--mn-block-line); padding: 32px 36px 40px; }
+}
+@media (max-width: 767.98px) { html[data-theme] #tab-indicators .mi-frame { padding: 4px 0 0; } }
+#tab-indicators .mi-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+#tab-indicators .mi-eyebrow { font-size: 12.5px; color: var(--mn-muted); letter-spacing: .01em; margin-bottom: 6px; }
+#tab-indicators .mi-title { font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; }
+#tab-indicators .mi-sub { color: var(--mn-muted); font-size: 13.5px; margin-top: 4px; max-width: 640px; }
+#tab-indicators .mi-tools { display: flex; align-items: center; gap: 10px; color: var(--mn-muted); font-size: 12.5px; }
+.mi-refresh { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--mn-pill-line); background: var(--mn-block); color: var(--mn-ink2); font-size: 13px; cursor: pointer; }
+.mi-refresh:hover { border-color: var(--mn-ink); color: var(--mn-ink); }
+.mi-refresh:disabled { opacity: .55; cursor: default; }
+#tab-indicators .mi-error { padding: 12px 16px; border-radius: 14px; background: var(--mn-down-bg); color: var(--mn-down); margin-bottom: 14px; font-size: 14px; }
+#tab-indicators .mi-note-bar { padding: 10px 14px; border-radius: 14px; background: var(--mn-amber-bg); color: var(--mn-amber); margin-bottom: 14px; font-size: 13px; }
+
+#tab-indicators .mi-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin-bottom: 28px; }
+#tab-indicators .mi-panel { border: 1px solid var(--mn-block-line); border-radius: 22px; padding: 18px 20px; background: var(--mn-block); min-width: 0; }
+#tab-indicators .mi-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 12px; }
+#tab-indicators .mi-panel-head h2 { font-size: 15.5px; font-weight: 500; letter-spacing: -.005em; }
+#tab-indicators .mi-panel-head small { font-size: 12px; color: var(--mn-faint); }
+#tab-indicators .mi-hero > .mi-panel { display: flex; flex-direction: column; }
+#tab-indicators .mi-pillars { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+#tab-indicators .mi-pillar { border-radius: 16px; background: var(--mn-soft); padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+#tab-indicators .mi-pillar-title { font-size: 12.5px; color: var(--mn-muted); }
+#tab-indicators .mi-pillar-state { font-size: 18px; font-weight: 500; line-height: 1.25; }
+#tab-indicators .mi-segs { display: flex; gap: 2px; height: 6px; }
+#tab-indicators .mi-seg { flex: 1; border-radius: 3px; background: var(--mn-faint); opacity: .45; }
+#tab-indicators .mi-seg.t-good { background: var(--mn-up); opacity: 1; }
+#tab-indicators .mi-seg.t-caution { background: var(--mn-amber); opacity: 1; }
+#tab-indicators .mi-seg.t-bad { background: var(--mn-down); opacity: 1; }
+#tab-indicators .mi-pillar-count { font-size: 12px; color: var(--mn-muted); }
+
+#tab-indicators .mi-events { list-style: none; margin: 0; padding: 0; }
+#tab-indicators .mi-event { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--mn-line); }
+#tab-indicators .mi-event:first-child { border-top: 0; padding-top: 0; }
+#tab-indicators .mi-event:last-child { padding-bottom: 0; }
+#tab-indicators .mi-event-date { text-align: center; line-height: 1.1; }
+#tab-indicators .mi-event-date b { display: block; font-size: 18px; font-weight: 500; }
+#tab-indicators .mi-event-date small { font-size: 11.5px; color: var(--mn-muted); }
+#tab-indicators .mi-event-title { font-size: 13.5px; line-height: 1.3; }
+#tab-indicators .mi-event-sub { font-size: 12px; color: var(--mn-muted); line-height: 1.35; }
+#tab-indicators .mi-count { font-size: 12px; color: var(--mn-ink2); white-space: nowrap; }
+#tab-indicators .mi-event.soon .mi-count { color: var(--mn-blue); font-weight: 500; }
+
+#tab-indicators .mi-group { margin-bottom: 26px; }
+#tab-indicators .mi-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 10px; }
+#tab-indicators .mi-group-head h2 { font-size: 17px; font-weight: 500; }
+#tab-indicators .mi-group-head small { font-size: 12.5px; color: var(--mn-muted); }
+#tab-indicators .mi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 12px; }
+#tab-indicators .mi-card { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; text-align: left; border: 1px solid var(--mn-block-line); border-radius: 20px; padding: 16px; background: var(--mn-block); color: inherit; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+#tab-indicators .mi-card:hover { border-color: var(--mn-faint); box-shadow: var(--mn-lift); }
+#tab-indicators .mi-card:focus-visible, .mi-dialog :focus-visible { outline: 2px solid var(--mn-blue); outline-offset: 2px; }
+#tab-indicators .mi-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#tab-indicators .mi-card-name { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
+#tab-indicators .mi-card-sym { display: block; font-size: 12px; color: var(--mn-muted); }
+.mi-added { flex: none; font-size: 11px; line-height: 1; padding: 4px 7px; border-radius: 999px; border: 1px solid var(--mn-pill-line); color: var(--mn-muted); }
+#tab-indicators .mi-card-value { display: block; font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
+#tab-indicators .mi-card-change { display: block; font-size: 13px; color: var(--mn-ink2); min-height: 19px; }
+.mi-up { color: var(--mn-up) !important; }
+.mi-down { color: var(--mn-down) !important; }
+#tab-indicators .mi-spark { display: block; width: 100%; height: 44px; margin: 4px 0; overflow: visible; }
+#tab-indicators .mi-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; font-size: 12px; color: var(--mn-muted); }
+#tab-indicators .mi-card-next { display: block; font-size: 12px; color: var(--mn-ink2); padding-top: 8px; margin-top: 2px; border-top: 1px solid var(--mn-line); }
+#tab-indicators .mi-card-next b { font-weight: 500; }
+.mi-chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; font-size: 12px; line-height: 1.3; padding: 3px 9px; border-radius: 999px; background: var(--mn-soft); color: var(--mn-ink2); }
+.mi-chip::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--mn-faint); }
+.mi-chip.t-good { background: var(--mn-up-bg); color: var(--mn-up); }
+.mi-chip.t-good::before { background: var(--mn-up); }
+.mi-chip.t-caution { background: var(--mn-amber-bg); color: var(--mn-amber); }
+.mi-chip.t-caution::before { background: var(--mn-amber); }
+.mi-chip.t-bad { background: var(--mn-down-bg); color: var(--mn-down); }
+.mi-chip.t-bad::before { background: var(--mn-down); }
+#tab-indicators .mi-skel { min-height: 200px; border-radius: 20px; background: var(--mn-soft); animation: mi-pulse 1.4s ease-in-out infinite; }
+@keyframes mi-pulse { 50% { opacity: .55; } }
+#tab-indicators .mi-foot { font-size: 12.5px; color: var(--mn-muted); border-top: 1px solid var(--mn-line); padding-top: 14px; }
+
+.mi-dialog { font-family: 'Google Sans', 'Anuphan', system-ui, sans-serif; width: min(820px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 1px solid var(--mn-block-line); border-radius: 24px; background: var(--mn-block); color: var(--mn-ink); font-size: 14px; line-height: 1.55; font-variant-numeric: tabular-nums; box-shadow: var(--mn-lift); overflow-y: auto; }
+.mi-dialog::backdrop { background: rgba(10, 12, 16, .5); }
+.mi-d-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 18px; }
+.mi-d-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.mi-d-head h2 { font-size: 20px; font-weight: 500; line-height: 1.25; margin: 0; }
+.mi-d-head small { display: block; font-size: 12.5px; color: var(--mn-muted); }
+.mi-d-close { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--mn-pill-line); background: transparent; color: var(--mn-ink2); font-size: 18px; line-height: 1; cursor: pointer; }
+.mi-d-close:hover { color: var(--mn-ink); border-color: var(--mn-ink); }
+.mi-d-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.mi-d-value b { font-size: 34px; font-weight: 500; line-height: 1.1; letter-spacing: -.015em; }
+.mi-d-value span { color: var(--mn-ink2); }
+.mi-d-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12.5px; color: var(--mn-muted); margin-top: 6px; }
+.mi-d-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--mn-soft); align-self: flex-start; }
+.mi-d-seg button { height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--mn-muted); font-size: 12.5px; cursor: pointer; }
+.mi-d-seg button.on { background: var(--mn-seg-on); color: var(--mn-ink); box-shadow: var(--mn-seg-shadow); }
+.mi-d-chart { position: relative; }
+.mi-d-chart svg { display: block; width: 100%; height: 240px; touch-action: pan-y; }
+.mi-d-tip { position: absolute; top: 0; pointer-events: none; padding: 5px 9px; border-radius: 8px; background: var(--mn-ink); color: var(--mn-block); font-size: 12px; white-space: nowrap; transform: translateX(-50%); }
+.mi-d-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.mi-d-stat { border-radius: 12px; background: var(--mn-soft); padding: 9px 12px; min-width: 0; }
+.mi-d-stat small { display: block; font-size: 12px; color: var(--mn-muted); line-height: 1.3; }
+.mi-d-stat b { font-size: 15px; font-weight: 500; }
+.mi-d-sec h3 { font-size: 13.5px; font-weight: 500; color: var(--mn-ink); margin: 0 0 4px; }
+.mi-d-sec p { margin: 0; color: var(--mn-ink2); }
+.mi-d-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.mi-bands { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.mi-bands li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 7px 10px; border-radius: 10px; color: var(--mn-ink2); font-size: 13px; }
+.mi-bands li.active { background: var(--mn-soft); color: var(--mn-ink); }
+.mi-bands li.active .mi-now { font-size: 11.5px; color: var(--mn-muted); margin-left: 6px; }
+.mi-comp { display: grid; grid-template-columns: minmax(0, 1fr) 28px auto; gap: 8px; align-items: center; padding: 6px 0; font-size: 13px; color: var(--mn-ink2); border-top: 1px solid var(--mn-line); }
+.mi-comp:first-of-type { border-top: 0; }
+.mi-comp b { font-weight: 500; text-align: right; color: var(--mn-ink); }
+.mi-d-table summary { cursor: pointer; font-size: 13px; color: var(--mn-ink2); }
+.mi-d-table table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 13px; }
+.mi-d-table th { font-weight: 400; color: var(--mn-muted); text-align: left; }
+.mi-d-table th, .mi-d-table td { padding: 5px 2px; border-bottom: 1px solid var(--mn-line); }
+.mi-d-table td:last-child, .mi-d-table th:last-child { text-align: right; }
+.mi-d-source { font-size: 12.5px; color: var(--mn-muted); }
+.mi-d-source a { color: var(--mn-blue); text-decoration: none; }
+.mi-d-source a:hover { text-decoration: underline; }
+@media (max-width: 960px) { #tab-indicators .mi-hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  #tab-indicators .mi-title { font-size: 23px; }
+  #tab-indicators .mi-panel { padding: 14px; }
+  #tab-indicators .mi-grid { grid-template-columns: minmax(0, 1fr); }
+  #tab-indicators .mi-spark { height: 38px; }
+  .mi-dialog { width: 100vw; max-width: 100vw; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; border-width: 1px 0 0; }
+  .mi-d-body { padding: 18px 16px calc(24px + env(safe-area-inset-bottom)); }
+  .mi-d-cols { grid-template-columns: minmax(0, 1fr); }
+  .mi-d-value b { font-size: 28px; }
+  .mi-d-chart svg { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { #tab-indicators .mi-skel { animation: none; } #tab-indicators .mi-card { transition: none; } }
 
 /* ===== Financial statements page (fn-*) ===== */
 #tab-financials {
@@ -6277,6 +6618,233 @@ html[data-theme] .nt-h-side { flex: none; text-align: right; display: flex; flex
   #tab-dashboard .na-detail-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style><!-- /Redesign 2026: delete this whole <style id="redesign-2026"> block to roll back -->
+<style id="minimal-2026">
+/* =====================================================================
+   Minimal 2026: one quiet system for every framed page
+   ---------------------------------------------------------------------
+   * CSS only, loaded after redesign-2026. Side rail and card shapes are untouched.
+   * Direction (Linear / Vercel / Mercury style): one neutral palette for all six tabs,
+     hairline separation instead of filled surfaces, colour only where it carries meaning
+     (up / down / caution), quiet segmented controls, tabular numbers.
+   * Rollback: delete this whole <style id="minimal-2026"> block.
+   ===================================================================== */
+
+/* ---------- Shared tokens ---------- */
+html[data-theme="light"] {
+  --mn-ring: #ECECE9; --mn-frame: #FBFBFA; --mn-block: #FFFFFF; --mn-soft: #F3F4F5;
+  --mn-line: #ECEDEF; --mn-block-line: #E4E6E9; --mn-pill-line: #DCDFE3;
+  --mn-ink: #14171C; --mn-ink2: #3D434C; --mn-muted: #626974; --mn-faint: #858B95; --mn-blue: #1A6FE0;
+  --mn-up: #157F3B; --mn-down: #C8382B; --mn-amber: #9A6200;
+  --mn-up-bg: #EEF7F1; --mn-down-bg: #FCF0EE; --mn-amber-bg: #FBF5E8;
+  --mn-seg-on: #FFFFFF; --mn-seg-shadow: 0 1px 2px rgba(20, 23, 28, .08), 0 0 0 1px rgba(20, 23, 28, .05);
+  --mn-lift: 0 10px 28px rgba(20, 23, 28, .08);
+}
+html[data-theme="dark"] {
+  --mn-ring: #161B22; --mn-frame: #11161D; --mn-block: #161B23; --mn-soft: #1C222B;
+  --mn-line: rgba(255, 255, 255, .06); --mn-block-line: rgba(255, 255, 255, .08); --mn-pill-line: rgba(255, 255, 255, .11);
+  --mn-ink: #ECEEF1; --mn-ink2: #BDC3CC; --mn-muted: #8A929E; --mn-faint: #6C7480; --mn-blue: #8AB4F8;
+  --mn-up: #5DCB8A; --mn-down: #F0837A; --mn-amber: #E2B85C;
+  --mn-up-bg: rgba(93, 203, 138, .10); --mn-down-bg: rgba(240, 131, 122, .10); --mn-amber-bg: rgba(226, 184, 92, .10);
+  --mn-seg-on: rgba(255, 255, 255, .09); --mn-seg-shadow: none;
+  --mn-lift: 0 10px 28px rgba(0, 0, 0, .35);
+}
+
+/* every tab reads the same palette through its own token names */
+html[data-theme] body #tab-home {
+  --nh-frame: var(--mn-frame); --nh-card: var(--mn-block); --nh-soft: var(--mn-soft); --nh-line: var(--mn-block-line);
+  --nh-ink: var(--mn-ink); --nh-ink-2: var(--mn-ink2); --nh-muted: var(--mn-muted);
+  --nh-up: var(--mn-up); --nh-down: var(--mn-down); --nh-ring: var(--mn-ring); --nh-lift: var(--mn-lift);
+}
+html[data-theme] body #tab-dashboard {
+  --na-ring: var(--mn-ring); --na-frame: var(--mn-frame); --na-block: var(--mn-block); --na-block-line: var(--mn-block-line);
+  --na-line: var(--mn-line); --na-pill-line: var(--mn-pill-line); --na-soft: var(--mn-soft);
+  --na-ink: var(--mn-ink); --na-ink2: var(--mn-ink2); --na-muted: var(--mn-muted); --na-faint: var(--mn-faint); --na-blue: var(--mn-blue);
+  --na-up: var(--mn-up); --na-up-bg: var(--mn-up-bg); --na-down: var(--mn-down); --na-down-bg: var(--mn-down-bg);
+  --na-amber: var(--mn-amber); --na-amber-bg: var(--mn-amber-bg); --na-lift: var(--mn-lift);
+}
+html[data-theme] body #tab-portfolio {
+  --pf-ring: var(--mn-ring); --pf-frame: var(--mn-frame); --pf-block: var(--mn-block); --pf-block-line: var(--mn-block-line);
+  --pf-line: var(--mn-line); --pf-pill-line: var(--mn-pill-line); --pf-soft: var(--mn-soft);
+  --pf-ink: var(--mn-ink); --pf-ink2: var(--mn-ink2); --pf-muted: var(--mn-muted); --pf-faint: var(--mn-faint); --pf-blue: var(--mn-blue);
+  --pf-up: var(--mn-up); --pf-up-bg: var(--mn-up-bg); --pf-down: var(--mn-down); --pf-down-bg: var(--mn-down-bg);
+  --pf-amber: var(--mn-amber); --pf-amber-bg: var(--mn-amber-bg);
+}
+html[data-theme] body #tab-technical {
+  --tf-ring: var(--mn-ring); --tf-frame: var(--mn-frame); --tf-block: var(--mn-block); --tf-block-line: var(--mn-block-line);
+  --tf-line: var(--mn-line); --tf-pill-line: var(--mn-pill-line); --tf-soft: var(--mn-soft);
+  --tf-ink: var(--mn-ink); --tf-ink2: var(--mn-ink2); --tf-muted: var(--mn-muted); --tf-faint: var(--mn-faint);
+  --tf-up: var(--mn-up); --tf-up-bg: var(--mn-up-bg); --tf-down: var(--mn-down); --tf-down-bg: var(--mn-down-bg);
+  --tf-amber: var(--mn-amber); --tf-amber-bg: var(--mn-amber-bg);
+}
+html[data-theme] body #tab-institutions {
+  --in-ring: var(--mn-ring); --in-frame: var(--mn-frame); --in-block: var(--mn-block); --in-block-line: var(--mn-block-line);
+  --in-line: var(--mn-line); --in-pill-line: var(--mn-pill-line); --in-soft: var(--mn-soft);
+  --in-ink: var(--mn-ink); --in-ink2: var(--mn-ink2); --in-muted: var(--mn-muted); --in-faint: var(--mn-faint); --in-blue: var(--mn-blue);
+  --in-up: var(--mn-up); --in-up-bg: var(--mn-up-bg); --in-down: var(--mn-down); --in-down-bg: var(--mn-down-bg);
+  --in-amber: var(--mn-amber); --in-amber-bg: var(--mn-amber-bg);
+}
+html[data-theme] body #tab-financials {
+  --fn-ring: var(--mn-ring); --fn-frame: var(--mn-frame); --fn-block: var(--mn-block); --fn-block-line: var(--mn-block-line);
+  --fn-line: var(--mn-line); --fn-pill-line: var(--mn-pill-line); --fn-soft: var(--mn-soft);
+  --fn-ink: var(--mn-ink); --fn-ink2: var(--mn-ink2); --fn-muted: var(--mn-muted); --fn-faint: var(--mn-faint); --fn-blue: var(--mn-blue);
+  --fn-up: var(--mn-up); --fn-up-bg: var(--mn-up-bg); --fn-down: var(--mn-down); --fn-down-bg: var(--mn-down-bg);
+  --fn-amber: var(--mn-amber); --fn-amber-bg: var(--mn-amber-bg);
+}
+
+/* ---------- One font and number style on every page ---------- */
+html[data-theme] :is(#tab-technical .tf-root, #tab-home) { font-family: 'Google Sans', 'Anuphan', system-ui, sans-serif !important; }
+html[data-theme] :is(.nh-frame, .na-frame, .pf-frame, .tf-frame, .in-frame, .fn-frame) { font-variant-numeric: tabular-nums; }
+
+/* ---------- The frame: same size, ring and rhythm on every tab ---------- */
+@media (min-width: 768px) {
+  html[data-theme] body :is(#tab-home .nh-frame, #tab-dashboard .na-frame, #tab-portfolio .pf-frame,
+                            #tab-technical .tf-frame, #tab-institutions .in-frame, #tab-financials .fn-frame) {
+    max-width: 1240px; margin-left: auto; margin-right: auto;
+    background: var(--mn-frame) !important;
+    border: 3px solid var(--mn-ring) !important;
+    border-radius: 28px !important;
+    box-shadow: inset 0 0 0 1px var(--mn-block-line) !important;
+    padding: 32px 36px 40px !important;
+  }
+  html.nh-focus[data-theme] body #tab-dashboard .na-frame { max-width: 1400px; }
+}
+html[data-theme] #tab-home .nh-spot { display: none !important; }   /* hover glow: decoration only */
+
+/* ---------- Page headers ---------- */
+html[data-theme] :is(#tab-home .nh-eyebrow, #tab-dashboard .na-eyebrow, #tab-portfolio .pf-eyebrow,
+                     #tab-technical .tf-eyebrow, #tab-institutions .in-eyebrow, #tab-financials .fn-eyebrow) {
+  font-size: 12.5px; color: var(--mn-muted); letter-spacing: .01em; margin-bottom: 6px;
+}
+html[data-theme] :is(#tab-home .nh-title, #tab-portfolio .pf-title, #tab-technical .tf-title,
+                     #tab-institutions .in-title, #tab-financials .fn-title) {
+  font-size: 28px; font-weight: 500; line-height: 1.2; letter-spacing: -.015em; color: var(--mn-ink);
+}
+html[data-theme] #tab-institutions .in-sub, html[data-theme] #tab-home .nh-handle { color: var(--mn-muted); }
+
+/* ---------- Cards: same shape, one quiet surface ---------- */
+html[data-theme] body :is(#tab-dashboard .na-card, #tab-dashboard .na-banner, #tab-portfolio .pf-card,
+                          #tab-technical .tf-card, #tab-institutions .in-card, #tab-financials .fn-card) {
+  background-color: var(--mn-block) !important;
+  border-color: var(--mn-block-line) !important;
+  box-shadow: none !important;
+}
+html[data-theme] :is(#tab-dashboard .na-card-head h2, #tab-portfolio .pf-card-head h2, #tab-technical .tf-card-head h2,
+                     #tab-institutions .in-card-head h2, #tab-financials .fn-card-head h2, #tab-home .nh-side-head h2) {
+  font-size: 15.5px; font-weight: 500; letter-spacing: -.005em; color: var(--mn-ink);
+}
+html[data-theme] :is(#tab-dashboard .na-card-head small, #tab-portfolio .pf-card-head small, #tab-institutions .in-card-head small,
+                     #tab-financials .fn-card-head small, #tab-technical .tf-card-head .tf-note) {
+  font-size: 12px; color: var(--mn-faint);
+}
+html[data-theme] #tab-home .nh-stats { background: transparent; border-color: var(--mn-block-line); }
+
+/* ---------- Section tabs (underline) ---------- */
+html[data-theme] :is(#tab-home .nh-tabs, #tab-dashboard .na-tabs) { gap: 28px; border-bottom-color: var(--mn-line); }
+html[data-theme] :is(#tab-home .nh-tabs button, #tab-dashboard .na-tabs button) { font-size: 15px; color: var(--mn-muted); }
+html[data-theme] :is(#tab-home .nh-tabs button, #tab-dashboard .na-tabs button):hover { color: var(--mn-ink2); }
+html[data-theme] :is(#tab-home .nh-tabs button.active, #tab-dashboard .na-tabs button.active) { color: var(--mn-ink); border-color: var(--mn-ink); }
+
+/* ---------- Segmented controls: soft track, raised (not inverted) active item ---------- */
+html[data-theme] :is(#tab-dashboard .na-seg, #tab-portfolio .pf-seg, #tab-technical .tf-seg,
+                     #tab-institutions .in-seg, #tab-financials .fn-seg) {
+  padding: 3px; gap: 2px; border-radius: 999px; border: 0; background: var(--mn-soft);
+}
+html[data-theme] :is(#tab-dashboard .na-seg button, #tab-portfolio .pf-seg button, #tab-technical .tf-seg button,
+                     #tab-institutions .in-seg button, #tab-financials .fn-seg button) {
+  color: var(--mn-muted); transition: color .15s ease, background-color .15s ease;
+}
+html[data-theme] :is(#tab-dashboard .na-seg button, #tab-portfolio .pf-seg button, #tab-technical .tf-seg button,
+                     #tab-institutions .in-seg button, #tab-financials .fn-seg button):hover:not(:disabled) { color: var(--mn-ink); }
+html[data-theme] :is(#tab-dashboard .na-seg button.active, #tab-portfolio .pf-seg button.on, #tab-technical .tf-seg button.on,
+                     #tab-institutions .in-seg button.on, #tab-financials .fn-seg button.on) {
+  background: var(--mn-seg-on); color: var(--mn-ink); box-shadow: var(--mn-seg-shadow); font-weight: 500;
+}
+
+/* ---------- Chips, badges, tones: outline + dot, colour only for meaning ---------- */
+html[data-theme] :is(#tab-dashboard .na-badge, #tab-technical .tf-tone, #tab-institutions .in-chip) {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent !important; border: 1px solid var(--mn-pill-line); color: var(--mn-ink2);
+}
+html[data-theme] :is(#tab-dashboard .na-badge.up, #tab-technical .tf-tone.up, #tab-institutions .in-chip.up) { color: var(--mn-up); }
+html[data-theme] :is(#tab-dashboard .na-badge.down, #tab-technical .tf-tone.down, #tab-institutions .in-chip.down) { color: var(--mn-down); }
+html[data-theme] :is(#tab-dashboard .na-badge.amber, #tab-technical .tf-tone.mid, #tab-institutions .in-chip.amber) { color: var(--mn-amber); }
+html[data-theme] :is(#tab-dashboard .na-badge, #tab-technical .tf-tone, #tab-institutions .in-chip):is(.up, .down, .amber, .mid)::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none;
+}
+html[data-theme] :is(#tab-home .nh-chip, #tab-dashboard .na-chip, #tab-dashboard .na-recent button) {
+  background: transparent; border-color: var(--mn-pill-line); color: var(--mn-ink2);
+}
+html[data-theme] :is(#tab-home .nh-chip, #tab-dashboard .na-chip, #tab-dashboard .na-recent button):hover,
+html[data-theme] #tab-home .nh-chip.on { border-color: var(--mn-ink2); color: var(--mn-ink); }
+
+/* valuation checks on the analysis page: same outline + dot language */
+html[data-theme] #tab-dashboard .na-confidence span {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px;
+  background: transparent !important; border: 1px solid var(--mn-pill-line); color: var(--mn-ink2);
+}
+html[data-theme] #tab-dashboard .na-confidence span.good { color: var(--mn-up); }
+html[data-theme] #tab-dashboard .na-confidence span.warn { color: var(--mn-amber); }
+html[data-theme] #tab-dashboard .na-confidence span:is(.good, .warn)::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none;
+}
+html[data-theme] #tab-dashboard .na-confidence span.na-cls { color: var(--mn-ink); border-color: var(--mn-ink2); font-weight: 500; }
+
+/* filter pills: the active one is outlined in ink, not inverted */
+html[data-theme] :is(#tab-institutions .in-filters button, #tab-institutions .in-groups button) { background: transparent; border-color: var(--mn-pill-line); color: var(--mn-muted); }
+html[data-theme] :is(#tab-institutions .in-filters button, #tab-institutions .in-groups button):hover { color: var(--mn-ink); }
+html[data-theme] :is(#tab-institutions .in-filters button.on, #tab-institutions .in-groups button.on) {
+  background: var(--mn-soft); border-color: var(--mn-ink2); color: var(--mn-ink); font-weight: 500;
+}
+
+/* home: date as a quiet outlined disc */
+html[data-theme] #tab-home .nh-date { background: transparent; color: var(--mn-ink); box-shadow: inset 0 0 0 1px var(--mn-pill-line); }
+html[data-theme] #tab-home .nh-date small { color: var(--mn-muted); opacity: 1; }
+html[data-theme] #tab-home .nh-live { border-color: var(--mn-frame); width: 12px; height: 12px; }
+html[data-theme] #tab-home .nh-empty { border-style: solid; border-color: var(--mn-line); }
+
+/* financial health grades: tinted outline instead of a filled block */
+html[data-theme] #tab-financials .fn-grade {
+  background: color-mix(in srgb, currentColor 7%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 10px; font-weight: 500;
+}
+html[data-theme] #tab-financials .fn-grade.g-na { color: var(--mn-faint); }
+
+/* ---------- Notices: plain muted text, no box ---------- */
+html[data-theme] :is(#tab-technical .tf-notice, #tab-institutions .in-banner) {
+  background: transparent; border: 0; border-radius: 0; padding: 0; margin-bottom: 20px;
+  font-size: 12.5px; line-height: 1.6; color: var(--mn-muted);
+}
+html[data-theme] :is(#tab-technical .tf-notice b, #tab-institutions .in-banner b) { color: var(--mn-ink2); font-weight: 500; }
+html[data-theme] #tab-technical .tf-tfnote { background: transparent; border: 1px solid color-mix(in srgb, var(--mn-amber) 30%, transparent); }
+
+/* ---------- Technical page: lighter toolbar and status lines ---------- */
+html[data-theme] #tab-technical .tf-purpose button { background: transparent; border-color: var(--mn-block-line); }
+html[data-theme] #tab-technical .tf-purpose button:hover { background: var(--mn-soft); }
+html[data-theme] #tab-technical .tf-purpose button[aria-pressed="true"] { background: var(--mn-soft); border-color: var(--mn-pill-line); }
+html[data-theme] #tab-technical .tf-purpose button strong { font-weight: 500; }
+html[data-theme] #tab-technical .tf-purpose-status { font-size: 12px; color: var(--mn-faint); margin-bottom: 14px; }
+html[data-theme] #tab-technical .tf-tog[aria-pressed="true"] { background: var(--mn-soft); border-color: transparent; }
+html[data-theme] #tab-technical :is(#tf-line-summary, #tf-pattern-summary) { margin: 0 0 4px !important; font-size: 12px; color: var(--mn-faint); }
+html[data-theme] #tab-technical .tf-readout { margin-top: 10px; }
+html[data-theme] #tab-technical .tf-chip { background: transparent; border: 0; border-left: 1px solid var(--mn-line); border-radius: 0; padding: 2px 18px; min-width: 0; }
+html[data-theme] #tab-technical .tf-chip b { font-weight: 500; }
+html[data-theme] :is(#tab-technical .tf-expand, #tab-technical .tf-time-field select, #tab-technical .tf-time-field input) { background: transparent; border-color: var(--mn-pill-line); }
+
+/* ---------- Institutions: photo labels on a dark glass instead of white pills ---------- */
+html[data-theme] #tab-institutions .in-media-tag {
+  background: rgba(12, 14, 18, .55); color: #fff; font-weight: 400;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+
+/* ---------- Portfolio: one border on the holdings search, quiet portfolio picker ---------- */
+html[data-theme] #tab-portfolio .pf-table-search { border-radius: 999px; }
+html[data-theme] #tab-portfolio .pf-table-search input { border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+html[data-theme] #tab-portfolio .pf-select { background-color: transparent; border-color: var(--mn-pill-line); }
+
+/* ---------- Motion: keep it short and calm ---------- */
+html[data-theme] :is(#tab-home .nh-tile.near, #tab-home .nh-row.near) { box-shadow: var(--mn-lift); }
+</style><!-- /Minimal 2026: delete this whole <style id="minimal-2026"> block to roll back -->
 </head>
 <body class="antialiased">
 <div class="bg-orbs"></div>
@@ -6308,6 +6876,14 @@ html[data-theme] .nt-h-side { flex: none; text-align: right; display: flex; flex
       <button ontouchstart="" onclick="switchTab('financials')" id="nav-financials" class="nav-btn flex items-center gap-3 transition w-full text-left" title="Financial Statements">
         <i data-lucide="table-properties" class="w-5 h-5"></i>
         <span class="nav-label">งบการเงิน</span>
+      </button>
+      <button ontouchstart="" onclick="switchTab('institutions')" id="nav-institutions" class="nav-btn flex items-center gap-3 transition w-full text-left" title="นักลงทุนใหญ่">
+        <i data-lucide="landmark" class="w-5 h-5"></i>
+        <span class="nav-label">นักลงทุนใหญ่</span>
+      </button>
+      <button ontouchstart="" onclick="switchTab('indicators')" id="nav-indicators" class="nav-btn flex items-center gap-3 transition w-full text-left" title="ดัชนีสำคัญ">
+        <i data-lucide="activity" class="w-5 h-5"></i>
+        <span class="nav-label">ดัชนี</span>
       </button>
       
       <div class="mt-auto pt-4 border-t border-black/10 dark:border-white/10">
@@ -6896,7 +7472,7 @@ html[data-theme] .nt-h-side { flex: none; text-align: right; display: flex; flex
       <div class="pf-seg" id="pf-cur" role="group" aria-label="สกุลเงิน">
         <button type="button" data-cur="THB">฿ THB</button><button type="button" data-cur="USD">$ USD</button>
       </div>
-      <button type="button" class="pf-pill dark" id="pf-add-toggle">+ เพิ่มรายการซื้อ</button>
+      <button type="button" class="pf-pill dark" id="pf-add-toggle">+ บันทึกซื้อ / ขาย</button>
     </div>
   </div>
 
@@ -6908,9 +7484,10 @@ html[data-theme] .nt-h-side { flex: none; text-align: right; display: flex; flex
   <div class="pf-card pf-add" id="pf-add">
     <form id="pf-add-form" autocomplete="off">
       <div class="pf-field pf-ac-wrap"><label for="pf-f-sym">ชื่อย่อหุ้น</label><input id="pf-f-sym" placeholder="ค้นหา เช่น nvidia, PTT" required autocomplete="off"><div id="pf-ac" class="ac-dropdown"></div></div>
+      <div class="pf-field"><label for="pf-f-type">รายการ</label><select id="pf-f-type"><option value="BUY">ซื้อ</option><option value="SELL">ขาย</option></select></div>
       <div class="pf-field"><label for="pf-f-qty">จำนวนหุ้น</label><input id="pf-f-qty" type="number" step="any" min="0" placeholder="0" required></div>
-      <div class="pf-field"><label for="pf-f-price">ราคาที่ซื้อ/หุ้น</label><input id="pf-f-price" type="number" step="any" min="0" placeholder="เว้นว่าง = ราคาปัจจุบัน"></div>
-      <div class="pf-field"><label for="pf-f-date">วันที่ซื้อ</label><input id="pf-f-date" type="date"></div>
+      <div class="pf-field"><label for="pf-f-price" id="pf-f-price-label">ราคาที่ซื้อ/หุ้น</label><input id="pf-f-price" type="number" step="any" min="0" placeholder="เว้นว่าง = ราคาปัจจุบัน"></div>
+      <div class="pf-field"><label for="pf-f-date" id="pf-f-date-label">วันที่ซื้อ</label><input id="pf-f-date" type="date"></div>
       <button type="submit" class="pf-pill dark" id="pf-f-submit">บันทึก</button>
     </form>
     <div class="pf-add-msg" id="pf-add-msg"></div>
@@ -7414,6 +7991,49 @@ html[data-theme] .nt-h-side { flex: none; text-align: right; display: flex; flex
     <div class="tf-guide-grid" id="tf-guide"></div>
   </section>
 </div></div></div>
+<div id="tab-institutions" class="tab-content w-full hidden"><div class="in-root"><div class="in-frame">
+  <div class="in-top">
+    <div>
+      <div class="in-eyebrow">นักลงทุนใหญ่</div>
+      <div class="in-title" id="in-title">กองทุนและนักลงทุนระดับโลกถืออะไร</div>
+      <div class="in-sub">จากรายงาน 13F ที่ผู้จัดการกองทุนยื่นต่อ ก.ล.ต. สหรัฐ (SEC) ทุกไตรมาส และข้อมูลผู้ถือหุ้นรายบริษัท</div>
+    </div>
+    <div class="in-tools">
+      <form class="in-search" id="in-search-form" autocomplete="off" role="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="in-search-input" placeholder="ใครถือหุ้นนี้ เช่น AAPL, NVDA" aria-label="ค้นหาผู้ถือหุ้นของหุ้น">
+        <div id="in-ac" class="ac-dropdown"></div>
+      </form>
+      <div class="in-seg" id="in-views" role="tablist" aria-label="มุมมอง">
+        <button type="button" role="tab" data-v="overview" class="on" aria-selected="true">ภาพรวม</button><button type="button" role="tab" data-v="investor" aria-selected="false" disabled>รายนักลงทุน</button><button type="button" role="tab" data-v="stock" aria-selected="false" disabled>รายหุ้น</button>
+      </div>
+    </div>
+  </div>
+  <div class="in-banner" id="in-banner" hidden></div>
+  <div id="in-error" class="in-error" role="alert" hidden></div>
+  <section id="in-view-overview" aria-live="polite"></section>
+  <section id="in-view-investor" hidden aria-live="polite"></section>
+  <section id="in-view-stock" hidden aria-live="polite"></section>
+</div></div></div>
+<div id="tab-indicators" class="tab-content w-full hidden"><div class="mi-root"><div class="mi-frame">
+  <div class="mi-top">
+    <div>
+      <div class="mi-eyebrow">ดัชนี</div>
+      <div class="mi-title">ดัชนีสำคัญที่ควรดูก่อนลงทุน</div>
+      <div class="mi-sub">ค่าล่าสุด วิธีอ่าน และวันประกาศรอบถัดไป เวลาทั้งหมดเป็นเวลาไทย กดที่การ์ดเพื่อดูรายละเอียด</div>
+    </div>
+    <div class="mi-tools">
+      <span id="mi-updated" aria-live="polite"></span>
+      <button type="button" class="mi-refresh" id="mi-refresh">รีเฟรช</button>
+    </div>
+  </div>
+  <div id="mi-error" class="mi-error" role="alert" hidden></div>
+  <div id="mi-note" class="mi-note-bar" hidden></div>
+  <div id="mi-content" aria-live="polite"></div>
+  <div class="mi-foot">“เพิ่มเติม” คือดัชนีที่เสริมจากรายการหลัก ป้ายสถานะคำนวณจากเกณฑ์ที่แสดงในรายละเอียดของแต่ละดัชนี เป็นข้อมูลประกอบการตัดสินใจ ไม่ใช่คำแนะนำการลงทุน หน้านี้ยังไม่แสดงตัวเลขคาดการณ์ของนักวิเคราะห์ (Consensus)</div>
+</div></div>
+<dialog class="mi-dialog" id="mi-dialog" aria-labelledby="mi-d-title"></dialog>
+</div>
 <div id="tab-financials" class="tab-content w-full hidden"><div class="fn-root"><div class="fn-frame">
   <div class="fn-top">
     <div>
@@ -8119,6 +8739,8 @@ document.addEventListener('DOMContentLoaded', () => {
     <button type="button" onclick="switchTab('technical')" id="mobile-nav-technical" class="mobile-nav-btn"><span class="mnav-ico"><i data-lucide="chart-no-axes-combined"></i></span><span>กราฟ</span></button>
     <button type="button" onclick="switchTab('portfolio')" id="mobile-nav-portfolio" class="mobile-nav-btn"><span class="mnav-ico"><i data-lucide="pie-chart"></i></span><span>พอร์ต</span></button>
     <button type="button" onclick="switchTab('financials')" id="mobile-nav-financials" class="mobile-nav-btn"><span class="mnav-ico"><i data-lucide="table-properties"></i></span><span>งบการเงิน</span></button>
+    <button type="button" onclick="switchTab('institutions')" id="mobile-nav-institutions" class="mobile-nav-btn"><span class="mnav-ico"><i data-lucide="landmark"></i></span><span>นักลงทุน</span></button>
+    <button type="button" onclick="switchTab('indicators')" id="mobile-nav-indicators" class="mobile-nav-btn"><span class="mnav-ico"><i data-lucide="activity"></i></span><span>ดัชนี</span></button>
     <button type="button" onclick="openMeSheet()" id="mobile-nav-me" class="mobile-nav-btn" aria-haspopup="dialog"><span class="mnav-ico" id="mnav-me-ico"><i data-lucide="circle-user-round"></i></span><span>ฉัน</span></button>
   </nav>
   
@@ -8503,12 +9125,13 @@ document.addEventListener('DOMContentLoaded', () => {
       <details class="nt-why">
         <summary>ทำไมแจ้งเตือนอาจมาช้าหรือไม่มา</summary>
         <ul>
-          <li><b>กติกา 24 ชม. ของ Messenger:</b> Meta ให้เพจส่งข้อความได้เฉพาะภายใน 24 ชม. หลังคุณทักเพจครั้งล่าสุด นอกช่วงนี้แจ้งเตือนจะรอไว้ (สถานะ "รอคุณทักเพจ") ทักข้อความอะไรก็ได้ เช่น "ต่อ" แล้วระบบจะส่งที่ค้างให้ทันที</li>
+          <li><b>รับต่อเนื่องผ่าน LINE:</b> เชื่อม LINE ในโปรไฟล์และเพิ่มเพื่อนบัญชีทางการ แล้วรับข่าว ราคา และสรุปรวมตามที่ตั้งไว้ได้โดยไม่ต้องพิมพ์ "ต่อ"</li>
+          <li><b>กติกา 24 ชม. ของ Messenger:</b> Meta ให้เพจส่งข้อความได้ภายใน 24 ชม. หลังคุณทักเพจครั้งล่าสุด นอกช่วงนี้เฉพาะ Messenger จะรอคุณทักใหม่ ส่วน LINE ที่เชื่อมไว้ยังส่งได้ตามปกติ</li>
           <li><b>ช่วงเงียบ:</b> แจ้งเตือนรอจนพ้นช่วงเงียบ</li>
           <li><b>จำนวนต่อวัน:</b> เมื่อถึงจำนวนที่ตั้งไว้ ที่เหลือของวันนั้นจะไม่ถูกส่ง</li>
           <li><b>ไม่ส่งซ้ำ:</b> ข่าวเดียวกัน (แม้มาจากหลายหุ้นหรือทั้งพอร์ตและ Watchlist) ส่งครั้งเดียว และเว้นระยะข่าวหุ้นตัวเดิมตามที่ตั้ง</li>
           <li><b>หมดอายุ:</b> ข่าวที่รอเกิน 24 ชม. และราคาที่รอเกิน 6 ชม. จะไม่ส่งแล้ว เพราะข้อมูลเก่าเกินไป</li>
-          <li><b>สรุปข่าวเช้า:</b> ส่งทุกวันเมื่อถึงเวลาที่ตั้งไว้ (ภายใน 5 ชม.หลังเวลานั้น) ต้องมีหน้าต่าง 24 ชม.เปิดอยู่ ถ้าหน้าต่างปิดจะรอไว้และหมดอายุใน 8 ชม. เพื่อไม่ส่งข่าวเช้าตอนกลางคืน</li>
+          <li><b>สรุปข่าวเช้า:</b> ส่งทุกวันเมื่อถึงเวลาที่ตั้งไว้ (ภายใน 5 ชม.หลังเวลานั้น) LINE ส่งได้โดยไม่ต้องทักก่อน ส่วน Messenger ต้องอยู่ในช่วง 24 ชม. ข่าวเช้าหมดอายุใน 8 ชม.</li>
           <li><b>รอบการตรวจ:</b> ระบบตรวจอัตโนมัติทุกวันตอน 08:00 (เวลาไทย) และทุกครั้งที่คุณทักเพจ จึงอาจไม่ได้แจ้งทันทีที่เกิดเหตุการณ์</li>
           <li><b>ข้อมูลที่มี:</b> ข่าวหุ้นมาจาก Yahoo Finance เฉพาะข่าวที่ Yahoo ผูกกับหุ้นนั้น หุ้นไทยส่วนใหญ่จึงยังไม่มีข่าว ข้อความข่าวใช้หัวข้อและบทสรุปที่สำนักข่าวเขียนเอง ไม่มีการสรุปหรือแต่งเพิ่ม ถ้าสำนักข่าวไม่มีบทสรุปจะส่งเฉพาะหัวข่าว</li>
         </ul>
@@ -8828,7 +9451,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return result;
     }
     function escapeHtml(t) {
-      return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
     function formatCap(b) {
       if(b <= 0) return '';
@@ -9114,7 +9737,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    let REALTIME_FX = { 'USDTHB': 35.5, 'THBUSD': 0.028, 'USDUSD': 1, 'THBTHB': 1 };
+    // No invented exchange rate: cross-currency rates stay unknown until /api/quote/fast returns the live one.
+    let REALTIME_FX = { 'USDUSD': 1, 'THBTHB': 1 };
+    window.fxMissing = false;
     let preferredCurrency = 'THB';
 
     async function syncFXRates() {
@@ -9124,10 +9749,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (data && data.last > 0) {
           REALTIME_FX['USDTHB'] = data.last;
           REALTIME_FX['THBUSD'] = 1 / data.last;
+          window.fxMissing = false;
           updatePortfolioUI();
+        } else {
+          setTimeout(syncFXRates, 10000);
         }
       } catch(e) {
-        console.error('Failed to fetch realtime FX rates, using fallback', e);
+        console.error('Failed to fetch realtime FX rates', e);
+        setTimeout(syncFXRates, 10000);
       }
     }
     
@@ -9147,7 +9776,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function getExchangeRate(orig, pref) {
       if (orig === pref) return 1.0;
       const pair = `${orig}${pref}`;
-      return REALTIME_FX[pair] || 1.0;
+      if (REALTIME_FX[pair]) return REALTIME_FX[pair];
+      // Unknown cross rate: keep numbers finite but flag it so the portfolio can warn instead of passing a guess off as real.
+      if (orig && pref && orig !== pref) window.fxMissing = true;
+      return 1.0;
     }
 
     function getMarketCapCategory(marketCap) {
@@ -9160,7 +9792,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return 'Nano Cap';
     }
 
-    async function fetchRealPriceForPortfolio(symbol, qty, buyPrice, txDate) {
+    async function fetchRealPriceForPortfolio(symbol, qty, buyPrice, txDate, silent) {
+      let added = false;
       const btn = document.getElementById('add-btn');
       btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> กำลังดึงราคา...`;
       btn.disabled = true;
@@ -9191,12 +9824,14 @@ document.addEventListener('DOMContentLoaded', () => {
             portfolio: window.currentPortfolioName || 'Main Portfolio'
           };
           transactions.push(newTx);
+          added = true;
           computeHoldings();
           
           // Ensure we attach real-time stats to the computed holding
           const existing = portfolio.find(p => p.symbol === data.symbol);
           if (existing) {
              existing.price = realPrice;
+             existing.priceLive = true;
              existing.beta = fun.beta || 0;
              existing.marketCap = fun.marketCap || 0;
              existing.marketCapCat = getMarketCapCategory(fun.marketCap);
@@ -9205,16 +9840,23 @@ document.addEventListener('DOMContentLoaded', () => {
           updatePortfolioUI();
           schedulePortfolioSave();
         } else {
-          alert(`ไม่พบราคาของสัญลักษณ์ "${symbol}" ในตลาด`);
+          if (!silent) alert(`ไม่พบราคาของสัญลักษณ์ "${symbol}" ในตลาด`);
         }
       } catch (e) {
         console.error("Portfolio add error", e);
-        alert(`เกิดข้อผิดพลาดในการดึงข้อมูลของหุ้น "${symbol}": ` + e.message);
+        if (!silent) alert(`เกิดข้อผิดพลาดในการดึงข้อมูลของหุ้น "${symbol}": ` + e.message);
       } finally {
         btn.innerHTML = `<i data-lucide="plus" class="w-4 h-4"></i> เพิ่มเข้าพอร์ต`;
         btn.disabled = false;
         lucide.createIcons();
       }
+      return added;
+    }
+
+    // Today's date in the user's own time zone (toISOString() would give the UTC date).
+    function localToday() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     }
 
     async function addHolding(e) {
@@ -9227,15 +9869,23 @@ document.addEventListener('DOMContentLoaded', () => {
       let symbol = document.getElementById('hold-symbol').value.toUpperCase().trim();
       let qty = parseFloat(document.getElementById('hold-qty').value);
       let buyPrice = parseFloat(document.getElementById('hold-price').value || 0);
-      let holdDate = document.getElementById('hold-date').value || new Date().toISOString().substring(0, 10);
+      if (!Number.isFinite(buyPrice) || buyPrice < 0) buyPrice = 0;
+      let holdDate = document.getElementById('hold-date').value || localToday();
       
+      if (symbol && qty > 0 && buyPrice === 0 && holdDate < localToday()) {
+        // The live price would be recorded as the cost of a past date, which is wrong.
+        if (!(e && e.silent)) alert('ระบุราคาซื้อด้วย เพราะวันที่ซื้อเป็นวันในอดีต ระบบไม่มีราคาย้อนหลังของวันนั้น');
+        return false;
+      }
       if(symbol && qty > 0) {
-        fetchRealPriceForPortfolio(symbol, qty, buyPrice, holdDate);
+        const added = await fetchRealPriceForPortfolio(symbol, qty, buyPrice, holdDate, !!(e && e.silent));
         document.getElementById('hold-symbol').value = '';
         document.getElementById('hold-qty').value = '';
         document.getElementById('hold-price').value = '';
-        document.getElementById('hold-date').value = new Date().toISOString().substring(0, 10);
+        document.getElementById('hold-date').value = localToday();
+        return added;
       }
+      return false;
     }
 
     function removeHolding(index) {
@@ -9256,8 +9906,9 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           const res = await fetch('/api/quote/fast?symbol=' + encodeURIComponent(pItem.symbol));
           const data = await res.json();
-          if (data.last > 0 && pItem.price !== data.last) {
+          if (data.last > 0 && (pItem.price !== data.last || pItem.priceLive === false)) {
             pItem.price = data.last;
+            pItem.priceLive = true;
             changed = true;
           }
         } catch (e) {
@@ -9288,6 +9939,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (data.name) pItem.name = data.name;
           if (data.last > 0) {
              pItem.price = data.last;
+             pItem.priceLive = true;
           }
           changed = true;
         } catch (e) {
@@ -11290,7 +11942,7 @@ ${JSON.stringify({
            qtyInput.value = '';
            priceInput.value = '';
            if (dateInput) {
-               dateInput.value = new Date().toISOString().substring(0, 10);
+               dateInput.value = localToday();
            }
            qtyInput.focus();
        }
@@ -11314,7 +11966,7 @@ ${JSON.stringify({
        errorEl.innerText = '';
        
        if (!qty || qty <= 0 || !price || price < 0) {
-           errorEl.innerText = 'Invalid quantity or price.';
+           errorEl.innerText = 'จำนวนหรือราคาไม่ถูกต้อง';
            return;
        }
        
@@ -11322,7 +11974,7 @@ ${JSON.stringify({
        if (!existingHolding) return;
        
        if (type === 'SELL' && safeSub(existingHolding.qty, qty) < 0) {
-           errorEl.innerText = `Cannot sell more than owned (${existingHolding.qty.toLocaleString()}).`;
+           errorEl.innerText = `ขายได้ไม่เกินจำนวนที่ถืออยู่ (${existingHolding.qty.toLocaleString()})`;
            return;
        }
        
@@ -11461,6 +12113,7 @@ ${JSON.stringify({
       portfolio.forEach(p => {
          currentStats[p.symbol] = {
             price: p.price,
+            priceLive: p.priceLive,
             beta: p.beta,
             marketCap: p.marketCap,
             marketCapCat: p.marketCapCat,
@@ -11471,7 +12124,12 @@ ${JSON.stringify({
          };
       });
 
-      const filteredTx = transactions.filter(t => (t.portfolio || 'Main Portfolio') === (window.currentPortfolioName || 'Main Portfolio'));
+      // Replay in date order so back-dated entries get the right average cost; entry order breaks ties.
+      const filteredTx = transactions
+        .map((t, i) => ({ t, i, ms: Date.parse(t.date) }))
+        .filter(({ t }) => (t.portfolio || 'Main Portfolio') === (window.currentPortfolioName || 'Main Portfolio'))
+        .sort((a, b) => ((Number.isFinite(a.ms) ? a.ms : 0) - (Number.isFinite(b.ms) ? b.ms : 0)) || (a.i - b.i))
+        .map(({ t }) => t);
       filteredTx.forEach(t => {
         if (!holdingsMap[t.symbol]) {
           holdingsMap[t.symbol] = {
@@ -11492,9 +12150,10 @@ ${JSON.stringify({
           h.qty = safeAdd(h.qty, t.qty);
           h.totalCost = safeAdd(h.totalCost, safeMul(t.qty, t.price));
         } else if (t.type === 'SELL') {
+          const sellQty = Math.min(t.qty, h.qty); // never sell more than is held at that date
           const avgCost = safeDiv(h.totalCost, h.qty);
-          h.qty = safeSub(h.qty, t.qty);
-          h.totalCost = safeSub(h.totalCost, safeMul(t.qty, avgCost));
+          h.qty = safeSub(h.qty, sellQty);
+          h.totalCost = h.qty > 0 ? safeSub(h.totalCost, safeMul(sellQty, avgCost)) : 0;
         }
       });
       
@@ -11506,6 +12165,7 @@ ${JSON.stringify({
         // Restore stats if available
         if (currentStats[h.symbol]) {
            h.price = currentStats[h.symbol].price;
+           h.priceLive = currentStats[h.symbol].priceLive;
            h.beta = currentStats[h.symbol].beta;
            h.marketCap = currentStats[h.symbol].marketCap;
            h.marketCapCat = currentStats[h.symbol].marketCapCat || 'Unknown';
@@ -11514,7 +12174,8 @@ ${JSON.stringify({
            h.targetMeanPrice = currentStats[h.symbol].targetMeanPrice;
            h.dividendRate = currentStats[h.symbol].dividendRate;
         } else {
-           h.price = h.avgBuyPrice; // default
+           h.price = h.avgBuyPrice; // placeholder only: no live quote yet
+           h.priceLive = false;
            h.marketCapCat = 'Unknown';
         }
         index++;
@@ -11917,7 +12578,7 @@ ${JSON.stringify({
       const selector = document.getElementById('portfolio-selector');
       if (selector) {
         selector.innerHTML = window.userPortfolios.map(name => 
-          `<option value="${name}" ${name === window.currentPortfolioName ? 'selected' : ''}>${name}</option>`
+          `<option value="${escapeHtml(name)}" ${name === window.currentPortfolioName ? 'selected' : ''}>${escapeHtml(name)}</option>`
         ).join('');
       }
     };
@@ -11930,9 +12591,9 @@ ${JSON.stringify({
       if (listContainer) {
         listContainer.innerHTML = window.userPortfolios.map(name => `
           <div class="flex items-center justify-between bg-white/5 border border-white/10 rounded-lg p-2 text-xs">
-            <span class="font-bold text-white">${name}</span>
+            <span class="font-bold text-white">${escapeHtml(name)}</span>
             ${name !== 'Main Portfolio' ? `
-              <button onclick="window.deletePortfolio('${name}')" class="text-red-400 hover:text-red-500 transition p-1 hover:bg-white/5 rounded" title="ลบพอร์ต">
+              <button data-name="${escapeHtml(name)}" onclick="window.deletePortfolio(this.dataset.name)" class="text-red-400 hover:text-red-500 transition p-1 hover:bg-white/5 rounded" title="ลบพอร์ต">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
               </button>
             ` : `<span class="opacity-50 text-[10px] uppercase font-bold text-zinc-500">Default</span>`}
@@ -12000,7 +12661,7 @@ ${JSON.stringify({
     // Initialize date inputs to today
     const holdDateEl = document.getElementById('hold-date');
     if (holdDateEl) {
-      holdDateEl.value = new Date().toISOString().substring(0, 10);
+      holdDateEl.value = localToday();
     }
 
     
@@ -13744,7 +14405,18 @@ ${JSON.stringify({
         $('na-chg').className = 'na-chg na-num ' + upDown(chg);
       }
       const now = new Date();
-      $('na-asof').textContent = `อัปเดต ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+      $('na-asof').textContent = `โหลดเมื่อ ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} น.`;
+      // The time above is when this page loaded, not when the price was quoted. Show the quote's own time,
+      // with the date when it is not fresh (market closed, weekend, delayed feed).
+      fetch('/api/quote/fast?symbol=' + encodeURIComponent(sym)).then((r) => (r.ok ? r.json() : null)).then((q) => {
+        const t = q && Date.parse(q.asOf || '');
+        if (!Number.isFinite(t) || state.symbol !== sym) return;
+        const when = new Date(t);
+        const hm = String(when.getHours()).padStart(2, '0') + ':' + String(when.getMinutes()).padStart(2, '0') + ' น.';
+        $('na-asof').textContent = Date.now() - t < 20 * 60e3
+          ? `อัปเดต ${hm}`
+          : `ราคา ณ ${when.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })} ${hm}`;
+      }).catch(() => {});
 
       const pe = Number(f.forwardPE) || Number(f.trailingPE) || Number(f.pe);
       const dy = Number(f.dividendYield);
@@ -14459,7 +15131,15 @@ ${JSON.stringify({
       $('na-models').innerHTML = robustModelRows(models);
 
       const reasons = v.reasons || {};
-      const list = (items, empty) => (items && items.length ? items : [empty]).map((item) => `<li>${esc(item)}</li>`).join('');
+      // The engine reports data-quality problems as internal codes; show them in Thai.
+      const ISSUE_TH = {
+        shares_market_cap_mismatch: 'จำนวนหุ้นไม่สอดคล้องกับมูลค่าตลาด',
+        financial_data_stale: 'งบการเงินล่าสุดเก่าเกินไป',
+        currency_missing: 'ไม่พบสกุลเงินของงบการเงิน',
+        cash_flow_proxy_not_eligible: 'ข้อมูลกระแสเงินสดใช้แทนไม่ได้'
+      };
+      const issueText = window.nlIssueText = (item) => String(item).replace(/^(คุณภาพข้อมูล: )(\w+)(:.*)?$/, (m, pre, code, rest) => code === 'filled_from_annual_report' ? pre + 'เติมข้อมูลบางรายการจากรายงานประจำปี' : (ISSUE_TH[code] ? pre + ISSUE_TH[code] : m));
+      const list = (items, empty) => (items && items.length ? items : [empty]).map((item) => `<li>${esc(issueText(item))}</li>`).join('');
       $('na-reasons').innerHTML = `
         <div class="na-reason-box support"><b>ปัจจัยสนับสนุน</b><ul>${list(reasons.supports, 'ยังไม่มีปัจจัยสนับสนุนเพียงพอ')}</ul></div>
         <div class="na-reason-box risk"><b>ความเสี่ยงที่ต้องพิจารณา</b><ul>${list(reasons.risks, 'ไม่พบความเสี่ยงเด่นจากข้อมูลที่มี')}</ul></div>`;
@@ -14496,7 +15176,7 @@ ${JSON.stringify({
           renderClassChecks(v);
           $('na-model-source').textContent = 'แสดงเพื่ออธิบาย แต่ไม่นำมารวมเป็นราคาเป้าหมาย';
           const risks = v.reasons && v.reasons.risks && v.reasons.risks.length ? v.reasons.risks : ['ไม่มีโมเดลมูลค่าที่น่าเชื่อถือเพียงพอ'];
-          $('na-reasons').innerHTML = `<div class="na-reason-box risk"><b>เหตุผลที่ยังไม่ออกคำแนะนำ</b><ul>${risks.map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>`;
+          $('na-reasons').innerHTML = `<div class="na-reason-box risk"><b>เหตุผลที่ยังไม่ออกคำแนะนำ</b><ul>${risks.map((item) => `<li>${esc(window.nlIssueText ? window.nlIssueText(item) : item)}</li>`).join('')}</ul></div>`;
         } else {
           $('na-models').innerHTML = '<p class="na-empty" style="padding:6px 8px">ไม่มีโมเดลที่ใช้ได้กับสินทรัพย์นี้</p>';
           $('na-confidence').innerHTML = '';
@@ -14961,7 +15641,7 @@ ${JSON.stringify({
     }
 
     // ---------------- side list: wheel to change page, direction-aware transition ----------------
-    const ORDER = ['home', 'dashboard', 'technical', 'portfolio', 'financials'];
+    const ORDER = ['home', 'dashboard', 'technical', 'portfolio', 'financials', 'institutions', 'indicators'];
     const activeTab = () => { const b = document.querySelector('.rail-nav .nav-btn.active'); return b ? b.id.replace('nav-', '') : 'home'; };
     if (typeof window.switchTab === 'function') {
       const previousSwitchTab = window.switchTab;
@@ -15037,8 +15717,9 @@ ${JSON.stringify({
         const value = price * h.qty * r, cost = avg * h.qty * r;
         const q = dayQuotes[h.symbol];
         const dayPct = q && isFinite(q.change_pct) ? q.change_pct : null;
-        const dayAbs = dayPct == null ? 0 : value - value / (1 + dayPct / 100);
-        return { h, price, avg, value, cost, pl: value - cost, plPct: cost > 0 ? (value - cost) / cost * 100 : 0, dayPct, dayAbs };
+        const dayAbs = dayPct == null || h.priceLive === false ? 0 : value - value / (1 + dayPct / 100);
+        const live = h.priceLive !== false;
+        return { h, price, avg, value, cost, live, pl: live ? value - cost : 0, plPct: live && cost > 0 ? (value - cost) / cost * 100 : 0, dayPct, dayAbs };
       }).sort((a, b) => b.value - a.value);
       const total = list.reduce((s, x) => s + x.value, 0);
       list.forEach((x) => { x.weight = total > 0 ? x.value / total * 100 : 0; });
@@ -15113,12 +15794,12 @@ ${JSON.stringify({
         return `<tr class="pf-item${expanded ? ' open' : ''}" data-sym="${esc(h.symbol)}">
             <td data-label="Ticker"><div class="pf-stock">${logo(h.symbol)}<div class="pf-stock-copy"><button type="button" class="pf-sym" data-act="toggle" aria-expanded="${expanded}">${esc(h.symbol)}</button>${name}</div></div></td>
             <td data-label="สัดส่วน" class="pf-num">${x.weight.toFixed(2)}%</td>
-            <td data-label="ราคาล่าสุด" class="pf-num">${money(x.price, nc)}</td>
+            <td data-label="ราคาล่าสุด" class="pf-num">${x.live ? money(x.price, nc) : '–'}</td>
             <td data-label="ต้นทุนเฉลี่ย" class="pf-num">${money(x.avg, nc)}</td>
             <td data-label="เปลี่ยนวันนี้" class="pf-num ${x.dayPct == null ? '' : cls(x.dayPct)}">${x.dayPct == null ? '–' : pct(x.dayPct)}</td>
-            <td data-label="กำไร/ขาดทุน %" class="pf-num ${cls(x.pl)}">${pct(x.plPct)}</td>
-            <td data-label="กำไรวันนี้" class="pf-num ${cls(x.dayAbs)}">${x.dayPct == null ? '–' : signed(x.dayAbs)}</td>
-            <td data-label="กำไร/ขาดทุน" class="pf-num ${cls(x.pl)}">${signed(x.pl)}</td>
+            <td data-label="กำไร/ขาดทุน %" class="pf-num ${cls(x.pl)}">${x.live ? pct(x.plPct) : 'รอราคา'}</td>
+            <td data-label="กำไรวันนี้" class="pf-num ${cls(x.dayAbs)}">${x.dayPct == null || !x.live ? '–' : signed(x.dayAbs)}</td>
+            <td data-label="กำไร/ขาดทุน" class="pf-num ${cls(x.pl)}">${x.live ? signed(x.pl) : '–'}</td>
             <td data-label="มูลค่าตลาด" class="pf-num">${money(x.value)}</td>
             <td data-label="จำนวนหุ้น" class="pf-num">${qty}</td>
           </tr>
@@ -15127,6 +15808,7 @@ ${JSON.stringify({
             <div class="pf-detail-actions">
               <button type="button" class="pf-pill" data-act="analyze">วิเคราะห์หุ้นนี้</button>
               <button type="button" class="pf-pill" data-act="buy">ซื้อเพิ่ม</button>
+              <button type="button" class="pf-pill" data-act="sell">ขาย</button>
               <button type="button" class="pf-pill" data-act="remove" style="color:var(--pf-down)">ลบหุ้นออกจากพอร์ต</button>
             </div>
           </div></td></tr>`;
@@ -15312,7 +15994,18 @@ ${JSON.stringify({
 
     function render() {
       if (!$('pf-list')) return;
+      window.fxMissing = false;
       const { list, total } = rows();
+      let fxWarn = $('pf-fx-warn');
+      if (!fxWarn) {
+        fxWarn = document.createElement('div');
+        fxWarn.id = 'pf-fx-warn';
+        fxWarn.setAttribute('role', 'status');
+        fxWarn.style.cssText = 'margin:8px 0;padding:8px 12px;border-radius:10px;font-size:12.5px;background:rgba(245,158,11,.12);color:#f59e0b';
+        fxWarn.textContent = 'ยังดึงอัตราแลกเปลี่ยนจริงไม่ได้ ยอดรวมข้ามสกุลเงินยังไม่ถูกต้อง ระบบกำลังลองใหม่';
+        $('pf-list').parentNode.insertBefore(fxWarn, $('pf-list'));
+      }
+      fxWarn.hidden = !window.fxMissing;
       renderTop();
       renderSummary(list, total);
       renderList(list);
@@ -15646,19 +16339,54 @@ ${JSON.stringify({
 
     // add form
     let addWait = null;
-    function toggleAdd(force, sym) {
+    function syncAddType() {
+      const sell = $('pf-f-type').value === 'SELL';
+      $('pf-f-price-label').textContent = sell ? 'ราคาที่ขาย/หุ้น' : 'ราคาที่ซื้อ/หุ้น';
+      $('pf-f-date-label').textContent = sell ? 'วันที่ขาย' : 'วันที่ซื้อ';
+      $('pf-f-price').placeholder = sell ? 'ต้องระบุ' : 'เว้นว่าง = ราคาตลาดตอนนี้';
+    }
+    $('pf-f-type').addEventListener('change', syncAddType);
+    function toggleAdd(force, sym, type) {
       const box = $('pf-add');
       const on = force == null ? !box.classList.contains('open') : force;
       box.classList.toggle('open', on);
-      $('pf-add-toggle').textContent = on ? 'ปิด' : '+ เพิ่มรายการซื้อ';
+      $('pf-add-toggle').textContent = on ? 'ปิด' : '+ บันทึกซื้อ / ขาย';
       if (on) {
-        if (!$('pf-f-date').value) $('pf-f-date').value = new Date().toISOString().slice(0, 10);
+        $('pf-f-type').value = type === 'SELL' ? 'SELL' : 'BUY';
+        syncAddType();
+        if (!$('pf-f-date').value) $('pf-f-date').value = localToday();
         if (sym) $('pf-f-sym').value = sym;
         (sym ? $('pf-f-qty') : $('pf-f-sym')).focus();
       }
     }
-    $('pf-add-form').addEventListener('submit', (e) => {
+    // Record a SELL transaction: it must be priced, and cannot exceed what was held on that date or what is held now.
+    function recordSale(sym, qty, price, date) {
+      const msg = (t) => { $('pf-add-msg').textContent = t; };
+      if (!(price > 0)) { msg('การขายต้องระบุราคาขายต่อหุ้น'); return; }
+      const holding = portfolio.find((h) => h.symbol === sym);
+      if (!holding) { msg(`ไม่มี ${sym} ในพอร์ตนี้`); return; }
+      const inPf = (t) => t.symbol === sym && (t.portfolio || 'Main Portfolio') === (window.currentPortfolioName || 'Main Portfolio');
+      const cutoff = Date.parse(date);
+      const heldAt = transactions.filter(inPf).filter((t) => Date.parse(t.date) <= cutoff)
+        .reduce((s, t) => s + (t.type === 'SELL' ? -t.qty : t.qty), 0);
+      if (qty > holding.qty + 1e-9) { msg(`ขายได้ไม่เกินที่ถืออยู่ (${holding.qty.toLocaleString()} หุ้น)`); return; }
+      if (qty > heldAt + 1e-9) { msg(`ณ วันที่ ${date} คุณถือ ${Math.max(0, heldAt).toLocaleString()} หุ้น ขายเกินจำนวนไม่ได้`); return; }
+      transactions.push({
+        id: 'tx_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        symbol: holding.symbol, name: holding.name, qty, price, date: new Date(date).toISOString(),
+        origCurrency: holding.origCurrency, type: 'SELL', sector: holding.sector,
+        realizedPnL: safeMul(qty, safeSub(price, holding.avgBuyPrice)),
+        portfolio: window.currentPortfolioName || 'Main Portfolio'
+      });
+      computeHoldings();
+      updatePortfolioUI();
+      schedulePortfolioSave();
+      msg(`บันทึกขาย ${sym} ${qty.toLocaleString()} หุ้นแล้ว`);
+      ['pf-f-sym', 'pf-f-qty', 'pf-f-price'].forEach((id) => { $(id).value = ''; });
+    }
+    $('pf-add-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if ($('pf-f-submit').disabled) return;
       const sym = $('pf-f-sym').value.trim().toUpperCase();
       const qty = parseFloat($('pf-f-qty').value);
       if (!/^[A-Z0-9.\-=^]{1,20}$/.test(sym)) { $('pf-add-msg').textContent = 'ชื่อย่อหุ้นไม่ถูกต้อง'; return; }
@@ -15667,26 +16395,25 @@ ${JSON.stringify({
       $('hold-qty').value = String(qty);
       $('hold-price').value = $('pf-f-price').value;
       $('hold-date').value = $('pf-f-date').value;
-      const before = (typeof transactions !== 'undefined' ? transactions.length : 0);
+      const price = parseFloat($('pf-f-price').value);
+      if ($('pf-f-type').value === 'SELL') { recordSale(sym, qty, price, $('pf-f-date').value || localToday()); return; }
+      if ($('pf-f-price').value !== '' && !(price > 0)) { $('pf-add-msg').textContent = 'ราคาซื้อต้องมากกว่า 0'; return; }
+      if ($('pf-f-price').value === '' && $('pf-f-date').value && $('pf-f-date').value < localToday()) {
+        $('pf-add-msg').textContent = 'วันที่ซื้อเป็นวันในอดีต กรุณาระบุราคาซื้อ (ระบบไม่มีราคาย้อนหลังของวันนั้น)';
+        return;
+      }
       $('pf-f-submit').disabled = true;
       $('pf-add-msg').textContent = `กำลังดึงราคา ${sym}...`;
-      addHolding({ preventDefault() {} });
-      clearInterval(addWait);
-      const started = Date.now();
-      addWait = setInterval(() => {
-        const btn = $('add-btn');
-        const done = typeof transactions !== 'undefined' && transactions.length > before;
-        if (done || (btn && !btn.disabled && Date.now() - started > 800) || Date.now() - started > 20000) {
-          clearInterval(addWait);
-          $('pf-f-submit').disabled = false;
-          if (done) {
-            $('pf-add-msg').textContent = `เพิ่ม ${sym} แล้ว`;
-            ['pf-f-sym', 'pf-f-qty', 'pf-f-price'].forEach((id) => { $(id).value = ''; });
-          } else {
-            $('pf-add-msg').textContent = `เพิ่ม ${sym} ไม่สำเร็จ ตรวจชื่อย่อหุ้นอีกครั้ง`;
-          }
-        }
-      }, 300);
+      let ok = false;
+      try { ok = await addHolding({ preventDefault() {}, silent: true }); }
+      catch (err) { ok = false; }
+      $('pf-f-submit').disabled = false;
+      if (ok) {
+        $('pf-add-msg').textContent = `เพิ่ม ${sym} แล้ว`;
+        ['pf-f-sym', 'pf-f-qty', 'pf-f-price'].forEach((id) => { $(id).value = ''; });
+      } else {
+        $('pf-add-msg').textContent = `เพิ่ม ${sym} ไม่สำเร็จ ไม่พบราคาหรือเชื่อมต่อไม่ได้ ตรวจชื่อย่อหุ้นแล้วลองใหม่`;
+      }
     });
 
     // events
@@ -15745,7 +16472,8 @@ ${JSON.stringify({
         if (toggle) toggle.setAttribute('aria-expanded', String(expanded));
       }
       else if (act.dataset.act === 'analyze') { const inp = $('searchInput'); if (inp) inp.value = sym; if (typeof window.handleSearch === 'function') window.handleSearch({ preventDefault() {} }); if (typeof window.switchTab === 'function') window.switchTab('dashboard'); }
-      else if (act.dataset.act === 'buy') { toggleAdd(true, sym); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (act.dataset.act === 'sell') { toggleAdd(true, sym, 'SELL'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+      else if (act.dataset.act === 'buy') { toggleAdd(true, sym, 'BUY'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       else if (act.dataset.act === 'remove') {
         if (!confirm(`ลบ ${sym} และรายการซื้อขายทั้งหมดของหุ้นนี้ออกจากพอร์ต?`)) return;
         const idx = portfolio.findIndex((h) => h.symbol === sym);
@@ -15873,6 +16601,7 @@ ${JSON.stringify({
       action.disabled = true;
       try {
         if (connected && enabled) {
+          if (!confirm('ยกเลิกการเชื่อมต่อ Messenger? คุณจะไม่ได้รับแจ้งเตือนทาง Messenger จนกว่าจะเชื่อมใหม่')) return;
           await request('/api/messenger/link', 'DELETE');
           pendingCode = '';
           box.hidden = true;
@@ -15973,6 +16702,7 @@ ${JSON.stringify({
           else status.textContent = 'เพิ่มเพื่อน Portfolio Pro ใน LINE ก่อน แล้วรอสักครู่';
           return;
         }
+        if (!confirm('ยกเลิกการเชื่อมต่อ LINE? คุณจะไม่ได้รับแจ้งเตือนทาง LINE จนกว่าจะเชื่อมใหม่')) return;
         await request('/api/line/link', 'DELETE');
         linked = false;
         status.textContent = 'ยกเลิกการเชื่อมต่อแล้ว';
@@ -16000,6 +16730,8 @@ ${JSON.stringify({
     const reasonText = (r) => !r ? '' : REASON[r] || (/^retry_exhausted_/.test(r) ? 'ลองส่งหลายครั้งไม่สำเร็จ' : /^retry_/.test(r) ? 'กำลังลองส่งใหม่' : 'ส่งไม่ได้');
     let settings = null;
     let linkState = null;
+    let lineState = null;
+    const lineReady = () => !!(lineState && lineState.configured && lineState.connected && lineState.enabled && lineState.friendStatus === 'following');
 
     async function api(url, method = 'GET', body) {
       const headers = await window.aiRequestHeaders();
@@ -16065,6 +16797,20 @@ ${JSON.stringify({
       box.classList.remove('is-ok', 'is-warn');
       action.hidden = true;
       const l = linkState;
+      if (lineReady()) {
+        box.classList.add('is-ok');
+        text.textContent = 'LINE พร้อมรับแจ้งเตือนอัตโนมัติ ไม่ต้องพิมพ์ "ต่อ"' + (l && l.enabled ? (l.windowOpen ? ' · Messenger รับได้ถึง ' + fmt(l.windowEndsAt) : ' · Messenger หมดช่วง 24 ชม. แต่ LINE ยังรับได้') : '');
+        return;
+      }
+      const connectLine = () => { closeNotifySettings(); openEditProfileModal(); $('pm-line-action')?.focus(); };
+      if (!l || !l.connected || !l.enabled || !l.windowOpen) {
+        box.classList.add('is-warn');
+        text.textContent = lineState && lineState.connected && lineState.friendStatus !== 'following'
+          ? 'เชื่อม LINE แล้ว แต่ต้องเพิ่มเพื่อนบัญชีทางการก่อน จึงจะรับแจ้งเตือนต่อเนื่องได้'
+          : 'รับแจ้งเตือนต่อเนื่องโดยไม่ต้องพิมพ์ "ต่อ": เชื่อม LINE และเพิ่มเพื่อนบัญชีทางการ · Messenger ต้องทักเพจภายใน 24 ชม.';
+        action.textContent = 'ตั้งค่า LINE'; action.hidden = false; action.onclick = connectLine;
+        return;
+      }
       if (!l) { text.textContent = 'ตรวจสอบสถานะ Messenger ไม่ได้'; return; }
       if (!l.connected || !l.enabled) {
         box.classList.add('is-warn');
@@ -16102,18 +16848,22 @@ ${JSON.stringify({
       $('nt-history').innerHTML = items.length ? items.slice(0, 30).map((h) => {
         const st = STATUS[h.status] || [h.status, ''];
         const why = reasonText(h.reason);
+        const lineDelivery = (h.deliveries || []).find(d => d.channel === 'line');
+        const lineBadge = lineDelivery ? `<span class="nt-badge ${lineDelivery.status === 'sent' ? 'ok' : 'warn'}">LINE · ${esc(({ sent: 'ส่งแล้ว', queued: 'รอส่ง', retry: 'กำลังลองส่งใหม่', sending: 'กำลังส่ง', failed: 'ส่งไม่สำเร็จ' })[lineDelivery.status] || lineDelivery.status)}</span>` : '';
+        const messengerBadge = linkState && linkState.connected || h.status === 'sent' ? `<span class="nt-badge ${st[1]}">Messenger · ${esc(st[0])}</span>` : '';
         const title = h.url && /^https:\/\//.test(h.url) ? `<a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>` : esc(h.title);
         return `<div class="nt-h"><div class="nt-text"><small>${esc(h.category_label)}${h.symbols && h.symbols.length ? ' · ' + esc(h.symbols.join(', ')) : ''}</small><b>${title}</b></div>
-          <div class="nt-h-side"><span class="nt-badge ${st[1]}">${esc(st[0])}</span><span>${esc(fmt(h.sent_at || h.created_at))}</span>${why && h.status !== 'sent' ? `<span>${esc(why)}</span>` : ''}</div></div>`;
+          <div class="nt-h-side">${lineBadge}${messengerBadge || (!lineDelivery ? `<span class="nt-badge ${st[1]}">${esc(st[0])}</span>` : '')}<span>${esc(fmt(lineDelivery?.sent_at || h.sent_at || h.created_at))}</span>${why && h.status !== 'sent' && messengerBadge ? `<span>Messenger · ${esc(why)}</span>` : ''}</div></div>`;
       }).join('') : '<div class="nt-empty">ยังไม่มีการแจ้งเตือน</div>';
     }
 
     async function load() {
       say('nt-save-status', '', 'กำลังโหลด...');
       try {
-        const [s, link] = await Promise.all([api('/api/notify/settings'), api('/api/messenger/link').catch(() => null)]);
+        const [s, link, line] = await Promise.all([api('/api/notify/settings'), api('/api/messenger/link').catch(() => null), api('/api/line/link').catch(() => null)]);
         settings = s.settings;
         linkState = link;
+        lineState = line;
         fillSelects(s.timezones);
         renderSettings();
         renderLink();
@@ -16159,7 +16909,7 @@ ${JSON.stringify({
         const r = await api('/api/notify/settings', 'PUT', next);
         settings = r.settings;
         renderSettings();
-        const warn = settings.enabled && linkState && (!linkState.connected || !linkState.enabled) ? ' (ยังไม่ได้เชื่อม Messenger จึงยังไม่มีการส่ง)' : '';
+        const warn = settings.enabled && !lineReady() && (!linkState || !linkState.connected || !linkState.enabled || !linkState.windowOpen) ? ' (เชื่อม LINE เพื่อรับต่อเนื่อง หรือทักเพจเพื่อเปิดช่วง Messenger)' : '';
         say('nt-save-status', 'ok', 'บันทึกแล้ว' + warn);
       } catch (e) { say('nt-save-status', 'error', e.message); }
       finally { btn.disabled = false; }
@@ -17793,6 +18543,7 @@ ${JSON.stringify({
       $('tf-skel').hidden = false; $('tf-skel').textContent = 'กำลังโหลดกราฟ…';
       $('tf-strip').innerHTML = '<span class="tf-note">กำลังโหลด ' + esc(sym) + '…</span>';
       setCards('<div class="tf-empty">กำลังโหลด ' + esc(sym) + '…</div>');
+      let stage = 'data';
       try {
         await loadTimeframes();
         if (req !== state.req) return;
@@ -17803,10 +18554,11 @@ ${JSON.stringify({
         const d = await res.json();
         if (req !== state.req) return;
         if (!d || d.status === 'unavailable' || !Array.isArray(d.bars) || !d.bars.length) throw new Error('no-data');
+        stage = 'render';
         state.loading = false; state.data = d; state.symbol = d.symbol || state.symbol;
         const v = derive(d);
         state.plan = null; state.sel = null; state.patternChoice = 'auto';
-        renderStrip(d, v); renderShortTermForecast(d); renderIndicators(d); renderLevels(d, v); renderPatterns(d); renderRates(d); renderPlans(d); renderWhy();
+        renderStrip(d, v); renderShortTermForecast(d); renderIndicators(d, v); renderLevels(d, v); renderPatterns(d); renderRates(d); renderPlans(d); renderWhy();
         renderChart(d); syncPurpose();
         $('tf-readout').textContent = 'เลื่อนเมาส์บนกราฟเพื่อดูราคาและค่าอินดิเคเตอร์ของแต่ละแท่ง';
         const tn = $('tf-tfnote'), extra = d.issues && d.issues.some((x) => /^showing_last_/.test(x)) ? ' · แสดง 3,500 แท่งล่าสุดของช่วงที่เลือก' : '';
@@ -17817,9 +18569,10 @@ ${JSON.stringify({
         $('tf-source').textContent = 'แท่งราคา ' + intervalLabel(d.interval) + ': ' + (d.source || 'Yahoo Finance') + (d.timeframe && d.timeframe.derived ? ' · รวมจากแท่ง ' + d.timeframe.sourceLabel : '') + ' · ล่าสุด ' + dateTh(d.asOf) + (d.intraday ? ' (เวลาตลาด ' + tzOf() + ')' : '') + (d.issues && d.issues.length ? ' · หมายเหตุ: ' + d.issues.join(', ') : '');
       } catch (e) {
         if (req !== state.req) return;
+        console.error('[technical] ' + stage + ' failed:', e);
         state.loading = false; state.data = null; removeChart(); syncPurpose(); renderShortTermForecast(null);
         $('tf-skel').hidden = false;
-        const msg = e.message === 'bad-timeframe' ? (e.detail || 'กรอบเวลานี้ไม่รองรับช่วงที่เลือก') : e.message === 'timeframe-metadata-unavailable' ? 'โหลดรายการกรอบเวลาไม่สำเร็จ กรุณาลองใหม่' : e.message === 'not-ready' ? 'ระบบข้อมูลเทคนิคยังไม่เปิดใช้งาน' : e.message === 'chart-library-unavailable' ? 'โหลดไลบรารีกราฟไม่สำเร็จ ลองรีเฟรชหน้า' : 'ไม่พบข้อมูลราคาของ ' + sym + ' หรือระบบขัดข้องชั่วคราว';
+        const msg = stage === 'render' ? 'โหลดราคาของ ' + sym + ' แล้ว แต่แสดงกราฟไม่สำเร็จ กรุณาลองใหม่หรือรีเฟรชหน้า' : e.message === 'bad-timeframe' ? (e.detail || 'กรอบเวลานี้ไม่รองรับช่วงที่เลือก') : e.message === 'timeframe-metadata-unavailable' ? 'โหลดรายการกรอบเวลาไม่สำเร็จ กรุณาลองใหม่' : e.message === 'not-ready' ? 'ระบบข้อมูลเทคนิคยังไม่เปิดใช้งาน' : e.message === 'chart-library-unavailable' ? 'โหลดไลบรารีกราฟไม่สำเร็จ ลองรีเฟรชหน้า' : 'ไม่พบข้อมูลราคาของ ' + sym + ' หรือระบบขัดข้องชั่วคราว';
         $('tf-skel').textContent = msg;
         $('tf-readout').textContent = 'ไม่มีข้อมูลราคาในกรอบที่เลือก';
         showError(msg);
@@ -18143,4 +18896,774 @@ ${JSON.stringify({
       </div>
     </div>
   </div>
+  <script>
+  // Institutional / superinvestor holdings page (in-*). Data: /api/institutions* (SEC 13F-HR, OpenFIGI, Yahoo ownership).
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    if (!$('tab-institutions')) return;
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const PALETTE = ['#4285F4', '#34A853', '#FBBC04', '#EA4335', '#A142F4', '#24C1E0', '#FA7B17', '#F439A0', '#9AA0A6', '#7CB342'];
+    const state = { view: 'overview', overview: null, investor: null, stock: null, filter: 'all', group: 'all', donut: [], token: 0 };
+
+    // ---------- formatting ----------
+    const money = (v, cur) => {
+      if (v == null || !isFinite(v)) return '–';
+      const sym = !cur || cur === 'USD' ? '$' : cur === 'THB' ? '฿' : cur + ' ';
+      const a = Math.abs(v);
+      const s = a >= 1e12 ? (a / 1e12).toFixed(2) + 'T' : a >= 1e9 ? (a / 1e9).toFixed(1) + 'B' : a >= 1e6 ? (a / 1e6).toFixed(1) + 'M' : a >= 1e3 ? (a / 1e3).toFixed(1) + 'K' : a.toFixed(0);
+      return (v < 0 ? '−' : '') + sym + s;
+    };
+    const count = (v) => (v == null || !isFinite(v) ? '–' : Math.abs(v) >= 1e9 ? (v / 1e9).toFixed(2) + 'B' : Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : Number(v).toLocaleString('en-US'));
+    const pctOf = (v, d = 1) => (v == null || !isFinite(v) ? '–' : (v * 100).toFixed(d) + '%');
+    const dateTh = (iso) => { const t = Date.parse(iso || ''); return isFinite(t) ? new Date(t).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : '–'; };
+    const initials = (s) => String(s || '').replace(/^(ก่อตั้งโดย|มูลนิธิ)\s*/, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const logo = (ticker, label) => {
+      const base = String(ticker || '').replace(/\.BK$/, '');
+      const txt = esc((base || label || '?').replace(/[^A-Za-z0-9ก-๙]/g, '').slice(0, 2));
+      if (!base) return `<div class="in-logo"><span>${txt}</span></div>`;
+      return `<div class="in-logo"><img src="https://financialmodelingprep.com/image-stock/${encodeURIComponent(base)}.png" alt="" onload="this.style.display='block';this.nextElementSibling.style.display='none'" onerror="this.remove()"><span>${txt}</span></div>`;
+    };
+    // Issuer names in 13F are upper-case abbreviations ("BANK OF AMER CORP"); keep them but soften the case.
+    const SUFFIX = { Plc: 'PLC', Nv: 'N.V.', Sa: 'S.A.', Ag: 'AG', Etf: 'ETF', Spdr: 'SPDR', Adr: 'ADR', Lp: 'LP', Llc: 'LLC' };
+    const issuerName = (s) => String(s || '').toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()).replace(/\b(Plc|Nv|Sa|Ag|Etf|Spdr|Adr|Lp|Llc)\b/g, (m) => SUFFIX[m]);
+    const stockCell = (ticker, issuer, clickable = true) => {
+      const inner = `${logo(ticker, issuer)}<div class="in-stock-copy"><b>${esc(ticker || issuerName(issuer))}</b><small>${esc(ticker ? issuerName(issuer) : 'ไม่พบชื่อย่อ')}</small></div>`;
+      return clickable && ticker ? `<button type="button" class="in-link in-stock" data-stock="${esc(ticker)}">${inner}</button>` : `<div class="in-stock">${inner}</div>`;
+    };
+    const CHANGE = {
+      new: (h) => '<span class="in-chip up">ซื้อใหม่</span>',
+      add: (h) => `<span class="in-chip up">เพิ่ม +${h.changePct != null ? (h.changePct * 100).toFixed(h.changePct < 1 ? 1 : 0) : ''}%</span>`,
+      reduce: (h) => `<span class="in-chip down">ลด ${h.changePct != null ? '−' + Math.abs(h.changePct * 100).toFixed(1) + '%' : ''}</span>`,
+      same: () => '<span class="in-chip">คงเดิม</span>',
+      exit: () => '<span class="in-chip down">ขายหมด</span>'
+    };
+    const changeChip = (h) => (CHANGE[h.change] ? CHANGE[h.change](h) : '<span class="in-chip">–</span>');
+
+    // ---------- data ----------
+    // Requests are shared (a hover prefetch and the click that follows use one fetch), time out after 55 s and
+    // are retried once on a network error or a 5xx, which covers a serverless cold start that drops the first try.
+    const cache = {};
+    async function fetchJson(url) {
+      for (let attempt = 0; ; attempt += 1) {
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 55000);
+        let res = null, data = null;
+        try {
+          res = await fetch(url, { signal: ctl.signal });
+          try { data = await res.json(); } catch (_) { /* non-JSON error page */ }
+        } catch (e) {
+          if (attempt < 1) { await new Promise((r) => setTimeout(r, 1200)); continue; }
+          throw new Error(e.name === 'AbortError' ? 'เซิร์ฟเวอร์ตอบช้าเกินไป ลองใหม่อีกครั้ง' : 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่อีกครั้ง');
+        } finally { clearTimeout(timer); }
+        if (res.ok) return data;
+        if (res.status >= 500 && attempt < 1) { await new Promise((r) => setTimeout(r, 1200)); continue; }
+        throw new Error((data && data.error) || 'โหลดข้อมูลไม่สำเร็จ');
+      }
+    }
+    function api(url) {
+      if (!cache[url]) cache[url] = fetchJson(url).catch((e) => { delete cache[url]; throw e; });
+      return cache[url];
+    }
+    const showError = (msg) => { const e = $('in-error'); e.hidden = !msg; e.textContent = msg || ''; };
+    function setBanner(html) { const b = $('in-banner'); b.hidden = !html; b.innerHTML = html || ''; }
+
+    function setView(v) {
+      state.view = v;
+      document.querySelectorAll('#in-views button').forEach((b) => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      ['overview', 'investor', 'stock'].forEach((k) => { $('in-view-' + k).hidden = k !== v; });
+      if (v === 'overview' && state.overview) setBanner(overviewBanner(state.overview));
+      if (v === 'investor' && state.investor) setBanner(investorBanner(state.investor));
+      if (v === 'stock' && state.stock) setBanner(stockBanner(state.stock));
+      const scroller = document.querySelector('main') || document.scrollingElement;
+      if (scroller && $('tab-institutions').getBoundingClientRect().top < 0) $('tab-institutions').scrollIntoView({ block: 'start' });
+    }
+    const skeleton = (heights) => heights.map((h) => `<div class="in-skel" style="height:${h}px;margin-bottom:14px"></div>`).join('');
+
+    // ---------- overview ----------
+    const overviewBanner = (o) => `<span aria-hidden="true">ⓘ</span><span>ข้อมูลถึง <b>${esc(o.quarter || '–')}</b> · กองทุนยื่น 13F ได้ช้าสุด 45 วันหลังจบไตรมาส จึงเป็นภาพย้อนหลัง ไม่ใช่การซื้อขายล่าสุด · รายงานเฉพาะหุ้นสหรัฐฝั่งซื้อ (ไม่รวม short และรายการที่ขอปกปิด)</span>`;
+
+    // ---------- people / firm imagery ----------
+    const GROUPS = { legend: 'นักลงทุนระดับโลก', hedge: 'เฮดจ์ฟันด์', inst: 'สถาบันการลงทุน' };
+    const GROUP_ORDER = ['legend', 'hedge', 'inst'];
+    const GROUP_NOTE = { legend: 'นักลงทุนที่คนทั่วโลกติดตามพอร์ต', hedge: 'สายพื้นฐาน นักเคลื่อนไหว และ Quant', inst: 'บริษัทจัดการกองทุนและกองทุนความมั่งคั่งแห่งชาติ' };
+    const titleOf = (i) => i.person || i.manager;
+    const subOf = (i) => (i.person ? i.manager : i.style);
+    const shortName = (issuer) => issuerName(issuer).split(' ')[0];
+    const favicon = (site) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(site)}&sz=128`;
+    // Images stay hidden until they load (so never loading="lazy": a lazy image with display:none is never fetched). Google's favicon service answers unknown domains with a 16 px globe,
+    // so anything that small counts as missing and the initials stay.
+    const IMG_OK = `onload="if(this.naturalWidth<32){this.remove();return}this.style.display='block';var n=this.nextElementSibling;if(n)n.style.display='none'" onerror="this.remove()"`;
+    function avatar(i) {
+      const ini = `<span>${esc(initials(titleOf(i)))}</span>`;
+      if (i.photo) return `<div class="in-avatar"><img src="${esc(i.photo.src)}" alt="" ${IMG_OK}>${ini}</div>`;
+      if (i.logo) return `<div class="in-avatar mark"><img src="${esc(i.logo.src)}" alt="${esc(i.manager)}" ${IMG_OK}>${ini}</div>`;
+      if (i.place) return `<div class="in-avatar place"><img src="${esc(i.place.src)}" alt="" ${IMG_OK}>${ini}</div>`;
+      if (i.site) return `<div class="in-avatar logo"><img src="${esc(favicon(i.site))}" alt="" ${IMG_OK}>${ini}</div>`;
+      return `<div class="in-avatar">${ini}</div>`;
+    }
+    function media(i, k) {
+      const tag = `<span class="in-media-tag">${GROUPS[i.group] || ''}</span>`;
+      const q = i.quarter ? `<span class="in-media-q${i.stale ? ' amber' : ''}">${i.stale ? 'ล่าสุด ' : ''}${esc(i.quarter)}</span>` : '';
+      const pic = i.photo || (!i.logo && i.place);
+      if (pic) {
+        const badge = i.site ? `<span class="in-media-badge"><img src="${esc(favicon(i.site))}" alt="" loading="lazy" onload="if(this.naturalWidth<32)this.parentNode.remove()" onerror="this.parentNode.remove()"></span>` : '';
+        return `<div class="in-media"><img class="in-photo${i.photo ? '' : ' place'}" src="${esc(pic.src)}" alt="${esc(titleOf(i))}" loading="lazy" onerror="this.parentNode.classList.add('brand');this.remove()">${tag}${q}${badge}</div>`;
+      }
+      if (i.logo) {
+        return `<div class="in-media brand" style="--in-tint:${PALETTE[k % 8]}"><div class="in-media-mark"><img src="${esc(i.logo.src)}" alt="${esc(i.manager)}" ${IMG_OK}><span>${esc(i.manager)}</span></div>${tag}${q}</div>`;
+      }
+      const img = i.site ? `<img src="${esc(favicon(i.site))}" alt="" ${IMG_OK}>` : '';
+      return `<div class="in-media brand" style="--in-tint:${PALETTE[k % 8]}"><div class="in-media-logo">${img}<span>${esc(initials(i.manager))}</span></div>${tag}${q}</div>`;
+    }
+
+    function investorCard(i, k) {
+      const name = esc(titleOf(i)), sub = esc(subOf(i));
+      const head = `<div><div class="in-inv-name">${name}</div><div class="in-inv-mgr">${sub}</div></div>`;
+      if (i.error || i.pending) {
+        return `<div class="in-inv" aria-disabled="true">${media(i, k)}<div class="in-inv-body">${head}
+          ${i.error ? `<div class="in-note">${esc(i.error)}</div>` : '<div class="in-inv-wait"><i></i>กำลังอ่านรายงาน 13F จาก SEC…</div>'}</div></div>`;
+      }
+      const tops = (i.top || []).slice(0, 3).map((t) => `<span class="in-toplogo">${logo(t.ticker, t.issuer)}<b>${esc(t.ticker || shortName(t.issuer))}</b><span class="in-num">${pctOf(t.weight)}</span></span>`).join('');
+      return `<button type="button" class="in-inv" data-inv="${esc(i.id)}" aria-label="ดูพอร์ตของ ${name}">${media(i, k)}
+        <div class="in-inv-body">${head}
+          ${i.person ? `<div><span class="in-chip">${esc(i.style)}</span></div>` : ''}
+          <div class="in-inv-stats"><div><b class="in-num">${money(i.totalValue)}</b>มูลค่าตาม 13F</div><div><b class="in-num">${count(i.positions)}</b>หุ้น</div>
+            <div><b class="in-num"><span class="in-up">${i.buys}</span> / <span class="in-down">${i.sells}</span></b>ซื้อ / ขาย</div></div>
+          <div class="in-toplogos" aria-label="หุ้นสัดส่วนสูงสุด">${tops}</div>
+        </div></button>`;
+    }
+
+    function renderOverview(o) {
+      const all = o.investors;
+      const by = (g) => all.filter((i) => i.group === g).sort((a, b) => (b.totalValue ?? -1) - (a.totalValue ?? -1));
+      const g = state.group;
+      const chips = [['all', 'ทั้งหมด', all.length], ...GROUP_ORDER.map((key) => [key, GROUPS[key], by(key).length])]
+        .map(([key, label, n]) => `<button type="button" data-g="${key}" class="${g === key ? 'on' : ''}" aria-pressed="${g === key}">${label}<small class="in-num">${n}</small></button>`).join('');
+      let k = 0;
+      const section = (key) => `<div class="in-section"><h2>${GROUPS[key]}</h2><span class="in-note">${GROUP_NOTE[key]} · กดการ์ดเพื่อดูพอร์ตทั้งหมด</span></div>
+        <div class="in-investors">${by(key).map((i) => investorCard(i, k++)).join('')}</div>`;
+      $('in-view-overview').innerHTML = `<div class="in-groups" id="in-groups" role="group" aria-label="ประเภทนักลงทุน">${chips}</div>
+        ${(g === 'all' ? GROUP_ORDER : [g]).map(section).join('')}
+        <p class="in-note" style="margin-top:14px">ที่มา: ${esc(o.source)} · รูปภาพและโลโก้ใช้ตามสัญญาอนุญาตของแต่ละไฟล์ (ดูลิงก์ในหน้ารายนักลงทุน) ส่วนที่ไม่มีรูปที่ใช้ได้อย่างถูกต้องจะแสดงอักษรย่อ · มูลค่าตามที่กองทุนรายงาน ณ วันสิ้นไตรมาส ไม่ใช่ราคาปัจจุบัน · ไม่ใช่คำแนะนำการลงทุน</p>`;
+    }
+
+    // Large filers can take longer than one request on a cold server cache; those cards come back `pending`
+    // and the overview is fetched again until they are in.
+    let overviewRetry = 0, overviewTimer = null;
+    async function loadOverview(again) {
+      if (state.overview && !again) { renderOverview(state.overview); setBanner(overviewBanner(state.overview)); return; }
+      if (!state.overview) $('in-view-overview').innerHTML = `<div class="in-investors" style="margin-top:46px">${skeleton([300]).repeat(8)}</div>`;
+      try {
+        const o = await api('/api/institutions' + (overviewRetry ? '?r=' + overviewRetry : ''));
+        state.overview = o;
+        showError('');
+        if (state.view === 'overview') { renderOverview(o); setBanner(overviewBanner(o)); }
+        clearTimeout(overviewTimer);
+        if (o.pending && overviewRetry < 8) { overviewRetry += 1; overviewTimer = setTimeout(() => loadOverview(true), 20000); }
+      } catch (e) {
+        if (state.overview) return;
+        $('in-view-overview').innerHTML = '';
+        showError(e.message + ' (ครั้งแรกอาจใช้เวลาประมาณ 40 วินาทีเพราะต้องอ่านรายงานจาก SEC)');
+      }
+    }
+
+    // ---------- investor ----------
+    const investorBanner = (d) => `<span aria-hidden="true">ⓘ</span><span>พอร์ต ณ <b>${esc(d.quarter)}</b> ยื่นต่อ SEC เมื่อ ${dateTh(d.filedAt)}${d.prevQuarter ? ` · เปรียบเทียบกับ ${esc(d.prevQuarter)}` : ''}${d.stale ? ' · <b>ผู้จัดการรายนี้ไม่ได้ยื่นรายงานใหม่มานานกว่า 2 ไตรมาส</b>' : ''}</span>`;
+
+    function holdingRows(list) {
+      const max = list.reduce((m, h) => Math.max(m, h.weight), 0) || 1;
+      return list.map((h, k) => `<tr>
+          <td>${stockCell(h.ticker, h.issuer)}</td>
+          <td><span class="in-wbar"><span class="in-num">${pctOf(h.weight, 2)}</span><i style="--w:${(h.weight / max * 100).toFixed(1)}%"></i></span></td>
+          <td class="in-num">${money(h.value)}</td>
+          <td class="in-num">${count(h.shares)}</td>
+          <td>${changeChip(h)}</td>
+        </tr>`).join('');
+    }
+
+    function renderInvestorTable() {
+      const d = state.investor;
+      if (!d) return;
+      const f = state.filter;
+      const list = f === 'all' ? d.holdings : d.holdings.filter((h) => h.change === f);
+      $('in-holdings-body').innerHTML = list.length ? holdingRows(list) : `<tr><td colspan="5"><div class="in-empty">ไม่มีหุ้นในกลุ่มนี้ใน ${d.holdings.length} อันดับแรก</div></td></tr>`;
+      document.querySelectorAll('#in-filters button').forEach((b) => b.classList.toggle('on', b.dataset.f === f));
+    }
+
+    // Allocation donut: top 10 holdings plus the rest, logos on slices wide enough to hold one, labels outside.
+    function donut(d) {
+      const top = d.holdings.slice(0, 10);
+      const rest = Math.max(0, 1 - top.reduce((s, h) => s + h.weight, 0));
+      const items = top.map((h, k) => ({ label: h.ticker || shortName(h.issuer), name: issuerName(h.issuer), ticker: h.ticker, issuer: h.issuer, w: h.weight, v: h.value, c: PALETTE[k] }));
+      if (rest > 0.0005) items.push({ label: 'อื่นๆ', name: `อีก ${count(d.positions - top.length)} ตัว`, w: rest, v: d.totalValue * rest, c: 'var(--in-bar)', other: true });
+      state.donut = items;
+      const W = 460, H = 360, cx = W / 2, cy = H / 2, R = 126, r = 76;
+      const pt = (a, rad) => [cx + rad * Math.cos(a), cy + rad * Math.sin(a)];
+      const f = (n) => n.toFixed(2);
+      const sum = items.reduce((s, x) => s + x.w, 0) || 1;
+      let a0 = -Math.PI / 2;
+      const slices = [], logos = [], labels = [];
+      items.forEach((x, k) => {
+        const sweep = Math.min(x.w / sum * Math.PI * 2, Math.PI * 2 - 1e-4);
+        const a1 = a0 + sweep, am = a0 + sweep / 2, large = sweep > Math.PI ? 1 : 0;
+        const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r), [x3, y3] = pt(a0, r);
+        slices.push(`<path class="in-slice" data-k="${k}" fill="${x.c}" d="M${f(x0)} ${f(y0)}A${R} ${R} 0 ${large} 1 ${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${r} ${r} 0 ${large} 0 ${f(x3)} ${f(y3)}Z"><title>${esc(x.label)} ${pctOf(x.w, 2)}</title></path>`);
+        if (x.ticker && x.w >= 0.045) {
+          const [lx, ly] = pt(am, (R + r) / 2);
+          const sym = encodeURIComponent(String(x.ticker).replace(/\.BK$/, ''));
+          logos.push(`<g class="in-slice-logo" pointer-events="none"><circle cx="${f(lx)}" cy="${f(ly)}" r="15"/><image href="https://financialmodelingprep.com/image-stock/${sym}.png" x="${f(lx - 10)}" y="${f(ly - 10)}" width="20" height="20" preserveAspectRatio="xMidYMid meet" onerror="this.parentNode.remove()"/></g>`);
+        }
+        if (x.w >= 0.02) labels.push({ k, am, right: Math.cos(am) >= 0, y: pt(am, R + 24)[1] });
+        a0 = a1;
+      });
+      // Keep labels on each side at least 30 px apart, then draw elbow leaders to them.
+      [true, false].forEach((side) => {
+        const list = labels.filter((l) => l.right === side).sort((p, q) => p.y - q.y);
+        list.forEach((l, i) => { if (i && l.y < list[i - 1].y + 30) l.y = list[i - 1].y + 30; });
+        const over = list.length ? list[list.length - 1].y - (H - 14) : 0;
+        if (over > 0) list.forEach((l) => { l.y -= over; });
+        for (let i = list.length - 2; i >= 0; i--) if (list[i].y > list[i + 1].y - 30) list[i].y = list[i + 1].y - 30;
+      });
+      const lbl = labels.map((l) => {
+        const x = items[l.k];
+        const [px, py] = pt(l.am, R + 4), [qx] = pt(l.am, R + 22);
+        const ex = qx + (l.right ? 10 : -10), tx = ex + (l.right ? 4 : -4), anchor = l.right ? 'start' : 'end';
+        return `<polyline class="in-lead" points="${f(px)},${f(py)} ${f(qx)},${f(l.y)} ${f(ex)},${f(l.y)}"/>
+          <text x="${f(tx)}" y="${f(l.y - 2)}" text-anchor="${anchor}" class="in-lbl-t">${esc(x.label)}</text><text x="${f(tx)}" y="${f(l.y + 12)}" text-anchor="${anchor}" class="in-lbl-p">${pctOf(x.w, 2)}</text>`;
+      }).join('');
+      const center = `<text id="in-c1" x="${cx}" y="${cy - 4}" text-anchor="middle" class="in-c-big">${money(d.totalValue)}</text>
+        <text id="in-c2" x="${cx}" y="${cy + 16}" text-anchor="middle" class="in-c-small">มูลค่าพอร์ตตาม 13F</text>
+        <text id="in-c3" x="${cx}" y="${cy + 32}" text-anchor="middle" class="in-c-small">${count(d.positions)} หุ้น</text>`;
+      const svg = `<svg class="in-donut" id="in-donut" viewBox="0 0 ${W} ${H}" role="img" aria-label="สัดส่วนพอร์ต 10 อันดับแรก">${slices.join('')}${logos.join('')}${lbl}${center}</svg>`;
+      const rows = items.map((x, k) => `<div class="in-alloc-row" data-k="${k}"><i style="background:${x.c}"></i>
+          ${x.other ? `<div class="in-stock-copy"><b>อื่นๆ</b><small>${esc(x.name)}</small></div>` : `<div class="in-stock">${logo(x.ticker, x.issuer)}<div class="in-stock-copy"><b>${esc(x.label)}</b><small>${esc(x.ticker ? x.name : 'ไม่พบชื่อย่อ')}</small></div></div>`}
+          <span class="in-num">${pctOf(x.w, 2)}</span></div>`).join('');
+      return `<div class="in-donut-wrap" id="in-donut-card">${svg}<div class="in-alloc-list">${rows}</div></div>`;
+    }
+    function highlightSlice(k) {
+      const svg = $('in-donut');
+      if (!svg) return;
+      const x = k == null ? null : state.donut[k];
+      svg.classList.toggle('hovering', !!x);
+      svg.querySelectorAll('path.in-slice').forEach((p) => p.classList.toggle('on', x && p.dataset.k === String(k)));
+      document.querySelectorAll('#in-donut-card .in-alloc-row').forEach((p) => p.classList.toggle('on', x && p.dataset.k === String(k)));
+      const d = state.investor;
+      $('in-c1').textContent = x ? x.label : money(d.totalValue);
+      $('in-c2').textContent = x ? pctOf(x.w, 2) + ' ของพอร์ต' : 'มูลค่าพอร์ตตาม 13F';
+      $('in-c3').textContent = x ? money(x.v) : count(d.positions) + ' หุ้น';
+    }
+
+    function renderInvestor(d) {
+      const inv = d.investor;
+      const delta = d.prevTotalValue ? (d.totalValue - d.prevTotalValue) / d.prevTotalValue : null;
+      const c = d.counts;
+      const exits = d.exits.length ? d.exits.map((h) => `<tr><td>${stockCell(h.ticker, h.issuer)}</td><td class="in-num">${pctOf(h.prevWeight, 2)}</td><td class="in-num">${money(h.prevValue)}</td><td class="in-num">${count(h.prevShares)}</td></tr>`).join('') : '';
+      const options = d.options && d.options.length ? `<div class="in-card"><div class="in-card-head"><h2>สัญญาออปชันที่รายงาน</h2><span class="in-note">มูลค่าเป็นมูลค่าหุ้นอ้างอิง ไม่ใช่เงินที่จ่ายจริง และไม่ได้นับรวมในสัดส่วนพอร์ต</span></div>
+        <div class="in-table-wrap"><table class="in-table"><thead><tr><th>หลักทรัพย์</th><th>ประเภท</th><th>มูลค่าอ้างอิง</th></tr></thead><tbody>${d.options.map((o) => `<tr><td>${esc(issuerName(o.issuer))}</td><td><span class="in-chip ${o.putCall === 'PUT' ? 'down' : 'up'}">${o.putCall === 'PUT' ? 'Put (คาดว่าลง)' : 'Call (คาดว่าขึ้น)'}</span></td><td class="in-num">${money(o.value)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
+
+      $('in-view-investor').innerHTML = `
+        <button type="button" class="in-back" data-back>← กลับไปภาพรวม</button>
+        <div class="in-card">
+          <div class="in-hero">${avatar(inv)}
+            <div style="min-width:0;flex:1"><div class="in-hero-name">${esc(titleOf(inv))}</div><div class="in-inv-mgr">${esc(GROUPS[inv.group] || '')} · ${inv.person ? esc(inv.manager) + ' · ' : ''}${esc(inv.style)}</div></div>
+            <a class="in-pill" href="${esc(d.filingUrl)}" target="_blank" rel="noopener">ดูรายงานต้นฉบับที่ SEC ↗</a></div>
+          <div class="in-kpis">
+            <div class="in-kpi"><small>มูลค่าตาม 13F</small><b class="in-num">${money(d.totalValue)}</b><span class="${delta == null ? '' : delta >= 0 ? 'in-up' : 'in-down'}">${delta == null ? '&nbsp;' : (delta >= 0 ? '+' : '−') + Math.abs(delta * 100).toFixed(1) + '% จากไตรมาสก่อน'}</span></div>
+            <div class="in-kpi"><small>จำนวนหุ้นในพอร์ต</small><b class="in-num">${d.positions}</b><span>10 อันดับแรก ${pctOf(d.top10Weight)}</span></div>
+            <div class="in-kpi"><small>ซื้อใหม่</small><b class="in-num in-up">${c.new}</b><span>เพิ่ม ${c.add} ตัว</span></div>
+            <div class="in-kpi"><small>ลดสัดส่วน</small><b class="in-num in-down">${c.reduce}</b><span>คงเดิม ${c.same} ตัว</span></div>
+            <div class="in-kpi"><small>ขายหมด</small><b class="in-num in-down">${c.exit}</b><span>จาก ${esc(d.prevQuarter || '–')}</span></div>
+          </div>
+        </div>
+        <div class="in-card">
+          <div class="in-card-head"><h2>สัดส่วนพอร์ต</h2><span class="in-note">10 อันดับแรก · เฉพาะหุ้นสามัญ ไม่รวมออปชัน · ชี้ที่ชิ้นเพื่อดูมูลค่า</span></div>
+          ${donut(d)}
+        </div>
+        <div class="in-card">
+          <div class="in-card-head"><h2>หุ้นที่ถือ${d.positions > d.holdings.length ? ` (${d.holdings.length} อันดับแรกจาก ${d.positions})` : ''}</h2>
+            <div class="in-filters" id="in-filters" role="group" aria-label="กรองตามการเปลี่ยนแปลง">
+              <button type="button" data-f="all">ทั้งหมด</button><button type="button" data-f="new">ซื้อใหม่</button><button type="button" data-f="add">เพิ่ม</button><button type="button" data-f="reduce">ลด</button><button type="button" data-f="same">คงเดิม</button></div></div>
+          <div class="in-table-wrap"><table class="in-table"><thead><tr><th>หุ้น</th><th>สัดส่วน</th><th>มูลค่า</th><th>จำนวนหุ้น</th><th>เทียบ ${esc(d.prevQuarter || 'ไตรมาสก่อน')}</th></tr></thead><tbody id="in-holdings-body"></tbody></table></div>
+        </div>
+        ${exits ? `<div class="in-card"><div class="in-card-head"><h2>ขายออกทั้งหมดในไตรมาสนี้</h2><span class="in-note">สัดส่วนและมูลค่า ณ ${esc(d.prevQuarter)}</span></div>
+          <div class="in-table-wrap"><table class="in-table"><thead><tr><th>หุ้น</th><th>สัดส่วนเดิม</th><th>มูลค่าเดิม</th><th>จำนวนหุ้นเดิม</th></tr></thead><tbody>${exits}</tbody></table></div></div>` : ''}
+        ${options}
+        <p class="in-note">ที่มา: ${esc(d.source)} · CIK ${esc(inv.cik)} · การเปลี่ยนแปลงคำนวณจากจำนวนหุ้นเทียบไตรมาสก่อน${inv.photo || inv.logo || inv.place ? ` · ${inv.photo ? 'รูปภาพ' : inv.logo ? 'โลโก้' : 'รูปสำนักงาน'} ${(inv.photo || inv.logo || inv.place).page ? `<a href="${esc((inv.photo || inv.logo || inv.place).page)}" target="_blank" rel="noopener" style="text-decoration:underline">Wikimedia Commons (${esc((inv.photo || inv.logo || inv.place).license || 'ใช้ได้อิสระ')})</a>` : esc((inv.photo || inv.logo || inv.place).credit || '')}` : ''} · ไม่ใช่คำแนะนำการลงทุน</p>`;
+      state.filter = 'all';
+      renderInvestorTable();
+    }
+
+    async function openInvestor(id) {
+      const btn = document.querySelector('#in-views [data-v="investor"]');
+      btn.disabled = false;
+      setView('investor');
+      $('in-view-investor').innerHTML = skeleton([180, 90, 480]);
+      setBanner('');
+      const token = ++state.token;
+      try {
+        const d = await api('/api/institutions/investor/' + encodeURIComponent(id));
+        if (token !== state.token) return;
+        state.investor = d; showError('');
+        renderInvestor(d); setBanner(investorBanner(d));
+      } catch (e) {
+        if (token !== state.token) return;
+        $('in-view-investor').innerHTML = '<button type="button" class="in-back" data-back>← กลับไปภาพรวม</button>';
+        showError(e.message);
+      }
+    }
+
+    // ---------- stock ----------
+    const stockBanner = (s) => `<span aria-hidden="true">ⓘ</span><span>สัดส่วนผู้ถือหุ้นและรายชื่อสถาบันจาก ${esc(s.sources.ownership)} · กองทุนเด่นจาก ${esc(s.sources.superinvestors)} ซึ่งเป็นข้อมูลรายไตรมาสย้อนหลัง</span>`;
+
+    function ownersTable(list, cur) {
+      if (!list.length) return '<div class="in-empty">ไม่มีข้อมูลจากแหล่งข้อมูล</div>';
+      return `<div class="in-table-wrap"><table class="in-table"><thead><tr><th>ผู้ถือ</th><th>% ของหุ้นทั้งหมด</th><th>จำนวนหุ้น</th><th>มูลค่า</th><th>เปลี่ยนแปลง</th><th>ณ วันที่</th></tr></thead><tbody>${list.map((o) => `<tr>
+        <td style="white-space:normal;min-width:180px">${esc(o.name)}</td><td class="in-num">${pctOf(o.pctHeld, 2)}</td><td class="in-num">${count(o.shares)}</td><td class="in-num">${money(o.value, cur)}</td>
+        <td class="in-num ${o.pctChange == null ? '' : o.pctChange >= 0 ? 'in-up' : 'in-down'}">${o.pctChange == null ? '–' : (o.pctChange >= 0 ? '+' : '−') + Math.abs(o.pctChange * 100).toFixed(1) + '%'}</td><td>${dateTh(o.reportDate)}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+
+    function renderStock(s) {
+      const b = s.breakdown || {};
+      const ins = b.insiders || 0, inst = b.institutions || 0;
+      const other = Math.max(0, 1 - ins - inst);
+      const hasBreak = b.insiders != null || b.institutions != null;
+      const supers = s.superinvestors || [];
+      const holders = supers.length ? supers.map((h) => `<button type="button" class="in-holder" data-inv="${esc(h.id)}">
+          <div class="in-inv-head">${avatar(h)}<div style="min-width:0"><div style="font-weight:500;font-size:14px">${esc(titleOf(h))}</div><div class="in-inv-mgr">${esc(subOf(h))}</div></div></div>
+          <div class="in-holder-row"><span>สัดส่วนในพอร์ต</span><b class="in-num">${h.change === 'exit' ? '–' : pctOf(h.weight, 2)}${h.rank ? ` · อันดับ ${h.rank}` : ''}</b></div>
+          <div class="in-holder-row"><span>มูลค่า</span><b class="in-num">${h.change === 'exit' ? '–' : money(h.value)}</b></div>
+          <div class="in-holder-row"><span>${esc(h.quarter)}</span>${changeChip(h)}</div>
+        </button>`).join('') : `<div class="in-empty">ไม่มีนักลงทุนในรายชื่อที่ติดตามถือหุ้นนี้ในรายงาน 13F ล่าสุด${/\.[A-Z]{2,3}$/.test(s.symbol) && !/\.[ABC]$/.test(s.symbol) ? ' (13F ครอบคลุมเฉพาะหลักทรัพย์ที่ซื้อขายในสหรัฐ)' : ''}</div>`;
+      const net = s.insiderNet || {};
+      const tx = s.insiders.length ? s.insiders.map((t) => {
+        const sell = /sale|sell/i.test(t.text), buy = /purchase|buy/i.test(t.text);
+        const kind = sell ? '<span class="in-chip down">ขาย</span>' : buy ? '<span class="in-chip up">ซื้อ</span>' : /option|exercise/i.test(t.text) ? '<span class="in-chip">ใช้สิทธิ</span>' : /gift/i.test(t.text) ? '<span class="in-chip">ให้หุ้น</span>' : '<span class="in-chip">อื่นๆ</span>';
+        return `<div class="in-tx-row"><span class="in-note">${dateTh(t.date)}</span><div style="min-width:0"><div>${esc(t.name)}</div><small>${esc(t.relation || '')}${t.text ? ' · ' + esc(t.text) : ''}</small></div>
+          <div style="text-align:right">${kind}<small class="in-num">${count(t.shares)} หุ้น${t.value ? ' · ' + money(t.value, s.currency) : ''}</small></div></div>`;
+      }).join('') : '<div class="in-empty">ไม่มีรายการซื้อขายของผู้บริหารจากแหล่งข้อมูล</div>';
+
+      $('in-view-stock').innerHTML = `
+        <div class="in-card"><div class="in-hero">${logo(s.symbol, s.name)}
+          <div style="min-width:0;flex:1"><div class="in-hero-name">${esc(s.name)}</div><div class="in-inv-mgr">${esc(s.symbol)}${b.institutionsCount ? ` · สถาบันถือหุ้น ${Number(b.institutionsCount).toLocaleString('en-US')} แห่ง` : ''}</div></div>
+          <button type="button" class="in-pill" data-analyze="${esc(s.symbol)}">วิเคราะห์หุ้นนี้ →</button></div>
+          ${hasBreak ? `<div class="in-own-bar" role="img" aria-label="สัดส่วนผู้ถือหุ้น"><span style="width:${(ins * 100).toFixed(2)}%;background:${PALETTE[2]}"></span><span style="width:${(inst * 100).toFixed(2)}%;background:${PALETTE[0]}"></span><span style="width:${(other * 100).toFixed(2)}%;background:var(--in-bar)"></span></div>
+          <div class="in-legend"><span><i class="in-dot" style="background:${PALETTE[2]}"></i>ผู้ถือหุ้นภายใน (ผู้บริหาร ผู้ถือหุ้นใหญ่) ${pctOf(b.insiders)}</span><span><i class="in-dot" style="background:${PALETTE[0]}"></i>สถาบัน ${pctOf(b.institutions)}</span><span><i class="in-dot" style="background:var(--in-bar)"></i>รายย่อยและอื่นๆ ${pctOf(other)}</span></div>` : '<div class="in-note" style="margin-top:10px">ไม่มีข้อมูลสัดส่วนผู้ถือหุ้น</div>'}
+        </div>
+        <div class="in-card"><div class="in-card-head"><h2>นักลงทุนใหญ่ที่ถือหุ้นนี้</h2><span class="in-note">จาก ${s.trackedCount || 'นักลงทุน'} รายที่ติดตามรายหุ้น (ไม่รวมกองทุนขนาดใหญ่มากอย่าง BlackRock, Vanguard, Citadel ซึ่งดูได้ในตารางสถาบันด้านล่าง) · รายงาน 13F ล่าสุด</span></div><div class="in-holders">${holders}</div></div>
+        <div class="in-grid2">
+          <div class="in-card"><div class="in-card-head"><h2>สถาบันที่ถือมากที่สุด</h2></div>${ownersTable(s.institutions, s.currency)}</div>
+          <div class="in-card"><div class="in-card-head"><h2>กองทุนที่ถือมากที่สุด</h2></div>${ownersTable(s.funds, s.currency)}</div>
+        </div>
+        <div class="in-card" style="margin-top:14px"><div class="in-card-head"><h2>ผู้บริหารซื้อขายหุ้น</h2>
+          <span class="in-note">${net.period ? `${esc(net.period === '6m' ? '6 เดือน' : net.period)}: ซื้อ ${net.buyCount ?? 0} ครั้ง ${count(net.buyShares || 0)} หุ้น · ขาย ${net.sellCount ?? 0} ครั้ง ${count(net.sellShares || 0)} หุ้น` : ''}</span></div>
+          <div class="in-tx">${tx}</div></div>
+        <p class="in-note">ที่มา: ${esc(s.sources.ownership)} (ผู้ถือหุ้น ผู้บริหาร) · ${esc(s.sources.superinvestors)} (นักลงทุนใหญ่) · ไม่ใช่คำแนะนำการลงทุน</p>`;
+    }
+
+    async function openStock(sym) {
+      sym = String(sym || '').trim().toUpperCase();
+      if (!/^[A-Z0-9.\-=^]{1,20}$/.test(sym)) { showError('ชื่อย่อหุ้นไม่ถูกต้อง'); return; }
+      document.querySelector('#in-views [data-v="stock"]').disabled = false;
+      setView('stock');
+      $('in-view-stock').innerHTML = skeleton([150, 170, 320]);
+      setBanner('');
+      const token = ++state.token;
+      try {
+        const s = await api('/api/institutions/stock?symbol=' + encodeURIComponent(sym));
+        if (token !== state.token) return;
+        state.stock = s; showError('');
+        renderStock(s); setBanner(stockBanner(s));
+      } catch (e) {
+        if (token !== state.token) return;
+        $('in-view-stock').innerHTML = '';
+        showError(e.message);
+      }
+    }
+
+    // ---------- events ----------
+    $('in-views').addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return;
+      setView(b.dataset.v);
+      if (b.dataset.v === 'overview') loadOverview();
+    });
+    $('tab-institutions').addEventListener('click', (e) => {
+      if (e.target.closest('[data-back]')) { setView('overview'); loadOverview(); return; }
+      const f = e.target.closest('#in-filters button[data-f]');
+      if (f) { state.filter = f.dataset.f; renderInvestorTable(); return; }
+      const g = e.target.closest('#in-groups button[data-g]');
+      if (g) { state.group = g.dataset.g; renderOverview(state.overview); return; }
+      const inv = e.target.closest('[data-inv]');
+      if (inv && !inv.getAttribute('aria-disabled')) { openInvestor(inv.dataset.inv); return; }
+      const st = e.target.closest('[data-stock]');
+      if (st) { openStock(st.dataset.stock); return; }
+      const an = e.target.closest('[data-analyze]');
+      if (an) {
+        const input = document.getElementById('searchInput');
+        if (input) input.value = an.dataset.analyze;
+        if (typeof window.handleSearch === 'function') window.handleSearch({ preventDefault() {} });
+        if (typeof window.switchTab === 'function') window.switchTab('dashboard');
+      }
+    });
+    const prefetch = (e) => {
+      const c = e.target.closest && e.target.closest('.in-inv[data-inv], .in-holder[data-inv]');
+      if (c) api('/api/institutions/investor/' + encodeURIComponent(c.dataset.inv)).catch(() => {});
+    };
+    $('tab-institutions').addEventListener('pointerover', prefetch);
+    $('tab-institutions').addEventListener('focusin', prefetch);
+    setTimeout(() => {
+      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+      idle(() => { if (!state.overview) api('/api/institutions').then((o) => { if (!o.pending) state.overview = state.overview || o; }).catch(() => {}); });
+    }, 6000);
+    $('in-view-investor').addEventListener('pointerover', (e) => {
+      const el = e.target.closest('#in-donut-card [data-k]');
+      highlightSlice(el ? Number(el.dataset.k) : null);
+    });
+    $('in-view-investor').addEventListener('pointerleave', () => highlightSlice(null));
+    $('in-search-form').addEventListener('submit', (e) => { e.preventDefault(); const v = $('in-search-input').value; $('in-search-input').value = ''; openStock(v); });
+    (function wireAc() {
+      const inp = $('in-search-input');
+      inp.addEventListener('input', () => { if (typeof onScreenerInput === 'function') onScreenerInput(inp.value, 'in-ac'); });
+      inp.addEventListener('keydown', (e) => {
+        const dd = $('in-ac');
+        if (e.key === 'Enter' && dd && dd.classList.contains('show') && typeof acSelectedIdx !== 'undefined' && acSelectedIdx < 0 && typeof acResults !== 'undefined' && acResults.length) {
+          e.preventDefault(); selectAcItem(0, 'in-ac'); return;
+        }
+        if (typeof onScreenerKeydown === 'function' && dd && dd.classList.contains('show')) onScreenerKeydown(e, 'in-ac');
+      });
+      window.acPickHandlers = window.acPickHandlers || {};
+      window.acPickHandlers['in-ac'] = (stock) => { inp.value = ''; inp.blur(); openStock(stock.t); };
+    })();
+
+    // Load lazily the first time the tab is opened.
+    if (typeof window.switchTab === 'function') {
+      const prevSwitch = window.switchTab;
+      window.switchTab = function (tabId) {
+        const r = prevSwitch.apply(this, arguments);
+        if (tabId === 'institutions' && state.view === 'overview') loadOverview();
+        return r;
+      };
+    }
+    window.openInstitutionsStock = (sym) => { if (typeof window.switchTab === 'function') window.switchTab('institutions'); openStock(sym); };
+  })();
+  </script>
+  <script>
+  // ===== Key market indicators tab =====
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const state = { data: null, loading: false, timer: null, byId: {}, loadedAt: 0 };
+    const REFRESH_MS = 60000, THAI = 'Asia/Bangkok';
+
+    const utcDay = (day) => new Date(day + 'T12:00:00Z');
+    const dayLabel = (day) => (day ? utcDay(day).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : '–');
+    const dayYearLabel = (day) => (day ? utcDay(day).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '–');
+    const monthLabel = (day) => (day ? utcDay(day.length === 7 ? day + '-01' : day).toLocaleDateString('th-TH', { month: 'short', year: '2-digit', timeZone: 'UTC' }) : '–');
+    const whenThai = (iso) => {
+      const d = new Date(iso);
+      const date = d.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', timeZone: THAI });
+      return `${date} ${d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: THAI })} น.`;
+    };
+    const thaiDayOf = (ms) => new Date(ms).toLocaleDateString('en-CA', { timeZone: THAI });
+    function countdown(iso) {
+      const ms = Date.parse(iso) - Date.now();
+      if (ms <= 0) return 'ถึงเวลาประกาศแล้ว';
+      if (ms < 3600e3) return `อีก ${Math.max(1, Math.round(ms / 60000))} นาที`;
+      const days = Math.round((Date.parse(thaiDayOf(Date.parse(iso))) - Date.parse(thaiDayOf(Date.now()))) / 86400e3);
+      if (days === 0) return `อีก ${Math.round(ms / 3600e3)} ชม.`;
+      return days === 1 ? 'พรุ่งนี้' : `อีก ${days} วัน`;
+    }
+    function asOfText(it) {
+      if (!it.asOf) return '';
+      if (it.asOfKind === 'month') return `ข้อมูลเดือน ${monthLabel(it.asOf)}`;
+      if (it.asOfKind === 'week') return `สัปดาห์สิ้นสุด ${dayLabel(it.asOf)}`;
+      if (it.asOfKind === 'close') return `ล่าสุด ${dayLabel(it.asOf)}`;
+      return `ข้อมูลวันที่ ${dayLabel(it.asOf)}`;
+    }
+    const periodText = (next) => (next.weekEnding ? `สัปดาห์สิ้นสุด ${dayLabel(next.weekEnding)}` : next.period ? `ข้อมูลเดือน ${monthLabel(next.period)}` : '');
+    const changeClass = (it) => (it.colorChange && it.direction === 'up' ? ' mi-up' : it.colorChange && it.direction === 'down' ? ' mi-down' : '');
+    const tone = (it) => (it.reading ? it.reading.tone : 'neutral');
+    const chip = (it) => (it.reading ? `<span class="mi-chip t-${esc(it.reading.tone)}">${esc(it.reading.label)}</span>` : '');
+
+    // Value format for chart axes and tooltips, per indicator.
+    function valueFormat(it) {
+      const n = (v, d) => Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      const neg = (v) => (v < 0 ? '−' : '');
+      if (it.id === 'nfp') return (v) => `${v > 0 ? '+' : neg(v)}${n(v, 0)}K`;
+      if (it.id === 'claims') return (v) => n(v, 0);
+      if (it.id === 'fng') return (v) => n(v, 0);
+      if (it.id === 'ism') return (v) => n(v, 1);
+      if (it.id === 'curve') return (v) => `${v > 0 ? '+' : neg(v)}${n(v, 2)}%`;
+      if (['us10y', 'us2y', 'fed', 'pce', 'cpi', 'hy'].includes(it.id)) return (v) => `${neg(v)}${n(v, 2)}%`;
+      if (['gold', 'wti'].includes(it.id)) return (v) => `$${n(v, 2)}`;
+      return (v) => n(v, 2);
+    }
+
+    // ---------- sparkline ----------
+    function spark(it) {
+      const rows = it.history || [];
+      if (rows.length < 2) return '<svg class="mi-spark" aria-hidden="true"></svg>';
+      const W = 200, H = 44, values = rows.map((r) => r[1]);
+      const ref = it.refLine ? it.refLine.value : null;
+      let lo = Math.min(...values), hi = Math.max(...values);
+      if (it.kind === 'bar') { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      const pad = (hi - lo || 1) * 0.08;
+      const y = (v) => H - ((v - (lo - pad)) / (hi - lo + 2 * pad)) * H;
+      if (it.kind === 'bar') {
+        const shown = rows.slice(-24), w = W / shown.length;
+        const bars = shown.map((r, i) => {
+          const top = Math.min(y(r[1]), y(0)), h = Math.max(1, Math.abs(y(r[1]) - y(0)));
+          return `<rect x="${(i * w + 1).toFixed(1)}" y="${top.toFixed(1)}" width="${Math.max(1.5, w - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="1" fill="${r[1] < 0 ? 'var(--mn-down)' : 'var(--mn-ink2)'}"/>`;
+        }).join('');
+        return `<svg class="mi-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`;
+      }
+      const x = (i) => (i / (rows.length - 1)) * W;
+      let d;
+      if (it.kind === 'step') d = rows.map((r, i) => (i ? `H${x(i).toFixed(1)}V${y(r[1]).toFixed(1)}` : `M0 ${y(r[1]).toFixed(1)}`)).join('');
+      else d = rows.map((r, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r[1]).toFixed(1)}`).join('');
+      const refLine = ref != null && ref >= lo - pad && ref <= hi + pad ? `<line x1="0" x2="${W}" y1="${y(ref).toFixed(1)}" y2="${y(ref).toFixed(1)}" stroke="var(--mn-faint)" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>` : '';
+      return `<svg class="mi-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${refLine}<path d="${d}" fill="none" stroke="var(--mn-ink2)" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+    }
+
+    // ---------- page ----------
+    function card(it) {
+      const added = it.added ? '<span class="mi-added">เพิ่มเติม</span>' : '';
+      const head = `<span class="mi-card-top"><span><span class="mi-card-name">${esc(it.name)}</span><span class="mi-card-sym">${esc(it.symbol)}</span></span>${added}</span>`;
+      if (it.value == null) {
+        return `<button type="button" class="mi-card" data-id="${esc(it.id)}">${head}<span class="mi-card-value">–</span><span class="mi-card-change">ดึงข้อมูลไม่สำเร็จ จะลองใหม่อัตโนมัติ</span></button>`;
+      }
+      const next = it.next ? `<span class="mi-card-next">ประกาศถัดไป <b>${esc(whenThai(it.next.at))}</b></span>` : '';
+      return `<button type="button" class="mi-card" data-id="${esc(it.id)}" aria-label="${esc(`${it.name} ${it.valueText} ${it.reading ? it.reading.label : ''} ดูรายละเอียด`)}">${head}
+        <span class="mi-card-value">${esc(it.valueText)}</span>
+        <span class="mi-card-change${changeClass(it)}">${esc(it.changeText || '')}</span>
+        ${spark(it)}
+        <span class="mi-card-foot">${chip(it)}<span>${esc(asOfText(it))}</span></span>${next}</button>`;
+    }
+    function pillar(p) {
+      const count = (t) => p.items.filter((x) => x.tone === t).length;
+      const parts = [['good', 'หนุน'], ['neutral', 'กลาง'], ['caution', 'ระวัง'], ['bad', 'กดดัน']].filter(([t]) => count(t)).map(([t, l]) => `${l} ${count(t)}`);
+      const segs = p.items.map((x) => `<span class="mi-seg t-${esc(x.tone)}" title="${esc(`${x.name}: ${x.label}`)}"></span>`).join('');
+      return `<div class="mi-pillar"><div class="mi-pillar-title">${esc(p.title)}</div><div class="mi-pillar-state">${esc(p.label)}</div><div class="mi-segs" aria-hidden="true">${segs}</div><div class="mi-pillar-count">${esc(parts.join(' · '))}${p.missing ? ` · ไม่มีข้อมูล ${p.missing}` : ''}</div></div>`;
+    }
+    function eventRow(e) {
+      const d = new Date(e.at);
+      const dayNum = d.toLocaleDateString('th-TH', { day: 'numeric', timeZone: THAI });
+      const mon = d.toLocaleDateString('th-TH', { month: 'short', timeZone: THAI });
+      const time = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: THAI });
+      const weekday = d.toLocaleDateString('th-TH', { weekday: 'short', timeZone: THAI });
+      const sub = [`${weekday} ${time} น.`];
+      if (e.weekEnding) sub.push(`สัปดาห์สิ้นสุด ${dayLabel(e.weekEnding)}`);
+      else if (e.period) sub.push(`ข้อมูลเดือน ${monthLabel(e.period)}`);
+      if (e.sep) sub.push('มี Dot Plot');
+      if (e.estimated) sub.push('ตามรอบ ISM');
+      const soon = Date.parse(e.at) - Date.now() < 2 * 86400e3;
+      return `<li class="mi-event${soon ? ' soon' : ''}"><div class="mi-event-date"><b>${esc(dayNum)}</b><small>${esc(mon)}</small></div><div><div class="mi-event-title">${esc(e.title)}</div><div class="mi-event-sub">${esc(sub.join(' · '))}</div></div><span class="mi-count">${esc(countdown(e.at))}</span></li>`;
+    }
+    function render(d) {
+      const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest('#mi-content .mi-card');
+      const focusId = focused ? focused.dataset.id : null;
+      state.byId = {};
+      d.groups.forEach((g) => g.items.forEach((it) => { state.byId[it.id] = it; }));
+      $('mi-content').innerHTML = `<div class="mi-hero">
+          <section class="mi-panel"><div class="mi-panel-head"><h2>ภาพรวมตอนนี้</h2><small>สรุปจากป้ายสถานะของแต่ละดัชนี ไม่ใช่การพยากรณ์</small></div><div class="mi-pillars">${d.pillars.map(pillar).join('')}</div></section>
+          <section class="mi-panel"><div class="mi-panel-head"><h2>ประกาศรอบถัดไป</h2><small>เวลาไทย</small></div>${d.events.length ? `<ul class="mi-events">${d.events.map(eventRow).join('')}</ul>` : '<div class="mi-event-sub">ยังดึงปฏิทินประกาศไม่ได้</div>'}</section>
+        </div>
+        ${d.groups.map((g) => `<section class="mi-group"><div class="mi-group-head"><h2>${esc(g.title)}</h2><small>${esc(g.note)}</small></div><div class="mi-grid">${g.items.map(card).join('')}</div></section>`).join('')}`;
+      if (focusId) { const el = $('mi-content').querySelector(`.mi-card[data-id="${focusId}"]`); if (el) el.focus({ preventScroll: true }); }
+      const noteEl = $('mi-note');
+      noteEl.hidden = !d.missing.length;
+      noteEl.textContent = d.missing.length ? `ดึงข้อมูลไม่สำเร็จ ${d.missing.length} จาก ${d.total} ดัชนี แหล่งข้อมูลอาจไม่พร้อมชั่วคราว ระบบจะลองใหม่อัตโนมัติ` : '';
+      const t = new Date(d.generatedAt);
+      $('mi-updated').textContent = `อัปเดต ${t.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', timeZone: THAI })} ${t.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: THAI })} น.`;
+    }
+    function skeleton() {
+      $('mi-content').innerHTML = `<div class="mi-grid">${'<div class="mi-skel"></div>'.repeat(8)}</div>`;
+    }
+    const tabActive = () => { const t = $('tab-indicators'); return t && t.classList.contains('active') && !document.hidden; };
+    async function load(force) {
+      if (state.loading) return;
+      state.loading = true;
+      $('mi-refresh').disabled = true;
+      if (!state.data) skeleton();
+      try {
+        const r = await fetch('/api/indicators', force ? { cache: 'reload' } : undefined);
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(body.error || 'ดึงข้อมูลดัชนีไม่สำเร็จ ลองใหม่อีกครั้ง');
+        state.data = body;
+        state.loadedAt = Date.now();
+        $('mi-error').hidden = true;
+        render(body);
+      } catch (e) {
+        const $err = $('mi-error');
+        $err.hidden = false;
+        $err.textContent = state.data ? 'อัปเดตไม่สำเร็จ กำลังแสดงข้อมูลชุดล่าสุด' : (e.message && /[ก-๙]/.test(e.message) ? e.message : 'ดึงข้อมูลดัชนีไม่สำเร็จ ลองใหม่อีกครั้ง');
+        if (!state.data) $('mi-content').innerHTML = '';
+      } finally {
+        state.loading = false;
+        $('mi-refresh').disabled = false;
+      }
+    }
+
+    // ---------- detail dialog and its chart ----------
+    const dialogState = { it: null, range: null, rows: [], pts: [] };
+    const RANGES = [{ id: 'all', label: '1 ปี', days: null }, { id: '6m', label: '6 เดือน', days: 182 }, { id: '3m', label: '3 เดือน', days: 91 }];
+    function rowsFor(it, range) {
+      const rows = it.history || [];
+      const def = RANGES.find((r) => r.id === range);
+      if (!def || !def.days || !rows.length) return rows;
+      const cut = new Date(Date.parse(rows[rows.length - 1][0] + 'T12:00:00Z') - def.days * 86400e3).toISOString().slice(0, 10);
+      return rows.filter((r) => r[0] >= cut);
+    }
+    function niceTicks(lo, hi, count) {
+      const span = hi - lo || Math.abs(hi) || 1, raw = span / count, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+      const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || raw;
+      const out = [];
+      for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-6; v += step) out.push(Math.abs(v) < step * 1e-6 ? 0 : v);
+      return out;
+    }
+    function drawChart() {
+      const it = dialogState.it, wrap = $('mi-d-chart');
+      if (!it || !wrap) return;
+      const rows = rowsFor(it, dialogState.range);
+      dialogState.rows = rows;
+      if (rows.length < 2) { wrap.innerHTML = '<div class="mi-d-source">ยังไม่มีข้อมูลย้อนหลังพอสำหรับกราฟ</div>'; return; }
+      const W = Math.max(280, wrap.clientWidth || 700), H = window.innerWidth <= 720 ? 200 : 240;
+      const fmt = valueFormat(it), M = { t: 12, r: 8, b: 24, l: 8 };
+      const values = rows.map((r) => r[1]);
+      const ref = it.refLine ? it.refLine.value : null;
+      let lo = Math.min(...values), hi = Math.max(...values);
+      if (it.kind === 'bar') { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+      if (ref != null) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
+      if (it.scale) { lo = it.scale.min; hi = it.scale.max; }
+      else { const pad = (hi - lo || Math.abs(hi) || 1) * 0.06; lo -= pad; hi += pad; if (Math.min(...values) >= 0 && lo < 0 && it.id !== 'curve') lo = 0; }
+      const ticks = niceTicks(lo, hi, 4);
+      const labelWidth = Math.max(...ticks.map((v) => fmt(v).length)) * 6.6 + 8;
+      const left = M.l + labelWidth, x0 = left, x1 = W - M.r, y0 = H - M.b, y1 = M.t;
+      const y = (v) => y0 - ((v - lo) / (hi - lo)) * (y0 - y1);
+      const times = rows.map((r) => Date.parse(r[0] + 'T12:00:00Z'));
+      const tMin = times[0], tMax = times[times.length - 1];
+      const barMode = it.kind === 'bar';
+      const barW = barMode ? (x1 - x0) / rows.length : 0;
+      const x = (i) => (barMode ? x0 + (i + 0.5) * barW : x0 + ((times[i] - tMin) / (tMax - tMin || 1)) * (x1 - x0));
+      const grid = ticks.map((v) => `<line x1="${x0}" x2="${x1}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--mn-line)"/><text x="${x0 - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="var(--mn-muted)">${esc(fmt(v))}</text>`).join('');
+      // One date label per evenly spaced slot, using the data's own points.
+      const longSpan = tMax - tMin > 300 * 86400e3;
+      const slots = W < 480 ? 3 : 5;
+      const dateLabel = (day) => (it.asOfKind === 'month' || longSpan ? monthLabel(day) : dayLabel(day));
+      const labels = Array.from({ length: slots }, (_, k) => {
+        const target = tMin + ((tMax - tMin) * k) / (slots - 1);
+        let best = 0;
+        times.forEach((t, i) => { if (Math.abs(t - target) < Math.abs(times[best] - target)) best = i; });
+        const anchor = k === 0 ? 'start' : k === slots - 1 ? 'end' : 'middle';
+        return `<text x="${(barMode ? x(best) : x0 + ((times[best] - tMin) / (tMax - tMin || 1)) * (x1 - x0)).toFixed(1)}" y="${H - 6}" text-anchor="${anchor}" font-size="11.5" fill="var(--mn-muted)">${esc(dateLabel(rows[best][0]))}</text>`;
+      }).join('');
+      let marks;
+      if (barMode) {
+        marks = rows.map((r, i) => {
+          const top = Math.min(y(r[1]), y(0)), h = Math.max(1, Math.abs(y(r[1]) - y(0)));
+          return `<rect x="${(x0 + i * barW + 1).toFixed(1)}" y="${top.toFixed(1)}" width="${Math.max(2, barW - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${r[1] < 0 ? 'var(--mn-down)' : 'var(--mn-blue)'}"/>`;
+        }).join('');
+      } else {
+        const d = rows.map((r, i) => (it.kind === 'step' && i ? `H${x(i).toFixed(1)}V${y(r[1]).toFixed(1)}` : `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(r[1]).toFixed(1)}`)).join('');
+        marks = `<path d="${d}" fill="none" stroke="var(--mn-blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      }
+      const refMark = ref != null && it.refLine.label ? `<line x1="${x0}" x2="${x1}" y1="${y(ref).toFixed(1)}" y2="${y(ref).toFixed(1)}" stroke="var(--mn-faint)" stroke-dasharray="4 4"/><text x="${x1}" y="${(y(ref) - 5).toFixed(1)}" text-anchor="end" font-size="11.5" fill="var(--mn-muted)">${esc(it.refLine.label)}</text>` : '';
+      wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px" role="img" tabindex="0" aria-label="${esc(`กราฟ ${it.name} ใช้ลูกศรซ้ายขวาเพื่อดูค่าแต่ละจุด`)}">${grid}${labels}${refMark}${marks}<g id="mi-d-cross" style="display:none"><line y1="${y1}" y2="${y0}" stroke="var(--mn-muted)" stroke-width="1"/><circle r="4" fill="var(--mn-blue)" stroke="var(--mn-block)" stroke-width="2"/></g></svg><div class="mi-d-tip" id="mi-d-tip" hidden></div>`;
+      dialogState.pts = rows.map((r, i) => ({ px: x(i), py: y(r[1]), day: r[0], v: r[1] }));
+      dialogState.W = W;
+      dialogState.cursor = null;
+      const svg = wrap.querySelector('svg');
+      const show = (i) => {
+        const p = dialogState.pts[i]; if (!p) return;
+        dialogState.cursor = i;
+        const g = $('mi-d-cross'), tip = $('mi-d-tip');
+        g.style.display = '';
+        g.querySelector('line').setAttribute('x1', p.px); g.querySelector('line').setAttribute('x2', p.px);
+        const c = g.querySelector('circle'); c.setAttribute('cx', p.px); c.setAttribute('cy', p.py);
+        tip.hidden = false;
+        const label = it.asOfKind === 'month' ? monthLabel(p.day) : dayYearLabel(p.day);
+        tip.textContent = `${label} · ${fmt(p.v)}`;
+        const half = tip.offsetWidth / 2;
+        tip.style.left = `${Math.min(wrap.clientWidth - half, Math.max(half, (p.px / W) * wrap.clientWidth))}px`;
+      };
+      const hide = () => { $('mi-d-cross').style.display = 'none'; $('mi-d-tip').hidden = true; dialogState.cursor = null; };
+      svg.addEventListener('pointermove', (e) => {
+        const box = svg.getBoundingClientRect(), mx = ((e.clientX - box.left) / box.width) * W;
+        let best = 0;
+        dialogState.pts.forEach((p, i) => { if (Math.abs(p.px - mx) < Math.abs(dialogState.pts[best].px - mx)) best = i; });
+        show(best);
+      });
+      svg.addEventListener('pointerleave', hide);
+      svg.addEventListener('blur', hide);
+      svg.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const last = dialogState.pts.length - 1;
+        const cur = dialogState.cursor == null ? last : dialogState.cursor + (e.key === 'ArrowLeft' ? -1 : 1);
+        show(Math.max(0, Math.min(last, cur)));
+      });
+    }
+    function openDetail(id) {
+      const it = state.byId[id], dlg = $('mi-dialog');
+      if (!it) return;
+      dialogState.it = it;
+      dialogState.range = 'all';
+      const daily = it.asOfKind === 'close' || (it.asOfKind === 'day' && it.kind !== 'step');
+      const seg = daily && (it.history || []).length > 100
+        ? `<div class="mi-d-seg" id="mi-d-seg" role="group" aria-label="ช่วงเวลากราฟ">${RANGES.slice().reverse().map((r) => `<button type="button" data-r="${r.id}" class="${r.id === 'all' ? 'on' : ''}">${r.label}</button>`).join('')}</div>` : '';
+      const stats = (it.stats || []).length ? `<div class="mi-d-stats">${it.stats.map((s) => `<div class="mi-d-stat"><small>${esc(s.label)}</small><b>${esc(s.date ? dayYearLabel(s.date) : s.value)}</b></div>`).join('')}</div>` : '';
+      const bands = (it.bands || []).length ? `<div class="mi-d-sec"><h3>เกณฑ์อ่านค่า</h3><ul class="mi-bands">${it.bands.map((b) => `<li class="${b.active ? 'active' : ''}"><span>${esc(b.range)}${b.active ? '<span class="mi-now">ตอนนี้</span>' : ''}</span><span class="mi-chip t-${esc(b.tone)}">${esc(b.label)}</span></li>`).join('')}</ul></div>` : '';
+      const comps = (it.components || []).length ? `<div class="mi-d-sec"><h3>องค์ประกอบ 7 ตัวของ CNN</h3>${it.components.map((c) => `<div class="mi-comp"><span>${esc(c.label)}</span><b>${esc(c.score)}</b><span class="mi-chip t-${esc(c.tone)}">${esc(c.band)}</span></div>`).join('')}</div>` : '';
+      const next = it.next ? `<div class="mi-d-sec"><h3>ประกาศรอบถัดไป</h3><p>${esc(whenThai(it.next.at))} (เวลาไทย) · ${esc(countdown(it.next.at))}${periodText(it.next) ? ` · ${esc(periodText(it.next))}` : ''}${it.next.estimated ? ' · คำนวณตามรอบ ISM' : ''}</p>${it.lastRelease ? `<p>ประกาศล่าสุด ${esc(dayYearLabel(it.lastRelease))}</p>` : ''}</div>` : '';
+      const fmt = valueFormat(it);
+      const tableRows = (it.history || []).slice(-8).reverse();
+      const table = tableRows.length && it.kind !== 'step' ? `<details class="mi-d-table"><summary>ดูข้อมูลล่าสุดเป็นตาราง</summary><table><thead><tr><th scope="col">${it.asOfKind === 'month' ? 'เดือน' : 'วันที่'}</th><th scope="col">ค่า</th></tr></thead><tbody>${tableRows.map((r) => `<tr><td>${esc(it.asOfKind === 'month' ? monthLabel(r[0]) : dayYearLabel(r[0]))}</td><td>${esc(fmt(r[1]))}</td></tr>`).join('')}</tbody></table></details>` : '';
+      const src = it.sourceInfo ? `<div class="mi-d-source">แหล่งข้อมูล: <a href="${esc(it.sourceInfo.url)}" target="_blank" rel="noopener noreferrer">${esc(it.sourceInfo.source)}</a></div>` : '';
+      const summary = it.value == null
+        ? '<div class="mi-d-meta">ดึงข้อมูลไม่สำเร็จ จะลองใหม่อัตโนมัติ</div>'
+        : `<div><div class="mi-d-value"><b>${esc(it.valueText)}</b><span class="${changeClass(it).trim()}">${esc(it.changeText || '')}</span></div><div class="mi-d-meta">${chip(it)}<span>${esc(asOfText(it))}</span>${it.reading && it.reading.note ? `<span>${esc(it.reading.note)}</span>` : ''}</div></div>`;
+      dlg.innerHTML = `<div class="mi-d-body">
+        <div class="mi-d-head"><div><h2 id="mi-d-title">${esc(it.name)}</h2><small>${esc(it.symbol)}</small></div><button type="button" class="mi-d-close" id="mi-d-close" aria-label="ปิด">×</button></div>
+        ${summary}
+        ${it.value == null ? '' : `${seg}<div class="mi-d-chart" id="mi-d-chart"></div>${stats}`}
+        <div class="mi-d-cols"><div class="mi-d-sec"><h3>คืออะไร</h3><p>${esc(it.what)}</p></div><div class="mi-d-sec"><h3>ดูยังไง</h3><p>${esc(it.how)}</p></div><div class="mi-d-sec"><h3>กระทบการลงทุนยังไง</h3><p>${esc(it.impact)}</p></div>${next}</div>
+        ${bands}${comps}${table}${src}
+      </div>`;
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+      dlg.scrollTop = 0;
+      drawChart();
+    }
+    function closeDetail() { const dlg = $('mi-dialog'); if (dlg.open) dlg.close(); }
+
+    // ---------- events ----------
+    $('mi-content').addEventListener('click', (e) => {
+      const c = e.target.closest('.mi-card[data-id]');
+      if (c) openDetail(c.dataset.id);
+    });
+    $('mi-refresh').addEventListener('click', () => load(true));
+    $('mi-dialog').addEventListener('click', (e) => {
+      if (e.target.id === 'mi-dialog' || e.target.closest('#mi-d-close')) { closeDetail(); return; }
+      const b = e.target.closest('#mi-d-seg button[data-r]');
+      if (b) {
+        dialogState.range = b.dataset.r;
+        $('mi-d-seg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+        drawChart();
+      }
+    });
+    window.addEventListener('resize', () => { if ($('mi-dialog').open) drawChart(); });
+    document.addEventListener('visibilitychange', () => { if (tabActive() && Date.now() - state.loadedAt > REFRESH_MS) load(); });
+    setInterval(() => { if (tabActive()) load(); }, REFRESH_MS);
+
+    // Load lazily the first time the tab is opened.
+    if (typeof window.switchTab === 'function') {
+      const prevSwitch = window.switchTab;
+      window.switchTab = function (tabId) {
+        const r = prevSwitch.apply(this, arguments);
+        if (tabId === 'indicators' && Date.now() - state.loadedAt > 30000) load();
+        else if (tabId !== 'indicators') closeDetail();
+        return r;
+      };
+    }
+    if (new URLSearchParams(window.location.search).get('tab') === 'indicators') window.switchTab('indicators');
+  })();
+  </script>
   </body></html>
